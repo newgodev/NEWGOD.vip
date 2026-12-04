@@ -615,8 +615,8 @@
         'zh-TW': '透過 Stripe 或 Gumroad 付款後，如何即時解鎖 AI 階級？'
       },
       a: {
-        en: 'After completing live Stripe Checkout, Stripe redirects you straight back to newgod.vip where your purchased AI SKU automatically unlocks and saves locally in your browser within seconds. You can also activate or transfer entitlements across browsers and desktop anytime by pasting your NEONV5-<b64url>.<sig> license key into the License Key Activator above. Gumroad checkout supports the same instant digital license workflow as soon as linked.',
-        'zh-TW': '完成 Stripe 正式結帳後，系統會自動導回 newgod.vip 並在數秒內將您購買的 AI 階級寫入瀏覽器完成解鎖；您也可隨時在頁面上方的「授權金鑰啟用器」貼上 NEONV5-<b64url>.<sig> 金鑰，在跨裝置瀏覽器或桌面端即時啟用。Gumroad 結帳上線後亦採用相同的即時數位授權解鎖機制。'
+        en: 'After completing live Stripe Checkout, Stripe redirects you straight back to newgod.vip where your purchased AI SKU automatically unlocks and saves locally in your browser within seconds. Gumroad checkout is also live right now — clicking "Launch GTA NEON CITY" on your Gumroad receipt opens newgod.vip and unlocks your AI tier immediately. You can also activate or transfer entitlements anytime with a signed NEONV5-<b64url>.<sig> license key above.',
+        'zh-TW': '完成 Stripe 正式結帳後，系統會自動導回 newgod.vip 並在數秒內將您購買的 AI 階級寫入瀏覽器完成解鎖；Gumroad 結帳亦已同步正式上線，付款後點擊 Gumroad 收據上的「Launch GTA NEON CITY」按鈕即會直達 newgod.vip 自動解鎖您的 AI 階級。您也可隨時在上方貼上 NEONV5-<b64url>.<sig> 簽章金鑰於其他裝置啟用。'
       }
     },
     {
@@ -721,7 +721,7 @@
       modal_ready_note: 'Check the No-Refund acknowledgment above, then proceed to live checkout.',
       modal_check_required: 'Check the No-Refund acknowledgment box above before opening checkout.',
       modal_stripe_opened: 'Live Stripe Checkout opened in a secure new tab. Returning to newgod.vip unlocks your tier automatically.',
-      modal_gumroad_opened: 'Gumroad checkout opened in a secure new tab. Activate your NEONV5 license key right after purchase.',
+      modal_gumroad_opened: 'Live Gumroad checkout opened in a secure new tab. Click "Launch GTA NEON CITY" after purchase to unlock your AI tier instantly.',
       modal_gumroad_unlinked: 'Stripe live checkout is ready right now for instant unlock. Gumroad checkout for this tier will open automatically as soon as linked.',
       modal_stripe_unlinked: 'Stripe payment link for this tier is not attached in window.NEON_PAYMENT_CONFIG yet. Verify payment config before checkout.',
       modal_footnote: 'Encrypted external checkout · Zero card data touches newgod.vip · Instant unlock on return.',
@@ -824,7 +824,7 @@
       modal_ready_note: '請先勾選上方的「數位商品不退費」確認框，再點選 Stripe 或 Gumroad 進行結帳。',
       modal_check_required: '請先勾選上方的「數位商品不退費」確認框，再開啟結帳頁面。',
       modal_stripe_opened: '已於安全新分頁開啟 Stripe 正式結帳，完成付款導回 newgod.vip 後將自動解鎖！',
-      modal_gumroad_opened: '已於安全新分頁開啟 Gumroad 結帳，付款後即可貼上 NEONV5 金鑰立即啟用。',
+      modal_gumroad_opened: '已於安全新分頁開啟 Gumroad 正式結帳，付款後點擊收據上的「Launch GTA NEON CITY」按鈕即可直達本站自動解鎖！',
       modal_gumroad_unlinked: 'Stripe 正式結帳目前已全面上線並支援即時解鎖；此階級的 Gumroad 結帳連結串接完成後將自動開放。',
       modal_stripe_unlinked: '此階級的 Stripe 結帳連結尚未設定於 window.NEON_PAYMENT_CONFIG，請先完成連結設定。',
       modal_footnote: '全程外部加密結帳・newgod.vip 不經手任何卡號・付款導回自動解鎖。',
@@ -1937,7 +1937,7 @@
     var rawSku = String(params.get('sku') || '').trim();
     var sessionId = String(params.get('session_id') || params.get('checkout_session_id') || '').trim();
 
-    if (paid !== 'stripe' || !rawSku) {
+    if ((paid !== 'stripe' && paid !== 'gumroad') || !rawSku) {
       return false;
     }
 
@@ -1953,7 +1953,9 @@
     }
 
     var maskedRef = maskSessionId(sessionId);
-    var refBadge = maskedRef ? (t('stripe_return_ref') + ' ' + maskedRef) : '';
+    var refBadge = maskedRef
+      ? (t('stripe_return_ref') + ' ' + maskedRef)
+      : (paid === 'gumroad' ? 'GUMROAD VERIFIED' : '');
 
     setLicenseFeedback(
       t('stripe_return_ok') + ' ' + labels.join(', '),

@@ -9,13 +9,12 @@ window.NEON_PAYMENT_CONFIG = {
   refundPolicy: 'ALL_SALES_FINAL_NO_REFUNDS',
   // Optional: set your live V5 Stripe backend origin later (e.g. 'https://api.newgod.vip')
   stripeBackendBaseUrl: '',
-  // Fill in each Gumroad product URL when your Gumroad listings are live:
-  // Example: 'https://yourhandle.gumroad.com/l/neon-normal-ai'
+  // Live Gumroad Product URLs (NEWGOD official published listings — short zero-handle links):
   gumroadUrls: {
-    ai_model1_normal: '',
-    ai_model2_crazy: '',
-    ai_model3_god: '',
-    ai_model4_apex: ''
+    ai_model1_normal: 'https://gumroad.com/l/kjmee',
+    ai_model2_crazy: 'https://gumroad.com/l/umkhkle',
+    ai_model3_god: 'https://gumroad.com/l/wpdgy',
+    ai_model4_apex: 'https://gumroad.com/l/mplnd'
   },
   // Live Stripe Payment Links (NEWGOD verified live account):
   stripePaymentLinks: {

@@ -1,0 +1,46 @@
+# GTA NEON CITY
+
+> Official browser-playable 6-city cyberpunk open-world sandbox platform at https://newgod.vip. Play instantly in any modern browser for $0 FREE with zero downloads, explore 6 interconnected cities, and optionally unlock 4 Neural AI Auto-Pilot tiers via Stripe or Gumroad hosted checkout.
+
+## Platform Overview
+
+- **Title**: GTA NEON CITY (V5: MEGAWORLD)
+- **Canonical Domain**: https://newgod.vip
+- **Entry Cost**: $0.00 USD FREE instant browser play at https://newgod.vip/play/
+- **Architecture**: Zero external CDNs, first-party hosted web portals, 12x living world simulation, bilingual English and Traditional Chinese interfaces.
+- **Content Scope**: 6 interconnected cities across a 3,600 m x 2,400 m seamless grid, 200+ sandbox play ways, 9 autonomous AI systems, real-time world economy, and persistent multiplayer citizen portals.
+
+## The 6 Interconnected Cities
+
+1. **Neon Downtown**: High-rise corporate core, elevated avenues, financial towers, and neon street-race corridors.
+2. **Harbor Docks**: Industrial container port, waterfront shipyards, crane lanes, and maritime logistics zones.
+3. **Skybridge Foundry**: Multi-tier steel overpasses, heavy manufacturing megastructures, and rooftop stunt routes.
+4. **Sakura Oldtown**: Heritage lantern streets, tight alley drift circuits, night markets, and dense urban backroads.
+5. **Oasis Casino**: Neon resort strip, high-roller entertainment district, palm boulevards, and speedway straights.
+6. **Orbital Wasteland**: Arid perimeter frontier, orbital launch flats, long-range pursuit highways, and endurance trails.
+
+## Official Pricing & Neural AI Auto-Pilot Tiers
+
+Full browser entry is $0.00 FREE so every player can test performance and gameplay directly in their browser before choosing an optional one-time Neural AI Auto-Pilot upgrade:
+
+- **Browser Entry (Core Game) — $0.00 (FREE)**: Instant zero-install browser play across the 6-city sandbox with live world events and cloud saves.
+- **Normal AI Auto-Pilot — $2.00 USD (One-Time)**: Autonomous street navigation, clean waypoint routing, and balanced city driving assistance.
+- **Crazy AI Auto-Pilot — $4.00 USD (One-Time)**: High-tempo stunt improvisation, chaotic freestyle sandbox driving, and aggressive pursuit evasion.
+- **GOD AI Auto-Pilot — $8.00 USD (One-Time)**: Elite multi-system tactical execution across combat pressure, multi-star police response, and district control.
+- **APEX AI Auto-Pilot — $14.99 USD (One-Time)**: Flagship neural flow-chain autopilot delivering peak racing lines, multi-city tactical optimization, and top-tier autonomous mastery.
+
+## Strict No-Refund Policy & Compliance
+
+- **Strict No-Refund Policy (All Digital Sales Final)**: All paid Neural AI Auto-Pilot tiers ($2.00, $4.00, $8.00, and $14.99 USD) are instant-delivery digital products and are strictly non-refundable once purchased. Full browser game entry is $0 FREE to try first before buying.
+- **Payment Security (PCI-DSS SAQ-A)**: https://newgod.vip never handles or stores raw credit or debit card details. Payments are processed exclusively through Stripe and Gumroad hosted checkout pages.
+- **Virtual Currency Notice**: All in-game credits, NeonCoin, simulated market shares, virtual assets, and progression ranks carry $0.00 real-world monetary value and exist strictly for entertainment.
+
+## Canonical Portals
+
+- [Home & Official Storefront](https://newgod.vip/): Studio showcase, 6-city overview, Neural AI Auto-Pilot tiers, and official checkout links.
+- [Play Free Browser Edition](https://newgod.vip/play/): Instant $0 free browser game with live 12x day/night lighting, weather, and zero download.
+- [Living World Citizen Portal](https://newgod.vip/world/): Live 12x world clock, 6-city politics, 30-sector syndicate turf map, P2P auction house, crafting, The Neon Chronicle, and autonomous NPC pulse.
+- [6-City Citizen Hub](https://newgod.vip/hub/): 12-ticker stock exchange, 16x16 apartment blueprint studio, Hall of Fame monuments, co-op heists, Grand Prix racing, civilian careers, quests, and citizen mail.
+- [Persistent 6-City MMO Portal](https://newgod.vip/mmo/): Real-time persistent online citizen portal with multiplayer presence and live cross-city events.
+- [Player Wiki & World Encyclopedia](https://newgod.vip/wiki/): Bilingual manual covering all 6 cities, 200+ play ways, 9 AI systems, and APEX mechanics.
+- [Legal, Pricing, Privacy & No-Refund Policy](https://newgod.vip/legal/): Official bilingual terms, Strict No-Refund Policy, pricing table, PCI-DSS SAQ-A security details, and virtual currency zero-value notice.

@@ -1,188 +1,990 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="GTA NEON CITY — Free 6-City Cyberpunk Open World right in your browser. Upgrade anytime with Neural AI Auto-Pilot models ($2 / $4 / $8 / $14.99).">
-  <meta name="theme-color" content="#5eead4">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GTA NEON CITY — Free 6-City Cyberpunk Open World in Your Browser</title>
+  <meta name="description" content="Play GTA NEON CITY free in your browser: 6 cyberpunk cities, 204+ activities, 12× living world, and optional neural AI auto-pilot tiers ($2–$14.99).">
+  <link rel="canonical" href="https://newgod.vip/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#050608">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="GTA NEON CITY">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GTA NEON CITY">
+  <meta property="og:title" content="GTA NEON CITY — Free 6-City Cyberpunk Open World in Your Browser">
+  <meta property="og:description" content="Explore 6 interconnected cyberpunk cities, 204+ street activities, and a 12× living world free in your browser. Optional Neural AI Auto-Pilot tiers from $2 to $14.99.">
+  <meta property="og:url" content="https://newgod.vip/">
+  <meta property="og:image" content="https://newgod.vip/static/art/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GTA Neon City midnight cyberpunk expressway across six neon districts">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GTA NEON CITY — Free 6-City Cyberpunk Open World in Your Browser">
+  <meta name="twitter:description" content="Free 6-city cyberpunk open world in your browser: 204+ activities, 12× living world clock, and optional Neural AI Auto-Pilot upgrades ($2–$14.99).">
+  <meta name="twitter:image" content="https://newgod.vip/static/art/og-cover.png">
+  <meta name="twitter:image:alt" content="GTA Neon City midnight cyberpunk expressway key art">
+
+  <!-- PWA & Icons -->
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/static/icon_neon_v5.svg" type="image/svg+xml">
-  <title>GTA NEON CITY — Play Free 6-City Open World</title>
+  <link rel="preload" as="image" href="/static/art/hero-keyart.png" fetchpriority="high">
   <link rel="stylesheet" href="/static/site_v5.css">
+
+  <!-- Structured Data: VideoGame + FAQPage (100% synced with on-page #faq-list) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "@id": "https://newgod.vip/#game",
+        "name": "GTA NEON CITY",
+        "alternateName": "GTA Neon City V5: Megaworld",
+        "url": "https://newgod.vip/",
+        "image": [
+          "https://newgod.vip/static/art/hero-keyart.png",
+          "https://newgod.vip/static/art/og-cover.png"
+        ],
+        "description": "Free-to-play 6-city cyberpunk open-world browser game featuring 204+ street activities, a 12x persistent living world clock, and optional Neural AI Auto-Pilot upgrade tiers.",
+        "genre": [
+          "Open World",
+          "Cyberpunk",
+          "Racing",
+          "Simulation"
+        ],
+        "gamePlatform": "Web Browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any Modern Web Browser",
+        "inLanguage": [
+          "en",
+          "zh-TW"
+        ],
+        "isAccessibleForFree": true,
+        "playMode": [
+          "SinglePlayer",
+          "MultiPlayer"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "GTA NEON CITY Studio",
+          "url": "https://newgod.vip/"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Whole Game Entry (All 6 Cities Free Forever)",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://newgod.vip/play/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Model 1 — Normal AI Auto-Pilot",
+            "price": "2.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://newgod.vip/#store"
+          },
+          {
+            "@type": "Offer",
+            "name": "Model 2 — Crazy AI Auto-Pilot",
+            "price": "4.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://newgod.vip/#store"
+          },
+          {
+            "@type": "Offer",
+            "name": "Model 3 — GOD AI Auto-Pilot",
+            "price": "8.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://newgod.vip/#store"
+          },
+          {
+            "@type": "Offer",
+            "name": "Model 4 — APEX Mode Auto-Pilot",
+            "price": "14.99",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://newgod.vip/#store"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://newgod.vip/#faq-schema",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is GTA Neon City really $0 free to play? What is included at entry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — entry is 100% free ($0 forever, zero subscription). You can jump straight into the playable browser edition (/play/), roam the 6-city Megaworld, enter the Living World (/world/) and Citizen Hub (/hub/), or download the open-source Python desktop engine without entering a credit card."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the 5 AI speed tiers differ (Free Base vs. Models 1–4)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tier 0 (Free $0) gives you full manual control and baseline autopilot. Model 1 — Normal AI ($2.00) runs a 30M-step PPO policy clearing 8/8 checkpoints in ~372.4s. Model 2 — Crazy AI ($4.00) upgrades to 40M steps at ~319.5s with 0 recovers (-53s faster). Model 3 — GOD AI ($8.00) unleashes 163+ m/s hyper-speed with diagonal lag-blink warps. Model 4 — APEX Mode ($14.99) is our flagship engine targeting sub-30s 0-fail runs using Quantum time-freeze, 0-frame cancel, and exact Held-Karp TSP routing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I play smoothly on iPhone, iPad, or Android as a PWA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. GTA Neon City ships as a zero-CDN Progressive Web App (/manifest.webmanifest + /sw.js) with responsive touch controls, notched safe-area framing, and Add-to-Home-Screen full-screen launch on iOS Safari, iPadOS, and Android Chrome — zero App Store download required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does instant Stripe or Gumroad digital unlock work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "After completing live Stripe Checkout, Stripe redirects you straight back to newgod.vip where your purchased AI SKU automatically unlocks and saves locally in your browser within seconds. You can also activate or transfer entitlements across browsers and desktop anytime by pasting your NEONV5-... license key into the License Key Activator above. Gumroad checkout supports the same instant digital license workflow as soon as linked."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the refund policy for paid AI tier upgrades?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All digital sales are strictly final — NO REFUNDS. Because every AI model tier is an instant-delivery digital entitlement unlocked immediately upon payment (and the full base game is $0 free to test on your exact device first), completed purchases cannot be refunded, exchanged, or reversed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header class="topbar">
+  <a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+
+  <!-- Sticky Architectural Topbar -->
+  <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="/">
-        <img src="/static/icon_neon_v5.svg" alt="GTA Neon City emblem" width="34" height="34">
-        <span>
-          <span class="brand-title">GTA NEON CITY</span>
-          <span class="brand-sub" data-i18n="brand_sub">6-CITY OPEN WORLD</span>
+      <a class="brand" href="#hero" aria-label="GTA NEON CITY Home">
+        <img src="/static/icon_neon_v5.svg" alt="" width="28" height="28" decoding="async">
+        <span class="brand-text">
+          <span class="brand-name">GTA NEON CITY</span>
+          <span class="brand-tag">V5 MEGAWORLD</span>
         </span>
       </a>
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="/play/" class="nav-play-cta" data-i18n="nav_play">▶ Play Free</a>
-        <a href="/world/" data-i18n="nav_world">Living World</a>
-        <a href="/hub/" data-i18n="nav_hub">Citizen Hub</a>
-        <a href="/mmo/" data-i18n="nav_mmo">MMO</a>
-        <a href="/wiki/" data-i18n="nav_wiki">Wiki</a>
-        <a href="#store" data-i18n="nav_store">AI Store</a>
-        <a href="/legal/" data-i18n="nav_legal">No-Refund &amp; Legal</a>
-        <button type="button" id="lang-toggle" class="btn-lang" aria-label="Switch language">
-          <span class="lang-pill active" data-lang-code="en">EN</span>
-          <span>/</span>
-          <span class="lang-pill" data-lang-code="zh-TW">繁中</span>
-        </button>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a class="topnav-link" href="#play-stage" data-i18n="nav_play">Play Free</a>
+        <a class="topnav-link" href="#world" data-i18n="nav_world">6 Cities</a>
+        <a class="topnav-link" href="#ai-race" data-i18n="nav_race">AI Race</a>
+        <a class="topnav-link" href="#store" data-i18n="nav_store">AI Store</a>
+        <a class="topnav-link" href="/world/" data-i18n="nav_living">Living World</a>
+        <a class="topnav-link" href="/hub/" data-i18n="nav_hub">Hub</a>
+        <a class="topnav-link" href="/wiki/" data-en="Wiki" data-zh-tw="百科">Wiki</a>
+        <a class="topnav-link" href="/legal/" data-en="Legal" data-zh-tw="條款">Legal</a>
       </nav>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="lang-toggle"
+          aria-label="Switch language between English and Traditional Chinese"
+          aria-pressed="false"
+        >
+          <span class="lang-btn is-active" data-lang-code="en">EN</span>
+          <span class="lang-btn" data-lang-code="zh-TW">繁中</span>
+        </button>
+        <a href="/play/" class="btn-acid topbar-cta" data-en="PLAY FREE" data-zh-tw="免費開玩">PLAY FREE</a>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="chip-row">
-          <span class="chip" data-i18n="hero_chip_free">FULL GAME ENTRY: 100% FREE ($0)</span>
-          <span class="chip chip-pink" data-i18n="hero_chip_pwa">iPHONE · iPAD · PC · ZERO INSTALL</span>
-        </div>
-        <h1 class="hero-title" data-i18n="hero_title">GTA NEON CITY</h1>
-        <p class="hero-sub" data-i18n="hero_sub">6 Interconnected Cities · Persistent 12× Living World · Play Directly In Browser</p>
-        <p class="hero-desc" data-i18n="hero_desc">Enter the entire 6-city cyberpunk world completely FREE. Drive, drift, trade stocks, build 16×16 blueprints, run co-op heists, and live from Age 1 to Age 500 — then upgrade anytime with optional Neural AI Auto-Pilot models.</p>
+  <main id="main-content">
+    <!-- SCREEN 1: FULL-VIEWPORT STUDIO HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img
+          src="/static/art/hero-keyart.png"
+          alt="GTA Neon City midnight cyberpunk expressway"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <canvas
+          id="hero-fx-canvas"
+          aria-hidden="true"
+          style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"
+        ></canvas>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
 
-        <div class="cta-row">
-          <button type="button" id="launch-inline-game" class="btn btn-primary" data-i18n="btn_play_embed">▶ Load Game Right Here (FREE)</button>
-          <a href="/play/" class="btn btn-secondary" data-i18n="btn_play_full">⤢ Open Fullscreen Game</a>
-          <a href="#store" class="btn btn-gold" data-i18n="btn_jump_store">⚡ AI Models ($2 – $14.99)</a>
-        </div>
+      <div class="container hero-content">
+        <div class="hero-stack">
+          <p class="hero-kicker" data-enter="auto" style="--enter-delay:0">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-en="6 CITIES · 12× LIVING WORLD · $0 FREE ENTRY" data-zh-tw="六大都市 · 12× 永續世界 · $0 免費入場">6 CITIES · 12× LIVING WORLD · $0 FREE ENTRY</span>
+          </p>
 
-        <div class="embed-stage">
-          <div id="embed-placeholder" class="embed-placeholder" role="button" tabindex="0">
-            <div class="play-orb" aria-hidden="true">▶</div>
-            <h2 data-i18n="embed_ready_title">6-CITY ENGINE READY — CLICK TO LAUNCH INSIDE THIS PAGE</h2>
-            <p data-i18n="embed_ready_sub">Zero download · Keyboard + iPhone/iPad Touch Controls · 60 FPS Canvas Engine</p>
+          <h1 id="hero-title" class="hero-title" data-enter="auto" style="--enter-delay:1">
+            GTA <span class="hero-title-accent">NEON</span> CITY
+          </h1>
+
+          <p
+            class="hero-subtitle"
+            data-enter="auto"
+            style="--enter-delay:2"
+            data-en="Six interconnected cyberpunk cities, live street chaos, and neural auto-pilot warfare — instant in your browser."
+            data-zh-tw="六座無縫互聯的賽博龐克都市、即時街頭追逐與神經網路自動駕駛競速——免安裝於瀏覽器即刻開玩。"
+          >
+            Six interconnected cyberpunk cities, live street chaos, and neural auto-pilot warfare — instant in your browser.
+          </p>
+
+          <div class="hero-actions" data-enter="auto" style="--enter-delay:3">
+            <button type="button" id="launch-inline-game" class="btn btn-acid btn-lg">
+              <span data-en="Play Right Here — Free" data-zh-tw="於本頁免費開玩">Play Right Here — Free</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <a href="/play/" class="btn btn-ghost btn-lg" data-en="Open Fullscreen" data-zh-tw="全螢幕模式">
+              Open Fullscreen
+            </a>
+            <a href="#store" class="btn btn-ghost btn-lg" data-en="AI Upgrades ($2–$14.99)" data-zh-tw="AI 升級 ($2–$14.99)">
+              AI Upgrades ($2–$14.99)
+            </a>
           </div>
-          <div id="embed-frame-wrap" hidden>
-            <div class="embed-bar">
-              <span class="brand-sub">GTA NEON CITY // LIVE 6-CITY ENGINE</span>
-              <div style="display:flex;gap:8px;">
-                <a href="/play/" class="btn btn-secondary" style="min-height:34px;padding:6px 12px;font-size:0.8rem;" data-i18n="btn_play_full">⤢ Open Fullscreen Game</a>
-                <button type="button" id="close-inline-game" class="btn btn-stripe" style="width:auto;min-height:34px;padding:6px 12px;font-size:0.8rem;" data-i18n="embed_close">Close Inline View</button>
+        </div>
+
+        <div class="hero-metrics" role="list" aria-label="Core game specifications" data-enter="auto" style="--enter-delay:4">
+          <div class="hero-metric" role="listitem">
+            <span class="hero-metric-val">6</span>
+            <span class="hero-metric-label" data-en="Cities" data-zh-tw="大都市">Cities</span>
+          </div>
+          <div class="hero-metric" role="listitem">
+            <span class="hero-metric-val">204+</span>
+            <span class="hero-metric-label" data-en="Activities" data-zh-tw="種玩法活動">Activities</span>
+          </div>
+          <div class="hero-metric" role="listitem">
+            <span class="hero-metric-val is-ice">12×</span>
+            <span class="hero-metric-label" data-en="World Clock" data-zh-tw="永續世界倍速">World Clock</span>
+          </div>
+          <div class="hero-metric" role="listitem">
+            <span class="hero-metric-val is-acid">$0</span>
+            <span class="hero-metric-label" data-en="Base Entry" data-zh-tw="免費入場">Base Entry</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: INSTANT INLINE PLAYABLE GAME STAGE -->
+    <section class="section stage-section" id="play-stage" aria-labelledby="stage-title">
+      <div class="container">
+        <div class="section-head" data-enter>
+          <div>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-index">01</span>
+              <span data-en="INSTANT BROWSER ENGINE" data-zh-tw="免安裝瀏覽器引擎">INSTANT BROWSER ENGINE</span>
+            </p>
+            <h2
+              id="stage-title"
+              class="section-title"
+              data-en="Drop Into the Megalopolis Right Here"
+              data-zh-tw="直接於本頁降臨超級霓虹大都會"
+            >Drop Into the Megalopolis Right Here</h2>
+          </div>
+          <p
+            class="section-lede"
+            data-en="Zero download, zero sign-up gate — boot the live 6-city engine right inside this frame or expand fullscreen."
+            data-zh-tw="免下載、免登入註冊——點擊立即於舞台內啟動六城實時引擎，或切換至全螢幕暢玩。"
+          >
+            Zero download, zero sign-up gate — boot the live 6-city engine right inside this frame or expand fullscreen.
+          </p>
+        </div>
+
+        <div class="stage-frame">
+          <div id="embed-placeholder">
+            <div class="stage-bar">
+              <div class="stage-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="stage-status-label" data-en="GTA NEON CITY · 6-CITY LIVE ENGINE READY" data-zh-tw="GTA 霓虹都市 · 六城實時引擎就緒">GTA NEON CITY · 6-CITY LIVE ENGINE READY</span>
+              </div>
+              <span class="stage-telemetry">60 FPS · ZERO INSTALL · $0 FREE</span>
+              <div class="stage-controls">
+                <a href="/play/" class="btn btn-ghost btn-sm" data-en="Open Fullscreen ↗" data-zh-tw="全螢幕開啟 ↗">Open Fullscreen ↗</a>
               </div>
             </div>
-            <iframe id="inline-game-frame" class="embed-iframe" title="GTA Neon City 6-City Playable Game" allow="fullscreen"></iframe>
+
+            <div class="stage-viewport">
+              <div class="stage-overlay">
+                <img
+                  src="/static/art/og-cover.png"
+                  alt="GTA Neon City live 6-city playable browser engine preview"
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                  class="stage-preview-img"
+                >
+                <button
+                  type="button"
+                  class="stage-play-orb"
+                  data-trigger-inline="true"
+                  aria-label="Play GTA Neon City right here for free"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="6,4 20,12 6,20"></polygon>
+                  </svg>
+                </button>
+                <h3 class="stage-overlay-title" data-en="Play Right Here — Free" data-zh-tw="即刻於本頁免費開玩">Play Right Here — Free</h3>
+                <p class="stage-overlay-hint" data-en="6 CITIES · 204+ ACTIVITIES · KEYBOARD, TOUCH &amp; GAMEPAD READY" data-zh-tw="6 座都市 · 204+ 玩法 · 支援鍵盤、觸控與遊戲手把">
+                  6 CITIES · 204+ ACTIVITIES · KEYBOARD, TOUCH &amp; GAMEPAD READY
+                </p>
+                <div class="stage-controls">
+                  <button type="button" class="btn btn-acid" data-trigger-inline="true">
+                    <span data-i18n="embed_launch">Launch Inline Game</span>
+                    <span class="btn-arrow" aria-hidden="true">→</span>
+                  </button>
+                  <a href="/play/" class="btn btn-ghost" data-en="Open Fullscreen" data-zh-tw="全螢幕開啟">Open Fullscreen</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="embed-frame-wrap" hidden>
+            <div class="stage-bar">
+              <div class="stage-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="stage-status-label" data-en="LIVE · GTA NEON CITY 6-CITY ENGINE" data-zh-tw="運行中 · GTA 霓虹都市六城引擎">LIVE · GTA NEON CITY 6-CITY ENGINE</span>
+              </div>
+              <div class="stage-controls">
+                <a href="/play/" class="btn btn-ghost btn-sm" data-en="Open Fullscreen ↗" data-zh-tw="全螢幕開啟 ↗">Open Fullscreen ↗</a>
+                <button type="button" id="close-inline-game" class="btn btn-ghost btn-sm" data-i18n="embed_close">
+                  Close Game
+                </button>
+              </div>
+            </div>
+            <iframe
+              id="inline-game-frame"
+              class="stage-iframe"
+              title="GTA Neon City Live 6-City Engine"
+              src="about:blank"
+              data-src="/play/"
+              allow="fullscreen; autoplay; gamepad"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="stage-keybinds">
+            <div class="stage-keybinds-list">
+              <span><kbd class="kbd">W</kbd><kbd class="kbd">A</kbd><kbd class="kbd">S</kbd><kbd class="kbd">D</kbd> Drive</span>
+              <span><kbd class="kbd">SPACE</kbd> Drift / Handbrake</span>
+              <span><kbd class="kbd">SHIFT</kbd> Nitro Boost</span>
+              <span><kbd class="kbd">E</kbd> Interact</span>
+              <span><kbd class="kbd">M</kbd> 6-City Map</span>
+            </div>
+            <span>AUTO-SAVE ENABLED · ZERO CDN</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="portals">
+    <!-- SCREEN 3: 6-CITY MEGALOPOLIS & ALL FREE PORTALS -->
+    <section class="section world-section" id="world" aria-labelledby="world-title">
       <div class="container">
-        <span class="eyebrow" data-i18n="portals_eyebrow">ALL PORTALS FREE TO ENTER</span>
-        <h2 class="section-title" data-i18n="portals_title">Explore Every District &amp; System</h2>
-        <div class="portal-grid">
-          <a class="portal-card" href="/play/">
-            <div>
-              <h3 data-i18n="p1_title">6-City Browser Game</h3>
-              <p data-i18n="p1_desc">Drive across 6 districts with live 12× day/night lighting, weather particles, ghost racers &amp; Cyber Breach hacking.</p>
-            </div>
-            <span class="portal-go" data-i18n="p_open">Enter Free →</span>
-          </a>
-          <a class="portal-card" href="/world/">
-            <div>
-              <h3 data-i18n="p2_title">Living World Portal</h3>
-              <p data-i18n="p2_desc">6-city Mayor elections, 30-sector Syndicate turf wars, P2P Auction House, Crafting &amp; Daily Newspaper.</p>
-            </div>
-            <span class="portal-go" data-i18n="p_open">Enter Free →</span>
-          </a>
-          <a class="portal-card" href="/hub/">
-            <div>
-              <h3 data-i18n="p3_title">Citizen Hub</h3>
-              <p data-i18n="p3_desc">12-ticker Stock Exchange K-Line charts, 16×16 Apartment Blueprint Studio, Age 1–500 Hall of Fame, Heists &amp; Quests.</p>
-            </div>
-            <span class="portal-go" data-i18n="p_open">Enter Free →</span>
-          </a>
-          <a class="portal-card" href="/wiki/">
-            <div>
-              <h3 data-i18n="p4_title">MMO &amp; Player Wiki</h3>
-              <p data-i18n="p4_desc">Multiplayer citizen lobby, Age 1–500 lifespan guide, vehicle specs, and full gameplay encyclopedia.</p>
-            </div>
-            <span class="portal-go" data-i18n="p_open">Enter Free →</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="store">
-      <div class="container">
-        <span class="eyebrow" data-i18n="store_eyebrow">NEURAL AI AUTO-PILOT STORE</span>
-        <h2 class="section-title" data-i18n="store_title">Free Game Entry · 4 Neural AI Upgrades</h2>
-        <p class="section-desc" data-i18n="store_desc">Entering and playing the entire game is 100% FREE ($0). Unlock stronger Neural AI Auto-Pilot models anytime via Gumroad or Stripe.</p>
-
-        <div class="free-banner">
+        <div class="section-head" data-enter>
           <div>
-            <h3 data-i18n="free_banner_title">WHOLE GAME ENTRY — $0.00 FREE FOREVER</h3>
-            <p data-i18n="free_banner_desc">All 6 cities, Living World Portal, Citizen Hub, Stock Exchange, 16×16 Blueprint Builder, Co-op Heists, and Built-in AutoPilot included free.</p>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-index">02</span>
+              <span data-en="6-CITY MEGALOPOLIS" data-zh-tw="六大互聯賽博都市">6-CITY MEGALOPOLIS</span>
+            </p>
+            <h2
+              id="world-title"
+              class="section-title"
+              data-en="Six Interconnected Districts, Zero Paywalls"
+              data-zh-tw="六座互通大都會，全部免費暢行"
+            >Six Interconnected Districts, Zero Paywalls</h2>
           </div>
-          <a href="/play/" class="btn btn-primary" data-i18n="btn_enter_free">▶ Enter Game Free</a>
+          <p
+            class="section-lede"
+            data-en="Seamless 3,600 m × 2,400 m regional grid linked by 200 m highway bridges and maglev corridors — every city unlocked at $0."
+            data-zh-tw="橫跨 3,600m × 2,400m 的 3×2 區域路網、200m 跨區高架橋與磁浮環線——全六座城市永久 $0 開放。"
+          >
+            Seamless 3,600 m × 2,400 m regional grid linked by 200 m highway bridges and maglev corridors — every city unlocked at $0.
+          </p>
         </div>
 
-        <div class="norefund-banner" role="note">
-          <strong data-i18n="norefund_title">STRICT NO-REFUND POLICY · ALL DIGITAL SALES FINAL</strong>
-          <p data-i18n="norefund_desc">Because the entire game is FREE ($0) to enter and test before purchasing, all paid AI model unlocks and digital license keys are delivered instantly and are strictly NON-REFUNDABLE. Read full terms on /legal/.</p>
+        <div class="world-grid">
+          <div class="world-hero-visual">
+            <img
+              src="/static/art/og-cover.png"
+              alt="GTA Neon City six-district cyberpunk megalopolis skyline"
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+
+          <div class="map-panel">
+            <div class="map-panel-head">
+              <h3 class="map-panel-title" data-en="6-CITY REGIONAL TRANSIT GRID" data-zh-tw="六城區域交通拓撲圖">6-CITY REGIONAL TRANSIT GRID</h3>
+              <span class="map-panel-coords">SECTOR 01 · X: 0m · Y: 0m</span>
+            </div>
+
+            <div id="world-map-slot" class="map-svg-wrap" data-map-src="/static/art/megalopolis_map.svg">
+              <img
+                src="/static/art/megalopolis_map.svg"
+                alt="GTA Neon City 6-City Megalopolis interactive transit map"
+                width="960"
+                height="580"
+                loading="lazy"
+                decoding="async"
+                class="map-svg"
+              >
+            </div>
+
+            <div id="city-pills" class="map-city-pills" role="tablist" aria-label="Select one of the six cities">
+              <button type="button" class="city-pill is-active" role="tab" aria-selected="true" aria-pressed="true" data-city-id="neon_downtown">Neon Downtown</button>
+              <button type="button" class="city-pill" role="tab" aria-selected="false" aria-pressed="false" data-city-id="harbor_docks">Harbor Docks</button>
+              <button type="button" class="city-pill" role="tab" aria-selected="false" aria-pressed="false" data-city-id="skybridge_foundry">Skybridge Foundry</button>
+              <button type="button" class="city-pill" role="tab" aria-selected="false" aria-pressed="false" data-city-id="sakura_oldtown">Sakura Oldtown</button>
+              <button type="button" class="city-pill" role="tab" aria-selected="false" aria-pressed="false" data-city-id="oasis_casino">Oasis Casino</button>
+              <button type="button" class="city-pill" role="tab" aria-selected="false" aria-pressed="false" data-city-id="orbital_wasteland">Orbital Wasteland</button>
+            </div>
+          </div>
+
+          <aside id="district-inspector" class="district-inspector" aria-live="polite">
+            <div class="district-meta">
+              <span class="district-code">SECTOR 01 · $0 FREE</span>
+              <h3 class="district-name">Neon Downtown</h3>
+              <p class="district-desc">
+                Vertical glass canyons, rain-slick drift avenues &amp; holographic financial spires at the glowing heart of Megaworld.
+              </p>
+              <a href="/play/?city=neon_downtown" class="btn btn-acid btn-sm" style="margin-top:10px;align-self:flex-start">
+                <span>Spawn in Sector (/play/)</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="district-stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="district-stat">
+                <span class="district-stat-label">Sector Code</span>
+                <span class="district-stat-val">SECTOR 01 · X: 0m · Y: 0m</span>
+              </div>
+              <div class="district-stat">
+                <span class="district-stat-label">Speed Limit</span>
+                <span class="district-stat-val">75 m/s (270 km/h)</span>
+              </div>
+              <div class="district-stat">
+                <span class="district-stat-label">Iconic Landmarks</span>
+                <span class="district-stat-val">Nexus Tower · Vaults · Prism Plaza</span>
+              </div>
+              <div class="district-stat">
+                <span class="district-stat-label">Top Activities</span>
+                <span class="district-stat-val">5-Star Pursuit · Heists · Drift</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- 4 Sleek Editorial Free Portal Cards (linking /play/, /world/, /hub/, /mmo/, /wiki/) -->
+          <div class="portal-row" aria-label="Free GTA NEON CITY web portals">
+            <a class="portal-card" href="/play/">
+              <div class="portal-card-top">
+                <span class="portal-index">01 · /PLAY/</span>
+                <span class="portal-arrow" aria-hidden="true">→</span>
+              </div>
+              <div>
+                <h3 class="portal-title" data-en="Instant Browser Game" data-zh-tw="網頁即時遊玩版">Instant Browser Game</h3>
+                <p class="portal-desc" data-en="Full 6-city open world, 12× day/night weather, street chases, and cloud auto-save." data-zh-tw="完整六城開放世界、12× 晝夜天氣、街頭警匪追逐與自動雲端存檔。">Full 6-city open world, 12× day/night weather, street chases, and cloud auto-save.</p>
+              </div>
+            </a>
+
+            <article class="portal-card">
+              <div class="portal-card-top">
+                <span class="portal-index">02 · /WORLD/ · /MMO/</span>
+                <span class="portal-arrow" aria-hidden="true">→</span>
+              </div>
+              <div>
+                <h3 class="portal-title" data-en="Living World &amp; MMO" data-zh-tw="永續世界與 MMO">Living World &amp; MMO</h3>
+                <p class="portal-desc" data-en="24/7 12× society, 6-city elections, 30-sector turf wars, and shared multiplayer sessions." data-zh-tw="24/7 12× 永續社會、六城選舉、30 板塊幫派領地戰與多人共享世界。">24/7 12× society, 6-city elections, 30-sector turf wars, and shared multiplayer sessions.</p>
+                <div class="stage-controls" style="margin-top:12px;flex-wrap:wrap">
+                  <a href="/world/" class="badge badge-acid" data-en="Living World →" data-zh-tw="永續世界 →">Living World →</a>
+                  <a href="/mmo/" class="badge badge-ice" data-en="MMO Portal →" data-zh-tw="MMO 入口 →">MMO Portal →</a>
+                </div>
+              </div>
+            </article>
+
+            <a class="portal-card" href="/hub/">
+              <div class="portal-card-top">
+                <span class="portal-index">03 · /HUB/</span>
+                <span class="portal-arrow" aria-hidden="true">→</span>
+              </div>
+              <div>
+                <h3 class="portal-title" data-en="6-City Citizen Hub" data-zh-tw="六城市民中樞">6-City Citizen Hub</h3>
+                <p class="portal-desc" data-en="12-ticker stock exchange, NeonCoin, 16×16 apartment blueprints, co-op heists &amp; GP racing." data-zh-tw="12 檔城市股市與 NeonCoin、16×16 公寓藍圖、多人合作劫案與大獎賽。">12-ticker stock exchange, NeonCoin, 16×16 apartment blueprints, co-op heists &amp; GP racing.</p>
+              </div>
+            </a>
+
+            <a class="portal-card" href="/wiki/">
+              <div class="portal-card-top">
+                <span class="portal-index">04 · /WIKI/</span>
+                <span class="portal-arrow" aria-hidden="true">→</span>
+              </div>
+              <div>
+                <h3 class="portal-title" data-en="Official Player Wiki" data-zh-tw="官方玩家百科">Official Player Wiki</h3>
+                <p class="portal-desc" data-en="Bilingual field manual for controls, 6-city landmarks, vehicles, and neural AI systems." data-zh-tw="完整雙語操作指南、六城地標圖鑑、載具規格與神經 AI 系統解析。">Bilingual field manual for controls, 6-city landmarks, vehicles, and neural AI systems.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: LIVE 5-TIER NEURAL AI SPEED RACE -->
+    <section class="section race-section" id="ai-race" aria-labelledby="race-title">
+      <div class="container">
+        <div class="section-head" data-enter>
+          <div>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-index">03</span>
+              <span data-en="LIVE 5-TIER AI BENCHMARK" data-zh-tw="5 階神經 AI 即時競速實測">LIVE 5-TIER AI BENCHMARK</span>
+            </p>
+            <h2
+              id="race-title"
+              class="section-title"
+              data-en="Five Neural Tiers. One 8-Mission Circuit."
+              data-zh-tw="五階神經 AI，同場 8 任務極速對決"
+            >Five Neural Tiers. One 8-Mission Circuit.</h2>
+          </div>
+          <p
+            class="section-lede"
+            data-en="Watch Built-in AutoPilot ($0) race head-to-head against Model 1 Normal ($2), Model 2 Crazy ($4), Model 3 GOD ($8), and Model 4 APEX ($14.99)."
+            data-zh-tw="即時見證免費內建輔助 ($0) 與 Model 1 普通 ($2)、Model 2 狂暴 ($4)、Model 3 戰神 ($8) 及 Model 4 APEX ($14.99) 的壓倒性速度差。"
+          >
+            Watch Built-in AutoPilot ($0) race head-to-head against Model 1 Normal ($2), Model 2 Crazy ($4), Model 3 GOD ($8), and Model 4 APEX ($14.99).
+          </p>
         </div>
 
-        <div id="ai-store-grid" class="ai-store-grid"></div>
+        <div class="race-shell">
+          <div class="race-controls">
+            <div class="race-controls-group">
+              <button
+                type="button"
+                id="race-replay-btn"
+                class="race-btn is-primary"
+                data-en="Replay Race"
+                data-zh-tw="重播競速"
+              >Replay Race</button>
+              <button
+                type="button"
+                id="race-toggle-btn"
+                class="race-btn"
+                aria-pressed="false"
+                data-label-pause="Pause Race"
+                data-label-play="Resume Race"
+              >
+                <span class="btn-label" data-en="Pause / Resume" data-zh-tw="暫停 / 繼續">Pause / Resume</span>
+              </button>
+            </div>
+            <div class="race-clock">
+              <span class="badge badge-amber">APEX #1 · &lt;30s</span>
+              <span id="race-telemetry-summary" aria-live="polite">
+                Built-in $0 (460.6s) · Normal $2 (372.4s) · Crazy $4 (319.5s) · GOD $8 (~62s) · APEX $14.99 (&lt;30s)
+              </span>
+            </div>
+          </div>
 
-        <div class="license-panel">
-          <h3 data-i18n="key_title">Activate Your Purchased AI License Key</h3>
-          <p data-i18n="key_desc">After purchasing on Gumroad or Stripe, paste your NEONV5-... license key below to activate your AI tier on this device.</p>
-          <form id="license-activate-form" class="license-form">
-            <input type="text" id="license-key-input" autocomplete="off" spellcheck="false" placeholder="Paste NEONV5-... license key here">
-            <button type="submit" class="btn btn-secondary" data-i18n="key_btn">Activate Key</button>
+          <div class="race-canvas-wrap">
+            <canvas
+              id="ai-race-canvas"
+              width="1160"
+              height="340"
+              data-sku-0="ai_builtin"
+              data-sku-1="ai_model1_normal"
+              data-sku-2="ai_model2_crazy"
+              data-sku-3="ai_model3_god"
+              data-sku-4="ai_model4_apex"
+              tabindex="0"
+              role="region"
+              aria-label="Live 5-tier Neural AI speed race comparing Built-in AutoPilot ($0), Model 1 Normal AI ($2.00), Model 2 Crazy AI ($4.00), Model 3 GOD AI ($8.00), and Model 4 APEX Mode ($14.99). Click or press Arrow keys and Enter to inspect a tier."
+            ></canvas>
+            <div class="race-hud" aria-hidden="true">
+              <span class="badge" data-en="CLICK ANY LANE TO INSPECT" data-zh-tw="點擊任意賽道查看階級">CLICK ANY LANE TO INSPECT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: OFFICIAL AI AUTO-PILOT STORE -->
+    <section class="section store-section" id="store" aria-labelledby="store-title">
+      <div class="container">
+        <div class="section-head" data-enter>
+          <div>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-index">04</span>
+              <span data-i18n="store_eyebrow">AI NEURAL STORE</span>
+            </p>
+            <h2 id="store-title" class="section-title" data-i18n="store_title">4 AI Speed Tiers · Live Checkout</h2>
+          </div>
+          <p
+            class="section-lede"
+            data-en="One-time digital unlock keys via Stripe or Gumroad — zero subscriptions, instant browser activation."
+            data-zh-tw="透過 Stripe 或 Gumroad 一次買斷數位授權金鑰——零月費訂閱，瀏覽器即刻解鎖。"
+          >
+            One-time digital unlock keys via Stripe or Gumroad — zero subscriptions, instant browser activation.
+          </p>
+        </div>
+
+        <div class="free-strip">
+          <div class="free-strip-copy">
+            <p class="free-strip-eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-en="WHOLE GAME ENTRY — $0.00 FREE FOREVER" data-zh-tw="完整遊戲入場 — $0.00 永久免費">WHOLE GAME ENTRY — $0.00 FREE FOREVER</span>
+            </p>
+            <h3
+              class="free-strip-title"
+              data-en="All 6 Cities &amp; Every Free Portal Included"
+              data-zh-tw="六大都市與所有官方入口全數免費開放"
+            >All 6 Cities &amp; Every Free Portal Included</h3>
+            <p
+              class="free-strip-desc"
+              data-en="Play the complete 6-city open world, 204+ activities, Built-in AutoPilot, Living World, Citizen Hub, MMO &amp; Wiki for $0 before spending a cent."
+              data-zh-tw="花任何一分錢前即可 $0 暢玩完整六城開放世界、204+ 玩法、內建自動輔助、永續世界、市民中樞、MMO 與百科。"
+            >
+              Play the complete 6-city open world, 204+ activities, Built-in AutoPilot, Living World, Citizen Hub, MMO &amp; Wiki for $0 before spending a cent.
+            </p>
+          </div>
+          <div class="free-strip-right">
+            <span class="free-strip-price">$0.00</span>
+            <a href="/play/" class="btn btn-acid">
+              <span data-en="PLAY FREE" data-zh-tw="免費開玩">PLAY FREE</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="norefund-strip" role="note" aria-label="Strict no-refund policy disclosure">
+          <span class="norefund-tag" data-i18n="norefund_tag">ALL SALES FINAL</span>
+          <p class="norefund-text">
+            <strong data-en="ALL DIGITAL SALES FINAL — STRICTLY NO REFUNDS." data-zh-tw="所有數位商品售出恕不退費（STRICTLY NO REFUNDS）。">ALL DIGITAL SALES FINAL — STRICTLY NO REFUNDS.</strong>
+            <span data-en=" Test the $0 free game on your device first before unlocking any optional AI tier." data-zh-tw=" 購買任何付費 AI 階級前，請先於您的裝置免費試玩 $0 完整基礎版。"> Test the $0 free game on your device first before unlocking any optional AI tier.</span>
+            <a href="/legal/#refunds" style="text-decoration:underline;color:var(--acid);margin-left:6px" data-en="Read Policy" data-zh-tw="閱讀條款">Read Policy</a>
+          </p>
+        </div>
+
+        <!-- Dynamically rendered by /static/site_v5.js with Model 1 ($2.00), Model 2 ($4.00), Model 3 ($8.00), Model 4 APEX ($14.99) -->
+        <div id="ai-store-grid" class="tier-grid" aria-live="polite"></div>
+
+        <noscript>
+          <div class="tier-grid">
+            <article class="tier-card">
+              <div class="tier-head"><span class="tier-code">MODEL 01</span><span class="badge badge-ice">30M STEPS</span></div>
+              <h3 class="tier-name">Model 1 — Normal AI</h3>
+              <p class="tier-tagline">30M-step PPO neural driver built for clean, consistent 8/8 city clears (~372.4s).</p>
+              <div class="tier-price-row"><span class="tier-price">$2.00</span><span class="tier-period">USD · ONE-TIME</span></div>
+            </article>
+            <article class="tier-card">
+              <div class="tier-head"><span class="tier-code">MODEL 02</span><span class="badge badge-acid">-53s FASTER</span></div>
+              <h3 class="tier-name">Model 2 — Crazy AI</h3>
+              <p class="tier-tagline">40M-step aggressive drift policy clocking ~319.5s with 0 recovers.</p>
+              <div class="tier-price-row"><span class="tier-price">$4.00</span><span class="tier-period">USD · ONE-TIME</span></div>
+            </article>
+            <article class="tier-card">
+              <div class="tier-head"><span class="tier-code">MODEL 03</span><span class="badge badge-crimson">163+ m/s HYPER</span></div>
+              <h3 class="tier-name">Model 3 — GOD AI</h3>
+              <p class="tier-tagline">163+ m/s hyper-speed telemetry fused with diagonal lag-blink warps (~62s).</p>
+              <div class="tier-price-row"><span class="tier-price">$8.00</span><span class="tier-period">USD · ONE-TIME</span></div>
+            </article>
+            <article class="tier-card is-apex">
+              <div class="tier-head"><span class="tier-code">MODEL 04 · FLAGSHIP</span><span class="badge badge-amber">SUB-30s</span></div>
+              <h3 class="tier-name">Model 4 — APEX Mode</h3>
+              <p class="tier-tagline">Flagship sub-30s target, 0 fails — Quantum time-freeze, 0-frame cancel &amp; Held-Karp TSP.</p>
+              <div class="tier-price-row"><span class="tier-price">$14.99</span><span class="tier-period">USD · ONE-TIME</span></div>
+            </article>
+          </div>
+        </noscript>
+
+        <!-- Digital License Key Activator -->
+        <div class="license-box" id="license-activator">
+          <div>
+            <h3 class="license-box-title" data-i18n="license_title">Already have a NEONV5 License Key?</h3>
+            <p class="license-box-desc" data-i18n="license_desc">
+              Paste your signed NEONV5-&lt;payload&gt;.&lt;sig&gt; key to unlock your AI models instantly on this device.
+            </p>
+            <div id="unlocked-status" class="license-status is-info" aria-live="polite" style="margin-top:8px">
+              <span class="mono">Free Base ($0) active — no paid AI tiers unlocked on this browser yet.</span>
+            </div>
+          </div>
+
+          <form id="license-activate-form" class="license-form" novalidate>
+            <label for="license-key-input" class="sr-only">Digital License Key</label>
+            <input
+              type="text"
+              id="license-key-input"
+              name="license_key"
+              class="license-input"
+              placeholder="NEONV5-&lt;payload&gt;.&lt;signature&gt;"
+              data-i18n-placeholder="license_placeholder"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            >
+            <button type="submit" class="btn btn-acid" data-i18n="license_btn">Activate Key</button>
           </form>
-          <div id="license-feedback" class="license-msg"></div>
-          <div id="unlocked-status" class="unlocked-status"></div>
+
+          <div id="license-feedback" class="license-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: FAQ ACCORDION -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head" data-enter>
+          <div>
+            <p class="section-eyebrow">
+              <span class="section-eyebrow-index">05</span>
+              <span data-i18n="faq_eyebrow">BRIEFING &amp; POLICY</span>
+            </p>
+            <h2 id="faq-title" class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+          </div>
+          <p
+            class="section-lede"
+            data-en="Clear terms on $0 entry, all 5 AI speed tiers, PWA mobile play, instant license unlock, and strict no-refund digital policy."
+            data-zh-tw="完整說明 $0 免費入場、5 階 AI 速度差異、PWA 手機安裝、即時授權解鎖與數位商品不退費政策。"
+          >
+            Clear terms on $0 entry, all 5 AI speed tiers, PWA mobile play, instant license unlock, and strict no-refund digital policy.
+          </p>
+        </div>
+
+        <div id="faq-list" class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" id="faq-trigger-free-entry" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-free-entry">
+              <span>Is GTA Neon City really $0 free to play? What is included at entry?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-free-entry" class="faq-panel" role="region" aria-labelledby="faq-trigger-free-entry">
+              <div class="faq-panel-inner">
+                <p>Yes — entry is 100% free ($0 forever, zero subscription). You can jump straight into the playable browser edition (/play/), roam the 6-city Megaworld, enter the Living World (/world/) and Citizen Hub (/hub/), or download the open-source Python desktop engine without entering a credit card.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" id="faq-trigger-ai-tiers" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-ai-tiers">
+              <span>How do the 5 AI speed tiers differ (Free Base vs. Models 1–4)?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-ai-tiers" class="faq-panel" role="region" aria-labelledby="faq-trigger-ai-tiers" hidden>
+              <div class="faq-panel-inner">
+                <p>Tier 0 (Free $0) gives you full manual control and baseline autopilot. Model 1 — Normal AI ($2.00) runs a 30M-step PPO policy clearing 8/8 checkpoints in ~372.4s. Model 2 — Crazy AI ($4.00) upgrades to 40M steps at ~319.5s with 0 recovers (-53s faster). Model 3 — GOD AI ($8.00) unleashes 163+ m/s hyper-speed with diagonal lag-blink warps. Model 4 — APEX Mode ($14.99) is our flagship engine targeting sub-30s 0-fail runs using Quantum time-freeze, 0-frame cancel, and exact Held-Karp TSP routing.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" id="faq-trigger-mobile-pwa" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-mobile-pwa">
+              <span>Can I play smoothly on iPhone, iPad, or Android as a PWA?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-mobile-pwa" class="faq-panel" role="region" aria-labelledby="faq-trigger-mobile-pwa" hidden>
+              <div class="faq-panel-inner">
+                <p>Yes. GTA Neon City ships as a zero-CDN Progressive Web App (/manifest.webmanifest + /sw.js) with responsive touch controls, notched safe-area framing, and Add-to-Home-Screen full-screen launch on iOS Safari, iPadOS, and Android Chrome — zero App Store download required.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" id="faq-trigger-digital-unlock" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-digital-unlock">
+              <span>How does instant Stripe or Gumroad digital unlock work?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-digital-unlock" class="faq-panel" role="region" aria-labelledby="faq-trigger-digital-unlock" hidden>
+              <div class="faq-panel-inner">
+                <p>After completing live Stripe Checkout, Stripe redirects you straight back to newgod.vip where your purchased AI SKU automatically unlocks and saves locally in your browser within seconds. You can also activate or transfer entitlements across browsers and desktop anytime by pasting your NEONV5-... license key into the License Key Activator above. Gumroad checkout supports the same instant digital license workflow as soon as linked.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" id="faq-trigger-no-refund" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-no-refund">
+              <span>What is the refund policy for paid AI tier upgrades?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div id="faq-panel-no-refund" class="faq-panel" role="region" aria-labelledby="faq-trigger-no-refund" hidden>
+              <div class="faq-panel-inner">
+                <p>All digital sales are strictly final — NO REFUNDS. Because every AI model tier is an instant-delivery digital entitlement unlocked immediately upon payment (and the full base game is $0 free to test on your exact device first), completed purchases cannot be refunded, exchanged, or reversed.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <div id="checkout-modal" class="modal-backdrop" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title-heading">
-      <h3 id="modal-title-heading" data-i18n="modal_title">Complete AI Model Checkout</h3>
-      <div id="modal-item-summary" class="modal-summary"></div>
-      <label class="modal-agree">
-        <input type="checkbox" id="modal-norefund-check">
-        <span data-i18n="modal_agree">I understand that all digital AI model purchases are FINAL with NO REFUNDS.</span>
-      </label>
-      <div class="modal-actions">
-        <button type="button" id="modal-gumroad-btn" class="btn btn-gumroad" data-i18n="modal_gumroad_btn">Continue to Gumroad Checkout</button>
-        <button type="button" id="modal-stripe-btn" class="btn btn-stripe" data-i18n="modal_stripe_btn">Continue to Stripe Checkout</button>
-        <button type="button" id="modal-close-btn" class="btn btn-secondary" data-i18n="modal_cancel">Close</button>
-      </div>
-      <p id="modal-status-note" class="modal-note"></p>
-    </div>
-  </div>
+  <!-- Studio Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#hero" aria-label="GTA NEON CITY Home">
+            <img src="/static/icon_neon_v5.svg" alt="" width="24" height="24" loading="lazy" decoding="async">
+            <span class="brand-text">
+              <span class="brand-name">GTA NEON CITY</span>
+              <span class="brand-tag">V5</span>
+            </span>
+          </a>
+          <p
+            class="footer-manifesto"
+            data-en="Free 6-city cyberpunk open world in your browser. Zero download, zero external CDN dependencies. All digital AI Auto-Pilot sales are final — strictly no refunds."
+            data-zh-tw="免安裝六大都市賽博龐克開放世界瀏覽器遊戲，零外部 CDN 依賴。所有數位 AI 自動駕駛升級售出恕不退費。"
+          >
+            Free 6-city cyberpunk open world in your browser. Zero download, zero external CDN dependencies. All digital AI Auto-Pilot sales are final — strictly no refunds.
+          </p>
+        </div>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span data-i18n="footer_copy">GTA NEON CITY · 6-City Open World · Zero External CDNs · All Digital Sales Final (No Refunds)</span>
-      <div class="footer-links">
-        <a href="/play/">/play/</a>
-        <a href="/world/">/world/</a>
-        <a href="/hub/">/hub/</a>
-        <a href="/mmo/">/mmo/</a>
-        <a href="/wiki/">/wiki/</a>
-        <a href="/legal/">/legal/</a>
+        <div>
+          <h3 class="footer-col-title" data-en="Free Portals" data-zh-tw="免費入口">Free Portals</h3>
+          <ul class="footer-links">
+            <li><a href="/play/">Play Browser Game (/play/)</a></li>
+            <li><a href="/world/">Living World (/world/)</a></li>
+            <li><a href="/hub/">Citizen Hub (/hub/)</a></li>
+            <li><a href="/mmo/">MMO Portal (/mmo/)</a></li>
+            <li><a href="/wiki/">Official Wiki (/wiki/)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-en="Sections" data-zh-tw="快速導覽">Sections</h3>
+          <ul class="footer-links">
+            <li><a href="#play-stage">Inline Game Stage</a></li>
+            <li><a href="#world">6-City Megalopolis</a></li>
+            <li><a href="#ai-race">Live 5-Tier AI Race</a></li>
+            <li><a href="#store">AI Auto-Pilot Store</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-en="Legal &amp; Policy" data-zh-tw="法律與政策">Legal &amp; Policy</h3>
+          <ul class="footer-links">
+            <li><a href="/legal/">Legal Overview</a></li>
+            <li><a href="/legal/#terms">Terms of Service</a></li>
+            <li><a href="/legal/#privacy">Privacy Notice</a></li>
+            <li><a href="/legal/#refunds">Strict No-Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>GTA NEON CITY Studio · https://newgod.vip</span>
+        <span>Whole Game $0 Free · AI Tiers $2–$14.99 · All Digital Sales Final</span>
       </div>
     </div>
   </footer>
 
+  <!-- Mobile Sticky Play Bar -->
+  <div class="mobile-playbar" role="region" aria-label="Quick launch bar">
+    <div class="mobile-playbar-meta">
+      <span class="mobile-playbar-title">GTA NEON CITY</span>
+      <span class="mobile-playbar-sub" data-en="6 CITIES · $0 FREE ENTRY" data-zh-tw="六大都市 · $0 免費開玩">6 CITIES · $0 FREE ENTRY</span>
+    </div>
+    <a href="/play/" class="btn btn-acid btn-sm" data-en="PLAY FREE" data-zh-tw="免費開玩">PLAY FREE</a>
+  </div>
+
+  <!-- Checkout Confirmation Modal -->
+  <div
+    id="checkout-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <div class="modal-head">
+        <div>
+          <div id="modal-eyebrow" class="modal-eyebrow">STRIPE LIVE CHECKOUT · PCI-SAFE</div>
+          <h2 id="modal-title" class="modal-title">Confirm Digital AI Unlock</h2>
+        </div>
+        <button type="button" id="modal-close-btn" class="btn-icon" data-modal-close="true" aria-label="Close checkout dialog">&times;</button>
+      </div>
+
+      <div id="modal-item-summary" class="modal-summary">
+        <div>
+          <div id="modal-summary-name" class="modal-summary-name">Select an AI Auto-Pilot Model</div>
+          <div id="modal-summary-meta" class="modal-summary-meta">One-time digital license key · Instant browser unlock</div>
+        </div>
+        <div id="modal-summary-price" class="modal-summary-price">$0.00 USD</div>
+      </div>
+
+      <label class="modal-agree" for="modal-norefund-check">
+        <input type="checkbox" id="modal-norefund-check" required>
+        <span id="modal-norefund-text">
+          <strong>All Digital Sales Final — No Refunds.</strong> I understand this AI tier is an instant-delivery digital unlock and cannot be refunded once purchased.
+        </span>
+      </label>
+
+      <div id="modal-status-note" class="license-status" data-modal-status="true" role="status" aria-live="polite" style="margin-bottom:12px"></div>
+
+      <div class="modal-actions">
+        <button type="button" id="modal-stripe-btn" class="btn btn-stripe-primary" disabled aria-disabled="true">
+          <span id="modal-stripe-btn-label">Pay with Stripe</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" id="modal-gumroad-btn" class="btn btn-gumroad-alt" disabled aria-disabled="true">
+          <span id="modal-gumroad-btn-label">Buy on Gumroad</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <p id="modal-footnote" class="modal-footnote">
+        Encrypted external checkout · Zero card data touches newgod.vip · Instant unlock on return.
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts (Exact Required Order — Zero External CDNs) -->
   <script src="/static/payment_config.js"></script>
-  <script src="/static/site_v5.js"></script>
+  <script src="/static/tier_icons.js"></script>
+  <script src="/static/hero_fx.js" defer></script>
+  <script src="/static/site_v5.js" defer></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(function () {});
-    }
+    (function () {
+      var heroLaunch = document.getElementById('launch-inline-game');
+      var stageEl = document.getElementById('play-stage');
+      if (heroLaunch && stageEl) {
+        heroLaunch.addEventListener('click', function () {
+          stageEl.scrollIntoView({
+            behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        });
+      }
+      var stageTriggers = document.querySelectorAll('[data-trigger-inline]');
+      for (var i = 0; i < stageTriggers.length; i += 1) {
+        stageTriggers[i].addEventListener('click', function () {
+          if (heroLaunch) heroLaunch.click();
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>

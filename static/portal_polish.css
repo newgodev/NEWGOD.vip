@@ -1,0 +1,155 @@
+/* ==========================================================================
+   GTA NEON CITY (https://newgod.vip) — Sub-Portal Additive Polish Layer
+   Injected into: /play/, /world/, /hub/, /mmo/, /wiki/
+   Zero external CDNs · Zero destructive layout overrides · WCAG 2.2 AA/AAA
+   ========================================================================== */
+
+:root {
+  --ng-obsidian: #050608;
+  --ng-obsidian-elev: #0c0e13;
+  --ng-ivory: #f5f2eb;
+  --ng-lime: #c6ff00;
+  --ng-lime-glow: rgba(198, 255, 0, 0.24);
+  --ng-crimson: #ff3355;
+  --ng-scroll-track: #080a0e;
+  --ng-scroll-thumb: rgba(198, 255, 0, 0.36);
+  --ng-scroll-thumb-hover: rgba(198, 255, 0, 0.72);
+}
+
+/* 1. Signature Studio Text Selection */
+::selection {
+  background-color: var(--ng-lime);
+  color: var(--ng-obsidian);
+}
+
+/* 2. Crisp WCAG Keyboard Focus Outlines (#c6ff00) */
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [tabindex],
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"]
+):focus-visible {
+  outline: 2px solid var(--ng-lime) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px var(--ng-lime-glow) !important;
+}
+
+@media (forced-colors: active) {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex],
+    [role="button"],
+    [role="link"],
+    [role="tab"]
+  ):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+    box-shadow: none !important;
+  }
+}
+
+/* 3. Zero Tap-Delay on Interactive Controls (Preserves Canvas touch-action: none) */
+:where(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  summary,
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="switch"],
+  [tabindex]:not([tabindex="-1"])
+) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(198, 255, 0, 0.14);
+}
+
+/* 4. Crisp Volcanic Obsidian + Acid-Lime Scrollbars (Firefox + WebKit/Blink) */
+html,
+body,
+main,
+section,
+aside,
+nav,
+dialog,
+pre,
+textarea,
+[class*="scroll"],
+[class*="panel"],
+[class*="modal"],
+[class*="drawer"],
+[class*="table"] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ng-scroll-thumb) var(--ng-scroll-track);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ng-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ng-scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--ng-scroll-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ng-scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--ng-scroll-track);
+}
+
+/* 5. Accessible Screen-Reader Utility (Opt-In, Non-Invasive) */
+.ng-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* 6. Reduced-Motion Safety (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

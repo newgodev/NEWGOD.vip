@@ -1,0 +1,706 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="megalopolis-map" class="neon-megalopolis-map" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="GTA NEON CITY Megalopolis Tactical Transit and Topography Map">
+  <title>GTA NEON CITY — Megalopolis Tactical Transit &amp; Topography Map</title>
+  <desc>Interactive tactical cartography of all six GTA NEON CITY districts: Sector 01 Neon Downtown, Sector 02 Harbor Docks, Sector 03 Skybridge Foundry, Sector 04 Sakura Oldtown, Sector 05 Oasis Casino, and Sector 06 Orbital Wasteland.</desc>
+
+  <defs>
+    <style>
+      .neon-megalopolis-map {
+        background: #050608;
+        font-family: 'JetBrains Mono', 'SFMono-Regular', 'Cascadia Code', Consolas, ui-monospace, monospace;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .neon-megalopolis-map .hud-title {
+        font-family: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        fill: #f5f2eb;
+      }
+      .neon-megalopolis-map .hud-sub {
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        fill: #f5f2eb;
+        fill-opacity: 0.54;
+      }
+      .neon-megalopolis-map .grid-coord {
+        font-size: 7.5px;
+        letter-spacing: 0.08em;
+        fill: #f5f2eb;
+        fill-opacity: 0.34;
+      }
+      .neon-megalopolis-map .water-label {
+        font-size: 8.5px;
+        letter-spacing: 0.24em;
+        fill: #38bdf8;
+        fill-opacity: 0.42;
+      }
+      .neon-megalopolis-map .route-badge-text {
+        font-size: 7px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .neon-megalopolis-map .district-zone {
+        cursor: pointer;
+        outline: none;
+      }
+      .neon-megalopolis-map .district-poly {
+        transition: fill 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                    fill-opacity 220ms ease,
+                    stroke 220ms ease,
+                    stroke-width 220ms ease,
+                    stroke-opacity 220ms ease;
+      }
+      .neon-megalopolis-map .district-detail {
+        transition: stroke-opacity 220ms ease, fill-opacity 220ms ease;
+        pointer-events: none;
+      }
+      .neon-megalopolis-map .district-label-plate {
+        transition: fill 220ms ease, stroke 220ms ease, stroke-opacity 220ms ease;
+      }
+      .neon-megalopolis-map .district-label-main {
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.085em;
+        fill: #f5f2eb;
+        transition: fill 220ms ease;
+      }
+      .neon-megalopolis-map .district-label-sub {
+        font-size: 6.8px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        fill: #f5f2eb;
+        fill-opacity: 0.56;
+      }
+      .neon-megalopolis-map .beacon-coord {
+        font-size: 6.8px;
+        letter-spacing: 0.09em;
+        fill: #f5f2eb;
+        fill-opacity: 0.58;
+        pointer-events: none;
+      }
+      .neon-megalopolis-map .beacon-pulse {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: neonBeaconPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .neon-megalopolis-map .district-zone:hover .district-poly,
+      .neon-megalopolis-map .district-zone:focus-visible .district-poly,
+      .neon-megalopolis-map .district-zone.is-active .district-poly,
+      .neon-megalopolis-map .district-zone[data-active="true"] .district-poly,
+      .neon-megalopolis-map .district-zone[aria-selected="true"] .district-poly {
+        fill-opacity: 0.30;
+        stroke-width: 2.1;
+        stroke-opacity: 1;
+      }
+      .neon-megalopolis-map .district-zone:hover .district-detail,
+      .neon-megalopolis-map .district-zone.is-active .district-detail,
+      .neon-megalopolis-map .district-zone[data-active="true"] .district-detail,
+      .neon-megalopolis-map .district-zone[aria-selected="true"] .district-detail {
+        stroke-opacity: 0.72;
+      }
+      .neon-megalopolis-map .district-zone:hover .district-label-plate,
+      .neon-megalopolis-map .district-zone:focus-visible .district-label-plate,
+      .neon-megalopolis-map .district-zone.is-active .district-label-plate,
+      .neon-megalopolis-map .district-zone[data-active="true"] .district-label-plate,
+      .neon-megalopolis-map .district-zone[aria-selected="true"] .district-label-plate {
+        fill: #0b1017;
+        stroke: #c6ff00;
+        stroke-opacity: 0.95;
+      }
+      .neon-megalopolis-map .district-zone:hover .district-label-main,
+      .neon-megalopolis-map .district-zone:focus-visible .district-label-main,
+      .neon-megalopolis-map .district-zone.is-active .district-label-main,
+      .neon-megalopolis-map .district-zone[data-active="true"] .district-label-main,
+      .neon-megalopolis-map .district-zone[aria-selected="true"] .district-label-main {
+        fill: #c6ff00;
+      }
+      @keyframes neonBeaconPulse {
+        0% { transform: scale(0.86); opacity: 0.75; }
+        70% { transform: scale(1.65); opacity: 0; }
+        100% { transform: scale(1.65); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .neon-megalopolis-map .beacon-pulse { animation: none; opacity: 0.4; }
+        .neon-megalopolis-map .district-poly,
+        .neon-megalopolis-map .district-detail,
+        .neon-megalopolis-map .district-label-plate,
+        .neon-megalopolis-map .district-label-main { transition: none; }
+      }
+    </style>
+
+    <!-- Atmospheric obsidian radial backdrop -->
+    <radialGradient id="nm-bg-grad" cx="48%" cy="46%" r="64%">
+      <stop offset="0%" stop-color="#0d131c"/>
+      <stop offset="56%" stop-color="#070a0f"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </radialGradient>
+
+    <!-- Neon Bay deepwater wash -->
+    <radialGradient id="nm-bay-grad" cx="38%" cy="78%" r="58%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle glow filters for primary transit arteries & beacons -->
+    <filter id="nm-glow-lime" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="nm-glow-ice" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.1" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="nm-glow-amber" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Fine 20px architectural subgrid -->
+    <pattern id="nm-subgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f5f2eb" stroke-width="0.5" stroke-opacity="0.032"/>
+    </pattern>
+
+    <!-- Major 80px tactical grid -->
+    <pattern id="nm-majorgrid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="url(#nm-subgrid)"/>
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#f5f2eb" stroke-width="0.65" stroke-opacity="0.075"/>
+      <path d="M -3 0 H 3 M 0 -3 V 3" fill="none" stroke="#f5f2eb" stroke-width="0.7" stroke-opacity="0.22"/>
+    </pattern>
+
+    <!-- Sonar water diagonal hatch -->
+    <pattern id="nm-water-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#38bdf8" stroke-width="0.6" stroke-opacity="0.07"/>
+    </pattern>
+
+    <!-- Industrial foundry micro-hatch -->
+    <pattern id="nm-foundry-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ffb000" stroke-width="0.6" stroke-opacity="0.14"/>
+    </pattern>
+
+    <!-- Launchpad exclusion diagonal hatch -->
+    <pattern id="nm-hazard-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#ffb000" stroke-width="0.7" stroke-opacity="0.12"/>
+    </pattern>
+
+    <!-- Viewport clip -->
+    <clipPath id="nm-frame-clip">
+      <rect x="20" y="20" width="920" height="520"/>
+    </clipPath>
+  </defs>
+
+  <!-- ==================== LAYER 0: BASE OBSIDIAN & COORDINATE GRID ==================== -->
+  <g id="layer-backdrop">
+    <rect x="0" y="0" width="960" height="560" fill="url(#nm-bg-grad)"/>
+    <rect x="20" y="20" width="920" height="520" fill="url(#nm-bay-grad)"/>
+    <rect x="20" y="20" width="920" height="520" fill="url(#nm-majorgrid)"/>
+  </g>
+
+  <!-- ==================== LAYER 1: NEON BAY HYDROLOGY & TOPOGRAPHY ==================== -->
+  <g id="layer-topography" clip-path="url(#nm-frame-clip)">
+    <!-- Deepwater sonar hatch basin in Neon Bay & Eastern Strait -->
+    <path d="M 20 336 L 68 346 L 86 432 L 154 456 L 222 464 L 298 424 L 348 366 L 456 374 L 542 362 L 522 448 L 578 504 L 672 510 L 748 468 L 766 364 L 774 446 L 858 474 L 940 436 L 940 540 L 20 540 Z"
+          fill="url(#nm-water-hatch)"/>
+
+    <!-- Mainland coastal shelf mass (subtle raised obsidian-slate landmass behind inner sectors) -->
+    <path d="M 20 20 L 826 20 L 832 108 L 804 202 L 758 272 L 622 280 L 584 344 L 456 368 L 354 344 L 336 286 L 266 280 L 262 296 L 342 324 L 348 362 L 298 416 L 210 460 L 96 428 L 52 344 L 46 254 L 20 226 Z"
+          fill="#0b1017" fill-opacity="0.72" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.22"/>
+
+    <!-- Peninsula & Eastern Atoll coastal shelf silhouettes -->
+    <path d="M 578 332 L 704 328 L 744 378 L 728 460 L 656 502 L 574 492 L 526 442 L 542 378 Z"
+          fill="#0b1017" fill-opacity="0.72" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.22"/>
+    <path d="M 808 190 L 922 204 L 942 290 L 932 422 L 854 456 L 776 424 L 764 316 L 784 242 Z"
+          fill="#0b1017" fill-opacity="0.68" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.20"/>
+
+    <!-- Northern Highland topographic elevation contours -->
+    <g fill="none" stroke="#f5f2eb" stroke-linecap="round">
+      <path d="M 38 122 C 118 76, 250 62, 368 88 C 468 110, 560 70, 686 62 C 756 58, 822 76, 888 122" stroke-width="0.75" stroke-opacity="0.11"/>
+      <path d="M 64 96 C 148 58, 266 48, 378 72 C 476 92, 566 54, 688 46 C 758 42, 830 60, 908 98" stroke-width="0.65" stroke-opacity="0.08"/>
+      <path d="M 120 68 C 216 38, 324 34, 424 54 C 520 72, 614 36, 728 32" stroke-width="0.55" stroke-opacity="0.06" stroke-dasharray="4 4"/>
+    </g>
+
+    <!-- Neon Bay bathymetric coastline contours (-10m / -25m / -40m) -->
+    <g fill="none" stroke="#38bdf8">
+      <!-- -10m near-shore bathymetry -->
+      <path d="M 36 376 C 74 452, 178 486, 272 454 C 344 430, 380 388, 456 392 C 512 396, 514 456, 566 498 C 632 542, 738 518, 764 442 C 778 400, 764 336, 780 282"
+            stroke-width="0.9" stroke-opacity="0.22"/>
+      <!-- -25m mid-bay bathymetry -->
+      <path d="M 36 420 C 96 492, 206 510, 304 476 C 368 454, 398 416, 458 418 C 504 420, 496 474, 544 516 C 618 566, 756 542, 786 468"
+            stroke-width="0.75" stroke-opacity="0.13" stroke-dasharray="6 4"/>
+      <!-- -40m deepwater trench contour -->
+      <path d="M 68 476 C 154 528, 274 528, 360 486 C 414 460, 444 446, 474 454 C 500 462, 502 504, 536 534"
+            stroke-width="0.65" stroke-opacity="0.08" stroke-dasharray="2 5"/>
+      <!-- Eastern Strait inner bay contours -->
+      <path d="M 594 316 C 652 308, 718 310, 754 294 C 776 284, 796 226, 820 176"
+            stroke-width="0.75" stroke-opacity="0.16"/>
+      <path d="M 754 456 C 788 476, 868 492, 936 456"
+            stroke-width="0.75" stroke-opacity="0.14" stroke-dasharray="5 4"/>
+    </g>
+
+    <!-- Maritime shipping channel dashed lane into Harbor Docks -->
+    <path d="M 290 532 L 368 446 L 314 392 L 260 374" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.28" stroke-dasharray="4 5"/>
+    <path d="M 368 446 L 448 416 L 522 426" fill="none" stroke="#38bdf8" stroke-width="0.8" stroke-opacity="0.20" stroke-dasharray="3 5"/>
+
+    <!-- Water geographic labels -->
+    <text x="424" y="458" text-anchor="middle" class="water-label">NEON BAY</text>
+    <text x="424" y="470" text-anchor="middle" font-size="6.8" letter-spacing="0.16em" fill="#38bdf8" fill-opacity="0.30">DEEPWATER BASIN · -42M</text>
+    <text x="692" y="306" text-anchor="middle" font-size="6.8" letter-spacing="0.18em" fill="#38bdf8" fill-opacity="0.34">SAKURA LAGOON</text>
+    <text x="898" y="168" text-anchor="middle" font-size="6.8" letter-spacing="0.16em" fill="#38bdf8" fill-opacity="0.30">EASTERN STRAIT</text>
+  </g>
+
+  <!-- ==================== LAYER 2: EXPRESSWAYS & METRO RING TRANSIT ==================== -->
+  <g id="layer-transit" pointer-events="none" clip-path="url(#nm-frame-clip)">
+
+    <!-- METRO ORBITAL RING (Ice #38bdf8 smooth curved closed transit loop) -->
+    <g id="metro-ring">
+      <!-- Outer obsidian roadbed casing -->
+      <path d="M 189 164 C 284 74, 578 72, 672 164 C 742 232, 718 352, 634 396 C 516 456, 300 440, 188 340 C 122 282, 128 222, 189 164 Z"
+            fill="none" stroke="#050608" stroke-width="5.2" stroke-opacity="0.82"/>
+      <!-- Soft ice aura -->
+      <path d="M 189 164 C 284 74, 578 72, 672 164 C 742 232, 718 352, 634 396 C 516 456, 300 440, 188 340 C 122 282, 128 222, 189 164 Z"
+            fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-opacity="0.26" filter="url(#nm-glow-ice)"/>
+      <!-- Crisp metro rail line -->
+      <path d="M 189 164 C 284 74, 578 72, 672 164 C 742 232, 718 352, 634 396 C 516 456, 300 440, 188 340 C 122 282, 128 222, 189 164 Z"
+            fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.90" stroke-dasharray="10 4"/>
+
+      <!-- Inner Downtown Maglev Loop -->
+      <ellipse cx="454" cy="236" rx="74" ry="50" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.48" stroke-dasharray="5 3"/>
+
+      <!-- Metro interchange station pips along the ring -->
+      <g fill="#050608" stroke="#38bdf8" stroke-width="1.3">
+        <circle cx="436" cy="95" r="3.2"/>
+        <circle cx="716" cy="276" r="3.2"/>
+        <circle cx="420" cy="426" r="3.2"/>
+        <circle cx="141" cy="252" r="3.2"/>
+      </g>
+    </g>
+
+    <!-- BOOSTER SUPPLY FREIGHT CAUSEWAY (Hyper-Amber #ffb000 Oasis <-> Orbital link) -->
+    <g id="freight-causeway">
+      <path d="M 634 396 C 708 398, 764 360, 858 286"
+            fill="none" stroke="#050608" stroke-width="4.8" stroke-opacity="0.82"/>
+      <path d="M 634 396 C 708 398, 764 360, 858 286"
+            fill="none" stroke="#ffb000" stroke-width="2.6" stroke-opacity="0.22" filter="url(#nm-glow-amber)"/>
+      <path d="M 634 396 C 708 398, 764 360, 858 286"
+            fill="none" stroke="#ffb000" stroke-width="1.35" stroke-opacity="0.86" stroke-dasharray="6 3"/>
+    </g>
+
+    <!-- EXPRESSWAY ARTERIAL HIGHWAYS (Acid-Lime #c6ff00) -->
+    <g id="expressway-arterials">
+      <!-- E-01 Trans-Megalopolis Spine (NW -> Foundry -> Skybridge -> Downtown -> Sakura South -> Orbital Causeway -> Launchpad) -->
+      <path d="M 22 140 L 116 154 L 189 164 L 328 188 L 454 236 L 584 238 L 714 268 L 858 286"
+            fill="none" stroke="#050608" stroke-width="5.5" stroke-linejoin="round" stroke-opacity="0.86"/>
+      <path d="M 22 140 L 116 154 L 189 164 L 328 188 L 454 236 L 584 238 L 714 268 L 858 286"
+            fill="none" stroke="#c6ff00" stroke-width="3.2" stroke-linejoin="round" stroke-opacity="0.24" filter="url(#nm-glow-lime)"/>
+      <path d="M 22 140 L 116 154 L 189 164 L 328 188 L 454 236 L 584 238 L 714 268 L 858 286"
+            fill="none" stroke="#c6ff00" stroke-width="1.55" stroke-linejoin="round" stroke-opacity="0.94"/>
+
+      <!-- E-02 Bayfront Cross-Arterial (Harbor Docks -> Harbor Skyway -> Downtown -> Sakura Oldtown -> North Exit) -->
+      <path d="M 188 340 L 298 296 L 454 236 L 574 188 L 672 164 L 748 76 L 774 22"
+            fill="none" stroke="#050608" stroke-width="5.2" stroke-linejoin="round" stroke-opacity="0.86"/>
+      <path d="M 188 340 L 298 296 L 454 236 L 574 188 L 672 164 L 748 76 L 774 22"
+            fill="none" stroke="#c6ff00" stroke-width="2.8" stroke-linejoin="round" stroke-opacity="0.22" filter="url(#nm-glow-lime)"/>
+      <path d="M 188 340 L 298 296 L 454 236 L 574 188 L 672 164 L 748 76 L 774 22"
+            fill="none" stroke="#c6ff00" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.90"/>
+
+      <!-- E-03 Oasis Grand Bridge (Downtown -> SE Resort Peninsula) -->
+      <path d="M 454 236 L 516 322 L 578 364 L 634 396"
+            fill="none" stroke="#050608" stroke-width="5.2" stroke-linejoin="round" stroke-opacity="0.86"/>
+      <path d="M 454 236 L 516 322 L 578 364 L 634 396"
+            fill="none" stroke="#c6ff00" stroke-width="2.6" stroke-linejoin="round" stroke-opacity="0.22" filter="url(#nm-glow-lime)"/>
+      <path d="M 454 236 L 516 322 L 578 364 L 634 396"
+            fill="none" stroke="#c6ff00" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.90"/>
+
+      <!-- Structural suspension bridge pylon ticks at key water/canyon spans -->
+      <g stroke="#f5f2eb" stroke-width="1" stroke-opacity="0.72">
+        <!-- Skybridge span ticks -->
+        <line x1="322" y1="181" x2="318" y2="193"/>
+        <line x1="336" y1="186" x2="332" y2="198"/>
+        <line x1="350" y1="191" x2="346" y2="203"/>
+        <!-- Orbital Causeway span ticks -->
+        <line x1="742" y1="266" x2="740" y2="278"/>
+        <line x1="758" y1="268" x2="756" y2="280"/>
+        <line x1="774" y1="270" x2="772" y2="282"/>
+        <!-- Oasis Grand Bridge span ticks -->
+        <line x1="538" y1="331" x2="531" y2="341"/>
+        <line x1="552" y1="341" x2="545" y2="351"/>
+        <!-- Harbor Skyway span ticks -->
+        <line x1="318" y1="282" x2="323" y2="294"/>
+        <line x1="332" y1="277" x2="337" y2="289"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: CLICKABLE 6 DISTRICT SECTORS ==================== -->
+  <g id="layer-districts">
+
+    <!-- ==================== SECTOR 03 · SKYBRIDGE FOUNDRY (NW INDUSTRIAL) ==================== -->
+    <g id="sector-skybridge_foundry" class="district-zone" data-city-id="skybridge_foundry" data-sector="03" role="button" tabindex="0" aria-label="Sector 03: Skybridge Foundry — North-West Industrial District">
+      <!-- Base clickable district polygon -->
+      <polygon class="district-poly"
+               points="84,104 294,94 318,142 304,242 232,266 102,254 62,198 68,132"
+               fill="#ffb000" fill-opacity="0.11" stroke="#ffb000" stroke-width="1.35" stroke-opacity="0.72" pointer-events="all"/>
+      <!-- Industrial micro-hatch overlay -->
+      <polygon points="84,104 294,94 318,142 304,242 232,266 102,254 62,198 68,132"
+               fill="url(#nm-foundry-hatch)" pointer-events="none"/>
+      <!-- Architectural industrial block detail: foundry halls, silos, rail gantry spurs -->
+      <g class="district-detail" fill="none" stroke="#ffb000" stroke-opacity="0.36" stroke-width="0.85">
+        <rect x="94" y="122" width="44" height="22" rx="1"/>
+        <rect x="94" y="150" width="32" height="18" rx="1"/>
+        <rect x="144" y="114" width="52" height="16" rx="1"/>
+        <rect x="218" y="110" width="56" height="24" rx="1"/>
+        <rect x="242" y="144" width="46" height="28" rx="1"/>
+        <!-- Blast furnace circular silos -->
+        <circle cx="136" cy="184" r="9.5"/>
+        <circle cx="136" cy="184" r="4"/>
+        <circle cx="160" cy="188" r="7.5"/>
+        <circle cx="242" cy="190" r="8"/>
+        <!-- Gantry rail lines & skybridge truss -->
+        <line x1="76" y1="170" x2="298" y2="170" stroke-dasharray="3 2"/>
+        <line x1="189" y1="100" x2="189" y2="210" stroke-opacity="0.24"/>
+        <polyline points="274,162 306,162 314,174"/>
+      </g>
+      <!-- Beacon Node -->
+      <g class="district-beacon" pointer-events="none">
+        <circle cx="189" cy="164" r="14" fill="none" stroke="#ffb000" stroke-width="0.75" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+        <circle class="beacon-pulse" cx="189" cy="164" r="9" fill="none" stroke="#ffb000" stroke-width="1"/>
+        <circle cx="189" cy="164" r="6" fill="#050608" stroke="#ffb000" stroke-width="1.4"/>
+        <circle cx="189" cy="164" r="2.4" fill="#ffb000"/>
+        <path d="M 189 154 V 157 M 189 171 V 174 M 179 164 H 182 M 196 164 H 199" stroke="#f5f2eb" stroke-width="0.8" stroke-opacity="0.7"/>
+        <text x="206" y="159" class="beacon-coord">35.72°N 139.58°E</text>
+      </g>
+      <!-- Technical Uppercase Label Plate -->
+      <g class="district-label">
+        <polygon class="district-label-plate" points="92,212 278,212 284,218 284,244 98,244 92,238"
+                 fill="#050608" fill-opacity="0.94" stroke="#ffb000" stroke-width="0.9" stroke-opacity="0.62"/>
+        <rect x="92" y="212" width="3" height="26" fill="#ffb000"/>
+        <text x="189" y="226.5" text-anchor="middle" class="district-label-main">SECTOR 03 · SKYBRIDGE FOUNDRY</text>
+        <text x="189" y="238" text-anchor="middle" class="district-label-sub">NW INDUSTRIAL · HEAVY FOUNDRY</text>
+      </g>
+    </g>
+
+    <!-- ==================== SECTOR 01 · NEON DOWNTOWN (CENTER HYPERCORE) ==================== -->
+    <g id="sector-neon_downtown" class="district-zone" data-city-id="neon_downtown" data-sector="01" role="button" tabindex="0" aria-label="Sector 01: Neon Downtown — Central Hypercore District">
+      <!-- Base clickable district polygon -->
+      <polygon class="district-poly"
+               points="364,148 456,128 548,150 566,236 538,328 454,352 372,330 344,246"
+               fill="#c6ff00" fill-opacity="0.12" stroke="#c6ff00" stroke-width="1.5" stroke-opacity="0.84" pointer-events="all"/>
+      <!-- High-density downtown megastructure grid & concentric spire rings -->
+      <g class="district-detail" fill="none" stroke="#c6ff00" stroke-opacity="0.34" stroke-width="0.8">
+        <!-- Radial urban avenues -->
+        <line x1="364" y1="236" x2="548" y2="236"/>
+        <line x1="454" y1="142" x2="454" y2="288"/>
+        <line x1="388" y1="170" x2="520" y2="294" stroke-opacity="0.22"/>
+        <line x1="520" y1="170" x2="388" y2="294" stroke-opacity="0.22"/>
+        <!-- Megatower architectural footprints -->
+        <rect x="384" y="176" width="26" height="20"/>
+        <rect x="418" y="158" width="24" height="28"/>
+        <rect x="466" y="158" width="26" height="24"/>
+        <rect x="500" y="178" width="28" height="22"/>
+        <rect x="372" y="206" width="22" height="20"/>
+        <rect x="514" y="208" width="26" height="20"/>
+        <rect x="380" y="248" width="28" height="22"/>
+        <rect x="500" y="248" width="28" height="22"/>
+        <!-- Central octagonal core citadel footprint -->
+        <polygon points="438,214 470,214 480,224 480,248 470,258 438,258 428,248 428,224" stroke-opacity="0.52"/>
+        <polygon points="444,220 464,220 472,228 472,244 464,252 444,252 436,244 436,228" fill="#c6ff00" fill-opacity="0.09" stroke-opacity="0.62"/>
+      </g>
+      <!-- Primary Capital Beacon Node -->
+      <g class="district-beacon" pointer-events="none">
+        <circle cx="454" cy="236" r="19" fill="none" stroke="#c6ff00" stroke-width="0.85" stroke-opacity="0.48" stroke-dasharray="4 3"/>
+        <circle class="beacon-pulse" cx="454" cy="236" r="12" fill="none" stroke="#c6ff00" stroke-width="1.2"/>
+        <polygon points="454,227 463,236 454,245 445,236" fill="#050608" stroke="#c6ff00" stroke-width="1.5"/>
+        <circle cx="454" cy="236" r="2.8" fill="#c6ff00"/>
+        <path d="M 454 212 V 218 M 454 254 V 260 M 430 236 H 436 M 472 236 H 478" stroke="#f5f2eb" stroke-width="0.9" stroke-opacity="0.78"/>
+        <text x="474" y="216" class="beacon-coord">35.68°N 139.65°E</text>
+      </g>
+      <!-- Technical Uppercase Label Plate -->
+      <g class="district-label">
+        <polygon class="district-label-plate" points="366,288 536,288 542,294 542,321 372,321 366,315"
+                 fill="#050608" fill-opacity="0.95" stroke="#c6ff00" stroke-width="1" stroke-opacity="0.78"/>
+        <rect x="366" y="288" width="3.5" height="27" fill="#c6ff00"/>
+        <text x="454" y="302.5" text-anchor="middle" class="district-label-main">SECTOR 01 · NEON DOWNTOWN</text>
+        <text x="454" y="314" text-anchor="middle" class="district-label-sub">CENTRAL HYPERCORE · APEX NEXUS</text>
+      </g>
+    </g>
+
+    <!-- ==================== SECTOR 04 · SAKURA OLDTOWN (NE HISTORIC CYBER) ==================== -->
+    <g id="sector-sakura_oldtown" class="district-zone" data-city-id="sakura_oldtown" data-sector="04" role="button" tabindex="0" aria-label="Sector 04: Sakura Oldtown — North-East Historic Cyber District">
+      <!-- Base clickable district polygon -->
+      <polygon class="district-poly"
+               points="588,112 680,86 756,116 762,196 716,252 604,254 580,184"
+               fill="#38bdf8" fill-opacity="0.11" stroke="#38bdf8" stroke-width="1.35" stroke-opacity="0.72" pointer-events="all"/>
+      <!-- Historic cyber terraced elevation & shrine lattice -->
+      <g class="district-detail" fill="none" stroke="#38bdf8" stroke-opacity="0.36" stroke-width="0.8">
+        <!-- Curved historic hillside terraces -->
+        <path d="M 602 146 Q 674 114 744 142"/>
+        <path d="M 596 168 Q 674 136 750 166"/>
+        <path d="M 602 192 Q 674 166 742 190" stroke-opacity="0.24"/>
+        <!-- Octagonal Cyber-Shrine Sanctuary compound -->
+        <polygon points="660,144 684,144 694,154 694,174 684,184 660,184 650,174 650,154"/>
+        <line x1="672" y1="100" x2="672" y2="144"/>
+        <line x1="622" y1="118" x2="622" y2="188" stroke-dasharray="2 3"/>
+        <line x1="720" y1="118" x2="720" y2="188" stroke-dasharray="2 3"/>
+        <rect x="612" y="128" width="22" height="14"/>
+        <rect x="706" y="130" width="24" height="14"/>
+      </g>
+      <!-- Beacon Node -->
+      <g class="district-beacon" pointer-events="none">
+        <circle cx="672" cy="164" r="14" fill="none" stroke="#38bdf8" stroke-width="0.75" stroke-opacity="0.48" stroke-dasharray="3 3"/>
+        <circle class="beacon-pulse" cx="672" cy="164" r="9" fill="none" stroke="#38bdf8" stroke-width="1"/>
+        <circle cx="672" cy="164" r="5.8" fill="#050608" stroke="#38bdf8" stroke-width="1.4"/>
+        <circle cx="672" cy="164" r="2.3" fill="#38bdf8"/>
+        <path d="M 672 154 V 157 M 672 171 V 174 M 662 164 H 665 M 679 164 H 682" stroke="#f5f2eb" stroke-width="0.8" stroke-opacity="0.7"/>
+        <text x="672" y="134" text-anchor="middle" class="beacon-coord">35.73°N 139.74°E</text>
+      </g>
+      <!-- Technical Uppercase Label Plate -->
+      <g class="district-label">
+        <polygon class="district-label-plate" points="584,204 752,204 758,210 758,237 590,237 584,231"
+                 fill="#050608" fill-opacity="0.94" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.64"/>
+        <rect x="584" y="204" width="3" height="27" fill="#38bdf8"/>
+        <text x="671" y="218.5" text-anchor="middle" class="district-label-main">SECTOR 04 · SAKURA OLDTOWN</text>
+        <text x="671" y="230" text-anchor="middle" class="district-label-sub">NE HISTORIC CYBER · TERRACE</text>
+      </g>
+    </g>
+
+    <!-- ==================== SECTOR 02 · HARBOR DOCKS (SW BAY TERMINAL) ==================== -->
+    <g id="sector-harbor_docks" class="district-zone" data-city-id="harbor_docks" data-sector="02" role="button" tabindex="0" aria-label="Sector 02: Harbor Docks — South-West Bay Terminal District">
+      <!-- Base clickable district polygon with stepped container piers -->
+      <polygon class="district-poly"
+               points="82,288 240,292 316,318 328,354 286,368 298,394 252,408 260,434 198,450 162,424 146,442 96,418 72,352"
+               fill="#38bdf8" fill-opacity="0.11" stroke="#38bdf8" stroke-width="1.35" stroke-opacity="0.72" pointer-events="all"/>
+      <!-- Container terminal berths, gantry tracks, breakwater sea-wall -->
+      <g class="district-detail" fill="none" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="0.85">
+        <!-- Container yard rows -->
+        <rect x="96" y="308" width="36" height="10"/>
+        <rect x="96" y="324" width="36" height="10"/>
+        <rect x="96" y="340" width="36" height="10"/>
+        <rect x="142" y="306" width="38" height="12"/>
+        <rect x="224" y="314" width="44" height="14"/>
+        <rect x="234" y="336" width="48" height="14"/>
+        <!-- Pier gantry lines -->
+        <line x1="252" y1="366" x2="294" y2="356" stroke-dasharray="2 2"/>
+        <line x1="224" y1="398" x2="274" y2="384" stroke-dasharray="2 2"/>
+        <!-- Detached maritime breakwater bar -->
+        <polyline points="204,462 270,444 318,412" stroke-width="1.2" stroke-opacity="0.44"/>
+        <text x="298" y="346" font-size="6" fill="#38bdf8" fill-opacity="0.58" stroke="none">B-01</text>
+        <text x="272" y="388" font-size="6" fill="#38bdf8" fill-opacity="0.58" stroke="none">B-02</text>
+      </g>
+      <!-- Beacon Node -->
+      <g class="district-beacon" pointer-events="none">
+        <circle cx="188" cy="340" r="14" fill="none" stroke="#38bdf8" stroke-width="0.75" stroke-opacity="0.48" stroke-dasharray="3 3"/>
+        <circle class="beacon-pulse" cx="188" cy="340" r="9" fill="none" stroke="#38bdf8" stroke-width="1"/>
+        <circle cx="188" cy="340" r="5.8" fill="#050608" stroke="#38bdf8" stroke-width="1.4"/>
+        <circle cx="188" cy="340" r="2.3" fill="#38bdf8"/>
+        <path d="M 188 330 V 333 M 188 347 V 350 M 178 340 H 181 M 195 340 H 198" stroke="#f5f2eb" stroke-width="0.8" stroke-opacity="0.7"/>
+        <text x="206" y="366" class="beacon-coord">35.63°N 139.56°E</text>
+      </g>
+      <!-- Technical Uppercase Label Plate -->
+      <g class="district-label">
+        <polygon class="district-label-plate" points="104,386 266,386 272,392 272,419 110,419 104,413"
+                 fill="#050608" fill-opacity="0.94" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.64"/>
+        <rect x="104" y="386" width="3" height="27" fill="#38bdf8"/>
+        <text x="188" y="400.5" text-anchor="middle" class="district-label-main">SECTOR 02 · HARBOR DOCKS</text>
+        <text x="188" y="412" text-anchor="middle" class="district-label-sub">SW BAY · DEEPWATER TERMINAL</text>
+      </g>
+    </g>
+
+    <!-- ==================== SECTOR 05 · OASIS CASINO (SE RESORT PENINSULA) ==================== -->
+    <g id="sector-oasis_casino" class="district-zone" data-city-id="oasis_casino" data-sector="05" role="button" tabindex="0" aria-label="Sector 05: Oasis Casino — South-East Resort Peninsula District">
+      <!-- Base clickable peninsula polygon -->
+      <polygon class="district-poly"
+               points="584,342 690,338 730,384 716,452 652,492 578,484 536,440 550,384"
+               fill="#ffb000" fill-opacity="0.11" stroke="#ffb000" stroke-width="1.35" stroke-opacity="0.74" pointer-events="all"/>
+      <!-- Resort lagoon rotunda, VIP grand strip & marina slips -->
+      <g class="district-detail" fill="none" stroke="#ffb000" stroke-opacity="0.38" stroke-width="0.85">
+        <!-- Grand Resort Elliptical Lagoon & Casino Rotunda -->
+        <ellipse cx="634" cy="396" rx="46" ry="26" stroke-dasharray="4 3" stroke-opacity="0.34"/>
+        <ellipse cx="634" cy="396" rx="28" ry="15"/>
+        <!-- Twin Diamond Casino Spire Footprints -->
+        <polygon points="592,366 602,358 612,366 602,374"/>
+        <polygon points="656,364 666,356 676,364 666,372"/>
+        <!-- Luxury Marina Slips along SW waterfront -->
+        <line x1="546" y1="408" x2="564" y2="414"/>
+        <line x1="543" y1="420" x2="562" y2="425"/>
+        <line x1="546" y1="432" x2="564" y2="436"/>
+        <line x1="686" y1="392" x2="716" y2="392" stroke-opacity="0.28"/>
+      </g>
+      <!-- Beacon Node -->
+      <g class="district-beacon" pointer-events="none">
+        <circle cx="634" cy="396" r="14" fill="none" stroke="#ffb000" stroke-width="0.75" stroke-opacity="0.50" stroke-dasharray="3 3"/>
+        <circle class="beacon-pulse" cx="634" cy="396" r="9" fill="none" stroke="#ffb000" stroke-width="1"/>
+        <polygon points="634,389 641,396 634,403 627,396" fill="#050608" stroke="#ffb000" stroke-width="1.4"/>
+        <circle cx="634" cy="396" r="2.2" fill="#ffb000"/>
+        <text x="634" y="374" text-anchor="middle" class="beacon-coord">35.61°N 139.72°E</text>
+      </g>
+      <!-- Technical Uppercase Label Plate -->
+      <g class="district-label">
+        <polygon class="district-label-plate" points="550,438 712,438 718,444 718,471 556,471 550,465"
+                 fill="#050608" fill-opacity="0.94" stroke="#ffb000" stroke-width="0.9" stroke-opacity="0.64"/>
+        <rect x="550" y="438" width="3" height="27" fill="#ffb000"/>
+        <text x="634" y="452.5" text-anchor="middle" class="district-label-main">SECTOR 05 · OASIS CASINO</text>
+        <text x="634" y="464" text-anchor="middle" class="district-label-sub">SE RESORT PENINSULA · VIP STRIP</text>
+      </g>
+    </g>
+
+    <!-- ==================== SECTOR 06 · ORBITAL WASTELAND (FAR EAST LAUNCHPAD) ==================== -->
+    <g id="sector-orbital_wasteland" class="district-zone" data-city-id="orbital_wasteland" data-sector="06" role="button" tabindex="0" aria-label="Sector 06: Orbital Wasteland — Far East Launchpad District">
+      <!-- Base clickable launchpad massif polygon -->
+      <polygon class="district-poly"
+               points="812,198 914,212 934,290 924,414 854,444 784,414 774,316 792,246"
+               fill="#c6ff00" fill-opacity="0.09" stroke="#c6ff00" stroke-width="1.35" stroke-opacity="0.72" pointer-events="all"/>
+      <!-- Hazard exclusion hatching along outer blast apron -->
+      <polygon points="812,198 914,212 934,290 924,414 854,444 784,414 774,316 792,246"
+               fill="url(#nm-hazard-hatch)" pointer-events="none"/>
+      <!-- Aerospace launchpad bullseye, flame trenches, crawlerway & tracking dish -->
+      <g class="district-detail" fill="none" stroke="#c6ff00" stroke-opacity="0.40" stroke-width="0.85">
+        <!-- Concentric Launch Blast Exclusion Rings -->
+        <circle cx="858" cy="286" r="46" stroke="#ffb000" stroke-opacity="0.28" stroke-dasharray="6 4"/>
+        <circle cx="858" cy="286" r="31"/>
+        <polygon points="858,258 882,272 882,300 858,314 834,300 834,272"/>
+        <!-- Flame Trench & Crawlerway Haul Road -->
+        <line x1="858" y1="224" x2="858" y2="258"/>
+        <line x1="858" y1="314" x2="858" y2="364" stroke-width="1.4"/>
+        <line x1="812" y1="286" x2="834" y2="286"/>
+        <line x1="882" y1="286" x2="914" y2="286"/>
+        <!-- Vehicle Assembly Hangar (south apron) -->
+        <rect x="826" y="404" width="64" height="18" stroke="#ffb000" stroke-opacity="0.46"/>
+        <text x="858" y="236" text-anchor="middle" font-size="6" fill="#ffb000" fill-opacity="0.65" stroke="none" letter-spacing="0.14em">PAD-01 // MASS DRIVER</text>
+      </g>
+      <!-- Launchpad Beacon Node -->
+      <g class="district-beacon" pointer-events="none">
+        <circle cx="858" cy="286" r="16" fill="none" stroke="#c6ff00" stroke-width="0.85" stroke-opacity="0.56" stroke-dasharray="3 2"/>
+        <circle class="beacon-pulse" cx="858" cy="286" r="10" fill="none" stroke="#c6ff00" stroke-width="1.1"/>
+        <circle cx="858" cy="286" r="6" fill="#050608" stroke="#c6ff00" stroke-width="1.5"/>
+        <circle cx="858" cy="286" r="2.4" fill="#c6ff00"/>
+        <path d="M 858 274 V 278 M 858 294 V 298 M 846 286 H 850 M 866 286 H 870" stroke="#f5f2eb" stroke-width="0.85" stroke-opacity="0.78"/>
+        <text x="858" y="346" text-anchor="middle" class="beacon-coord">35.65°N 139.84°E</text>
+      </g>
+      <!-- Technical Uppercase Label Plate -->
+      <g class="district-label">
+        <polygon class="district-label-plate" points="754,364 934,364 940,370 940,397 760,397 754,391"
+                 fill="#050608" fill-opacity="0.95" stroke="#c6ff00" stroke-width="0.9" stroke-opacity="0.68"/>
+        <rect x="754" y="364" width="3" height="27" fill="#c6ff00"/>
+        <text x="847" y="378.5" text-anchor="middle" class="district-label-main">SECTOR 06 · ORBITAL WASTELAND</text>
+        <text x="847" y="390" text-anchor="middle" class="district-label-sub">FAR EAST · LAUNCHPAD COMPLEX</text>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- ==================== LAYER 4: ROUTE SHIELDS, TACTICAL HUD FRAME, RULERS, LEGEND & COMPASS ==================== -->
+  <g id="layer-hud" pointer-events="none">
+    <!-- Highway & Metro Route Shields (positioned in open transit spans) -->
+    <g id="route-shields">
+      <rect x="318" y="166" width="28" height="13" rx="2" fill="#050608" stroke="#c6ff00" stroke-width="0.9"/>
+      <text x="332" y="175" text-anchor="middle" fill="#c6ff00" class="route-badge-text">E-01</text>
+
+      <rect x="310" y="264" width="28" height="13" rx="2" fill="#050608" stroke="#c6ff00" stroke-width="0.9"/>
+      <text x="324" y="273" text-anchor="middle" fill="#c6ff00" class="route-badge-text">E-02</text>
+
+      <rect x="520" y="346" width="28" height="13" rx="2" fill="#050608" stroke="#c6ff00" stroke-width="0.9"/>
+      <text x="534" y="355" text-anchor="middle" fill="#c6ff00" class="route-badge-text">E-03</text>
+
+      <rect x="415" y="75" width="42" height="13" rx="2" fill="#050608" stroke="#38bdf8" stroke-width="0.9"/>
+      <text x="436" y="84" text-anchor="middle" fill="#38bdf8" class="route-badge-text">M-RING</text>
+    </g>
+    <!-- Outer architectural hairline border -->
+    <rect x="20" y="20" width="920" height="520" fill="none" stroke="#f5f2eb" stroke-width="0.75" stroke-opacity="0.18"/>
+
+    <!-- Corner tactical brackets (Acid-Lime #c6ff00) -->
+    <g fill="none" stroke="#c6ff00" stroke-width="1.8">
+      <polyline points="20,38 20,20 38,20"/>
+      <polyline points="922,20 940,20 940,38"/>
+      <polyline points="20,522 20,540 38,540"/>
+      <polyline points="922,540 940,540 940,522"/>
+    </g>
+
+    <!-- Coordinate Ruler Indices (Top A-01..L-11 & Left 01..06) -->
+    <g class="grid-coord">
+      <text x="80" y="14" text-anchor="middle">A-01</text>
+      <text x="160" y="14" text-anchor="middle">B-02</text>
+      <text x="240" y="14" text-anchor="middle">C-03</text>
+      <text x="320" y="14" text-anchor="middle">D-04</text>
+      <text x="400" y="14" text-anchor="middle">E-05</text>
+      <text x="480" y="14" text-anchor="middle">F-06</text>
+      <text x="560" y="14" text-anchor="middle">G-07</text>
+      <text x="640" y="14" text-anchor="middle">H-08</text>
+      <text x="720" y="14" text-anchor="middle">J-09</text>
+      <text x="800" y="14" text-anchor="middle">K-10</text>
+      <text x="880" y="14" text-anchor="middle">L-11</text>
+
+      <text x="12" y="83" text-anchor="middle">01</text>
+      <text x="12" y="163" text-anchor="middle">02</text>
+      <text x="12" y="243" text-anchor="middle">03</text>
+      <text x="12" y="323" text-anchor="middle">04</text>
+      <text x="12" y="403" text-anchor="middle">05</text>
+      <text x="12" y="483" text-anchor="middle">06</text>
+    </g>
+
+    <!-- Top-Left Cartographic Title Cartouche -->
+    <g id="hud-cartouche">
+      <polygon points="32,30 332,30 340,38 340,66 32,66" fill="#050608" fill-opacity="0.86" stroke="#f5f2eb" stroke-width="0.75" stroke-opacity="0.22"/>
+      <polygon points="44,44 50,38 56,44 50,50" fill="#c6ff00"/>
+      <text x="64" y="47" font-size="11" class="hud-title">GTA NEON CITY // MEGALOPOLIS</text>
+      <text x="64" y="59" class="hud-sub">TACTICAL TRANSIT &amp; TOPOGRAPHY · SECTORS 01–06</text>
+    </g>
+
+    <!-- Top-Right Telemetry Strip -->
+    <g id="hud-telemetry">
+      <polygon points="736,30 928,30 928,66 728,66 728,38" fill="#050608" fill-opacity="0.86" stroke="#f5f2eb" stroke-width="0.75" stroke-opacity="0.22"/>
+      <circle cx="742" cy="43" r="2.8" fill="#c6ff00"/>
+      <text x="752" y="46" font-size="8.2" font-weight="700" letter-spacing="0.14em" fill="#f5f2eb">GRID ONLINE · 6 SECTORS</text>
+      <text x="752" y="58.5" class="hud-sub">SCALE 1:25,000 · DATUM NEON-84</text>
+    </g>
+
+    <!-- Bottom-Left Tactical Legend & Kilometer Scale Bar -->
+    <g id="hud-legend">
+      <polygon points="32,494 456,494 464,502 464,528 32,528" fill="#050608" fill-opacity="0.88" stroke="#f5f2eb" stroke-width="0.75" stroke-opacity="0.22"/>
+      <!-- Expressway key -->
+      <line x1="44" y1="511" x2="66" y2="511" stroke="#c6ff00" stroke-width="2"/>
+      <text x="72" y="514" font-size="7.5" letter-spacing="0.12em" fill="#f5f2eb" fill-opacity="0.82">EXPRESSWAY</text>
+      <!-- Metro Ring key -->
+      <line x1="146" y1="511" x2="168" y2="511" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5 2.5"/>
+      <text x="174" y="514" font-size="7.5" letter-spacing="0.12em" fill="#f5f2eb" fill-opacity="0.82">METRO RING</text>
+      <!-- Freight/Launch key -->
+      <line x1="248" y1="511" x2="270" y2="511" stroke="#ffb000" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <text x="276" y="514" font-size="7.5" letter-spacing="0.12em" fill="#f5f2eb" fill-opacity="0.82">SUPPLY LINK</text>
+      <!-- Vertical divider -->
+      <line x1="354" y1="501" x2="354" y2="521" stroke="#f5f2eb" stroke-width="0.6" stroke-opacity="0.22"/>
+      <!-- Precision Scale Bar (0 - 2 - 4 KM) -->
+      <g transform="translate(366, 513)">
+        <line x1="0" y1="0" x2="80" y2="0" stroke="#f5f2eb" stroke-width="1" stroke-opacity="0.75"/>
+        <rect x="0" y="-2.5" width="40" height="2.5" fill="#c6ff00"/>
+        <line x1="0" y1="-4" x2="0" y2="2" stroke="#f5f2eb" stroke-width="1"/>
+        <line x1="40" y1="-4" x2="40" y2="2" stroke="#f5f2eb" stroke-width="1"/>
+        <line x1="80" y1="-4" x2="80" y2="2" stroke="#f5f2eb" stroke-width="1"/>
+        <text x="0" y="9" font-size="6.5" fill="#f5f2eb" fill-opacity="0.58">0</text>
+        <text x="40" y="9" text-anchor="middle" font-size="6.5" fill="#f5f2eb" fill-opacity="0.58">2</text>
+        <text x="80" y="9" text-anchor="end" font-size="6.5" fill="#c6ff00">4 KM</text>
+      </g>
+    </g>
+
+    <!-- Bottom-Right Minimalist Tactical Compass Rose -->
+    <g id="hud-compass" transform="translate(894, 496)">
+      <circle cx="0" cy="0" r="24" fill="#050608" fill-opacity="0.88" stroke="#f5f2eb" stroke-width="0.75" stroke-opacity="0.26"/>
+      <circle cx="0" cy="0" r="18" fill="none" stroke="#f5f2eb" stroke-width="0.6" stroke-opacity="0.16" stroke-dasharray="2 3"/>
+      <!-- Cardinal crosshairs -->
+      <line x1="-15" y1="0" x2="15" y2="0" stroke="#f5f2eb" stroke-width="0.7" stroke-opacity="0.35"/>
+      <line x1="0" y1="-15" x2="0" y2="15" stroke="#f5f2eb" stroke-width="0.7" stroke-opacity="0.35"/>
+      <!-- North needle (Acid-Lime) & South counterweight (Ivory) -->
+      <polygon points="0,-16 4,0 0,-3 -4,0" fill="#c6ff00"/>
+      <polygon points="0,14 3.2,0 0,2.5 -3.2,0" fill="#f5f2eb" fill-opacity="0.45"/>
+      <circle cx="0" cy="0" r="1.8" fill="#050608" stroke="#f5f2eb" stroke-width="0.9"/>
+      <text x="0" y="-28" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="0.12em" fill="#c6ff00">N 000°</text>
+    </g>
+  </g>
+</svg>

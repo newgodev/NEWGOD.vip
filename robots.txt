@@ -1,0 +1,5 @@
+# GTA NEON CITY (https://newgod.vip) — Search & AI Crawler Policy
+User-agent: *
+Allow: /
+
+Sitemap: https://newgod.vip/sitemap.xml

@@ -1,19 +1,496 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — GTA NEON CITY</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>404 — Sector Unmapped | GTA NEON CITY</title>
+  <meta name="description" content="Page not found on GTA NEON CITY (https://newgod.vip). Launch the free browser game instantly or return to the official homepage.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#050608">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/static/icon_neon_v5.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/site_v5.css">
+  <style>
+    /* ========================================================================
+       GTA NEON CITY — Editorial 404 Recovery Page
+       Palette: Volcanic Obsidian (#09090b) · Ivory (#f5f2ea) · Acid-Lime (#c6ff00) · Crimson (#ff2e4c)
+       Zero External CDNs · Progressive Fallback over /static/site_v5.css
+       ======================================================================== */
+    :root {
+      --ed-obsidian: var(--bg, #050608);
+      --ed-surface: var(--surface, #0c0e13);
+      --ed-surface-elev: var(--surface-2, #12151d);
+      --ed-ivory: var(--ink, #f5f2eb);
+      --ed-ivory-dim: var(--ink-muted, #98a0b0);
+      --ed-ivory-muted: var(--ink-dim, #636b7a);
+      --ed-lime: var(--acid, #c6ff00);
+      --ed-lime-soft: var(--acid-soft, rgba(198, 255, 0, 0.10));
+      --ed-crimson: var(--crimson, #ff3355);
+      --ed-crimson-soft: var(--crimson-soft, rgba(255, 51, 85, 0.09));
+      --ed-line: var(--hairline, rgba(245, 242, 235, 0.11));
+      --ed-line-strong: var(--hairline-strong, rgba(245, 242, 235, 0.22));
+      --ed-display: var(--font-display, "SF Pro Display", "Segoe UI Variable Display", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif);
+      --ed-body: var(--font-sans, "SF Pro Text", "Segoe UI Variable Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif);
+      --ed-mono: var(--font-mono, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace);
+      --ed-ease: var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--ed-obsidian);
+    }
+
+    body.err404-page {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(rgba(245, 242, 234, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 242, 234, 0.03) 1px, transparent 1px),
+        radial-gradient(ellipse 68% 48% at 50% 18%, rgba(255, 46, 76, 0.12), transparent 62%),
+        radial-gradient(ellipse 60% 44% at 80% 85%, rgba(198, 255, 0, 0.07), transparent 60%),
+        var(--ed-obsidian);
+      background-size: 48px 48px, 48px 48px, auto, auto, auto;
+      color: var(--ed-ivory);
+      font-family: var(--ed-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--ed-lime);
+      color: var(--ed-obsidian);
+    }
+
+    html[data-lang="en"] .lang-zh {
+      display: none !important;
+    }
+
+    html[data-lang="zh-TW"] .lang-en {
+      display: none !important;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ed-lime);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px rgba(198, 255, 0, 0.22);
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    .err-wrap {
+      width: min(980px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    .err-header {
+      border-bottom: 1px solid var(--ed-line);
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .err-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .err-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ed-ivory);
+      text-decoration: none;
+    }
+
+    .err-brand-mark {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--ed-lime);
+      background: var(--ed-lime-soft);
+      color: var(--ed-lime);
+      font-family: var(--ed-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .err-brand-name {
+      font-family: var(--ed-display);
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .err-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--ed-line-strong);
+      background: var(--ed-surface);
+      color: var(--ed-ivory-dim);
+      font-family: var(--ed-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .err-lang-btn:hover {
+      border-color: var(--ed-lime);
+      color: var(--ed-ivory);
+    }
+
+    .err-lang-opt {
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .err-lang-opt.is-active {
+      background: var(--ed-lime);
+      color: var(--ed-obsidian);
+    }
+
+    /* Main Editorial Stage */
+    .err-main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: clamp(40px, 7vh, 84px) 0;
+    }
+
+    .err-panel {
+      width: 100%;
+      padding: clamp(28px, 5vw, 56px);
+      border: 1px solid var(--ed-line);
+      border-top: 3px solid var(--ed-crimson);
+      border-radius: 12px;
+      background: rgba(18, 18, 23, 0.92);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .err-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--ed-line);
+      font-family: var(--ed-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .err-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 46, 76, 0.52);
+      background: var(--ed-crimson-soft);
+      color: #ff8295;
+      font-weight: 700;
+    }
+
+    .err-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ed-crimson);
+    }
+
+    .err-coord {
+      color: var(--ed-ivory-muted);
+    }
+
+    .err-code {
+      margin: 0;
+      font-family: var(--ed-display);
+      font-size: clamp(4.6rem, 15vw, 9.5rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ed-ivory);
+    }
+
+    .err-code span {
+      color: var(--ed-crimson);
+    }
+
+    .err-heading {
+      margin: 14px 0 12px;
+      font-family: var(--ed-display);
+      font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--ed-ivory);
+    }
+
+    .err-desc {
+      max-width: 600px;
+      margin: 0 0 28px;
+      color: var(--ed-ivory-dim);
+      font-size: 1rem;
+    }
+
+    /* Instant Recovery CTAs */
+    .err-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .err-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: var(--ed-lime);
+      color: var(--ed-obsidian);
+      font-family: var(--ed-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 160ms var(--ed-ease), filter 160ms var(--ed-ease);
+    }
+
+    .err-btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .err-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--ed-line-strong);
+      background: var(--ed-surface-elev);
+      color: var(--ed-ivory);
+      font-family: var(--ed-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 160ms var(--ed-ease), color 160ms var(--ed-ease);
+    }
+
+    .err-btn-secondary:hover {
+      border-color: var(--ed-lime);
+      color: var(--ed-lime);
+    }
+
+    /* Quick Portal Rail */
+    .err-rail {
+      padding-top: 22px;
+      border-top: 1px solid var(--ed-line);
+    }
+
+    .err-rail-label {
+      margin: 0 0 12px;
+      font-family: var(--ed-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ed-ivory-muted);
+    }
+
+    .err-portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .err-portal-links a {
+      padding: 8px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--ed-line);
+      background: rgba(9, 9, 11, 0.7);
+      color: var(--ed-ivory-dim);
+      font-family: var(--ed-mono);
+      font-size: 0.78rem;
+      text-decoration: none;
+      transition: border-color 160ms var(--ed-ease), color 160ms var(--ed-ease);
+    }
+
+    .err-portal-links a:hover {
+      border-color: var(--ed-lime);
+      color: var(--ed-lime);
+    }
+
+    .err-footer {
+      border-top: 1px solid var(--ed-line);
+      padding: 18px 0 24px;
+      text-align: center;
+      font-family: var(--ed-mono);
+      font-size: 0.74rem;
+      color: var(--ed-ivory-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
-<body>
-  <main class="container" style="padding:80px 0;text-align:center;">
-    <h1 class="hero-title">404 // SECTOR NOT FOUND</h1>
-    <p class="hero-desc" style="margin:0 auto 24px;">Jump straight back into the 6-city open world.</p>
-    <div class="cta-row" style="justify-content:center;">
-      <a href="/play/" class="btn btn-primary">▶ Play Game Free</a>
-      <a href="/" class="btn btn-secondary">Back to Home</a>
+<body class="err404-page">
+  <header class="err-header">
+    <div class="err-wrap err-header-inner">
+      <a class="err-brand" href="/" aria-label="GTA NEON CITY Home">
+        <span class="err-brand-mark" aria-hidden="true">NG</span>
+        <span class="err-brand-name">GTA NEON CITY</span>
+      </a>
+
+      <button
+        type="button"
+        id="lang-toggle"
+        class="err-lang-btn"
+        aria-label="Switch language between English and Traditional Chinese"
+        aria-pressed="false"
+      >
+        <span class="err-lang-opt is-active" data-lang-pill="en">EN</span>
+        <span aria-hidden="true">/</span>
+        <span class="err-lang-opt" data-lang-pill="zh-TW">繁體中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="err-main" role="main">
+    <div class="err-wrap">
+      <section class="err-panel" aria-labelledby="err-heading">
+        <div class="err-status-row">
+          <span class="err-pill">
+            <span class="err-dot" aria-hidden="true"></span>
+            <span class="lang-en">HTTP 404 · SECTOR UNMAPPED</span>
+            <span class="lang-zh">HTTP 404 · 未知區域座標</span>
+          </span>
+          <span class="err-coord">NEWGOD.VIP // 6-CITY GRID</span>
+        </div>
+
+        <p class="err-code" aria-hidden="true">4<span>0</span>4</p>
+
+        <h1 id="err-heading" class="err-heading">
+          <span class="lang-en">You drifted past the city perimeter.</span>
+          <span class="lang-zh">此路線已超出霓虹都市邊界。</span>
+        </h1>
+
+        <p class="err-desc">
+          <span class="lang-en">The route you requested does not exist on GTA NEON CITY. Drop straight into the $0 free browser edition or return to the official homepage.</span>
+          <span class="lang-zh">您所尋找的頁面不存在於 GTA NEON CITY。立即免費進入瀏覽器版暢玩六大都市，或返回官方首頁重新導航。</span>
+        </p>
+
+        <div class="err-cta-row">
+          <a class="err-btn-primary" href="/play/">
+            <span aria-hidden="true">&#9654;</span>
+            <span class="lang-en">PLAY FREE (/play/)</span>
+            <span class="lang-zh">免費遊玩 (/play/)</span>
+          </a>
+          <a class="err-btn-secondary" href="/">
+            <span class="lang-en">HOME (/)</span>
+            <span class="lang-zh">返回首頁 (/)</span>
+          </a>
+        </div>
+
+        <nav class="err-rail" aria-label="Active GTA NEON CITY Portals">
+          <p class="err-rail-label">
+            <span class="lang-en">Active Portals</span>
+            <span class="lang-zh">線上服務入口</span>
+          </p>
+          <div class="err-portal-links">
+            <a href="/world/">/world/ &middot; <span class="lang-en">Living World</span><span class="lang-zh">動態世界</span></a>
+            <a href="/hub/">/hub/ &middot; <span class="lang-en">Citizen Hub</span><span class="lang-zh">市民中心</span></a>
+            <a href="/mmo/">/mmo/ &middot; <span class="lang-en">MMO Portal</span><span class="lang-zh">線上世界</span></a>
+            <a href="/wiki/">/wiki/ &middot; <span class="lang-en">Player Wiki</span><span class="lang-zh">玩家百科</span></a>
+            <a href="/legal/">/legal/ &middot; <span class="lang-en">Legal &amp; Pricing</span><span class="lang-zh">法律與定價</span></a>
+          </div>
+        </nav>
+      </section>
     </div>
   </main>
+
+  <footer class="err-footer">
+    <div class="err-wrap">
+      GTA NEON CITY &middot; https://newgod.vip
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("lang-toggle");
+      var STORAGE_KEY = "ng_legal_lang";
+
+      function applyLang(lang) {
+        var normalized = lang === "zh-TW" ? "zh-TW" : "en";
+        root.setAttribute("data-lang", normalized);
+        root.setAttribute("lang", normalized === "zh-TW" ? "zh-Hant" : "en");
+        if (btn) {
+          btn.setAttribute("aria-pressed", normalized === "zh-TW" ? "true" : "false");
+          var pills = btn.querySelectorAll("[data-lang-pill]");
+          for (var i = 0; i < pills.length; i++) {
+            pills[i].classList.toggle("is-active", pills[i].getAttribute("data-lang-pill") === normalized);
+          }
+        }
+        try {
+          window.localStorage.setItem(STORAGE_KEY, normalized);
+        } catch (_err) {
+          /* ignore restricted storage contexts */
+        }
+      }
+
+      var initial = "en";
+      try {
+        var saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === "zh-TW" || saved === "en") {
+          initial = saved;
+        }
+      } catch (_err) {
+        initial = "en";
+      }
+
+      applyLang(initial);
+
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var current = root.getAttribute("data-lang") === "zh-TW" ? "zh-TW" : "en";
+          applyLang(current === "en" ? "zh-TW" : "en");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

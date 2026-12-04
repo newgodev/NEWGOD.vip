@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#5eead4" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/static/icon_neon_v5.svg" type="image/svg+xml" />
+  <title>GTA Neon City V5: MEGAWORLD — Instant Web Play / 即点即玩网页版</title>
+  <style>
+    :root {
+      --bg-deep: #060913;
+      --panel-bg: rgba(9, 14, 28, 0.78);
+      --panel-strong: rgba(8, 12, 24, 0.92);
+      --border-soft: rgba(110, 225, 255, 0.24);
+      --border-hot: rgba(255, 64, 172, 0.55);
+      --accent-primary: #00f0ff;
+      --accent-secondary: #ff2a9d;
+      --accent-gold: #ffd166;
+      --accent-danger: #ff3b5c;
+      --accent-ok: #2ef2a2;
+      --text-main: #f4f8ff;
+      --text-muted: #9eb4d4;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --font-ui: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: block;
+      background: #060913;
+      z-index: 1;
+    }
+
+    /* HUD Shell anchored with safe-area insets */
+    .hud-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding:
+        calc(10px + var(--safe-top))
+        calc(12px + var(--safe-right))
+        calc(10px + var(--safe-bottom))
+        calc(12px + var(--safe-left));
+    }
+
+    .pointer-auto {
+      pointer-events: auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .glass-pill:hover {
+      border-color: var(--accent-primary);
+      background: rgba(16, 26, 48, 0.9);
+    }
+
+    .glass-pill:active {
+      transform: scale(0.96);
+    }
+
+    .glass-pill:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    .brand-badge {
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(255, 42, 157, 0.22));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.16);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px var(--accent-primary);
+    }
+
+    .store-link {
+      border-color: rgba(255, 209, 102, 0.45);
+      color: #ffe6a3;
+    }
+
+    .store-link:hover {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.25);
+    }
+
+    /* Compact Platform Navigation Bar (Store / World Portal / MMO / Wiki) */
+    .platform-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 5px;
+      border-radius: 10px;
+      background: rgba(7, 12, 26, 0.78);
+      border: 1px solid rgba(110, 225, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 7px;
+      border-radius: 7px;
+      color: #cfe4ff;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-chip:hover {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: rgba(0, 240, 255, 0.42);
+      color: #ffffff;
+    }
+
+    .breach-pill {
+      border-color: rgba(46, 242, 162, 0.55);
+      color: #aefce0;
+      background: rgba(8, 34, 28, 0.8);
+    }
+
+    .breach-pill:hover {
+      border-color: var(--accent-ok);
+      box-shadow: 0 0 14px rgba(46, 242, 162, 0.32);
+    }
+
+    /* World Clock, Weather & Citizen Age (1..500) HUD Pills */
+    .world-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 11px;
+      padding: 6px 9px;
+      min-width: 196px;
+      max-width: 248px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+    }
+
+    .world-clock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #eaf6ff;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-ok);
+      box-shadow: 0 0 8px var(--accent-ok);
+      flex-shrink: 0;
+    }
+
+    .sync-dot.offline {
+      background: var(--accent-gold);
+      box-shadow: 0 0 8px var(--accent-gold);
+    }
+
+    .world-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .mini-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.36);
+      color: #bdf8ff;
+      white-space: nowrap;
+    }
+
+    .mini-tag.weather {
+      background: rgba(255, 42, 157, 0.14);
+      border-color: rgba(255, 42, 157, 0.42);
+      color: #ffd0ec;
+    }
+
+    .mini-tag.online {
+      background: rgba(46, 242, 162, 0.14);
+      border-color: rgba(46, 242, 162, 0.42);
+      color: #b8ffe1;
+    }
+
+    .citizen-pill {
+      background: var(--panel-bg);
+      border: 1px solid rgba(255, 209, 102, 0.34);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 11px;
+      padding: 6px 9px;
+      min-width: 196px;
+      max-width: 248px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+    }
+
+    .citizen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .citizen-age {
+      font-family: var(--font-mono);
+      color: var(--accent-gold);
+    }
+
+    .citizen-era {
+      color: #d9ecff;
+      font-size: 10.5px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .citizen-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .cloud-badge {
+      font-weight: 800;
+      color: #9eb4d4;
+    }
+
+    .cloud-badge.synced {
+      color: var(--accent-ok);
+    }
+
+    .cloud-badge.saving {
+      color: var(--accent-primary);
+    }
+
+    /* City & Mode Switcher Ribbons */
+    .switcher-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .chip-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(10, 16, 30, 0.74);
+      border: 1px solid rgba(158, 180, 212, 0.22);
+      color: #d7e6ff;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .chip-btn .swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chip-btn:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(255, 42, 157, 0.24));
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.28);
+    }
+
+    .chip-btn.mode-active {
+      background: linear-gradient(135deg, rgba(255, 42, 157, 0.28), rgba(255, 209, 102, 0.22));
+      border-color: var(--accent-secondary);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 42, 157, 0.3);
+    }
+
+    .ai-pill.active {
+      background: rgba(46, 242, 162, 0.22);
+      border-color: var(--accent-ok);
+      color: #b8ffe1;
+      box-shadow: 0 0 14px rgba(46, 242, 162, 0.3);
+    }
+
+    /* Middle HUD Panels (Left Telemetry + Center Callout) */
+    .mid-area {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 8px;
+      min-height: 0;
+    }
+
+    .telemetry-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 196px;
+      max-width: 245px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-val.gold { color: var(--accent-gold); }
+    .stat-val.cyan { color: var(--accent-primary); }
+    .stat-val.pink { color: #ff79c6; }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 209, 102, 0.25);
+    }
+
+    .rank-badge {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--accent-gold);
+      text-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
+    }
+
+    .wanted-stars {
+      display: flex;
+      gap: 4px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .star-on {
+      color: #ff4d6d;
+      text-shadow: 0 0 10px rgba(255, 59, 92, 0.9);
+      animation: starPulse 0.7s infinite alternate;
+    }
+
+    .star-off {
+      color: rgba(158, 180, 212, 0.25);
+    }
+
+    @keyframes starPulse {
+      from { color: #ff3b5c; text-shadow: 0 0 8px #ff3b5c; }
+      to { color: #4db8ff; text-shadow: 0 0 10px #4db8ff; }
+    }
+
+    .meter-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .meter-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .meter-hp { background: linear-gradient(90deg, #ff3b5c, #2ef2a2); }
+    .meter-nitro { background: linear-gradient(90deg, #00b4ff, #00f0ff, #ffffff); }
+    .meter-emp { background: linear-gradient(90deg, #9d4edd, #ff2a9d, #ffd166); }
+    .meter-flow { background: linear-gradient(90deg, #00f0ff, #ff2a9d, #ffd166); }
+
+    .objective-banner {
+      margin-top: 2px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(158, 180, 212, 0.18);
+      font-size: 11px;
+      color: #d8ecff;
+      line-height: 1.35;
+    }
+
+    /* Center Floating Callout Feed */
+    .callout-zone {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .callout-pill {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(8, 12, 26, 0.86);
+      border: 1.5px solid var(--accent-primary);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      animation: popIn 0.18s ease-out;
+    }
+
+    .callout-pill.gold {
+      border-color: var(--accent-gold);
+      color: #fff3c4;
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.45);
+    }
+
+    .callout-pill.pink {
+      border-color: var(--accent-secondary);
+      color: #ffd6ee;
+      box-shadow: 0 0 24px rgba(255, 42, 157, 0.45);
+    }
+
+    .callout-pill.danger {
+      border-color: var(--accent-danger);
+      color: #ffd6de;
+      box-shadow: 0 0 24px rgba(255, 59, 92, 0.5);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.84) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Right side spacer for canvas minimap + compact status */
+    .right-hud-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .minimap-frame {
+      width: 148px;
+      height: 148px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: rgba(5, 9, 20, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #minimap-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .minimap-label {
+      position: absolute;
+      left: 6px;
+      bottom: 4px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: rgba(240, 248, 255, 0.85);
+      text-shadow: 0 1px 4px #000;
+      pointer-events: none;
+    }
+
+    /* Bottom Cluster: APEX Flow + Speedometer + Key Hints */
+    .bottom-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drive-cluster {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .flow-panel {
+      background: var(--panel-bg);
+      border: 1.5px solid rgba(0, 240, 255, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 8px 14px;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .flow-panel.hot {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 24px rgba(255, 42, 157, 0.4);
+    }
+
+    .flow-panel.maxed {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 28px rgba(255, 209, 102, 0.55);
+    }
+
+    .flow-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flow-badge {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+    }
+
+    .flow-sub {
+      font-size: 11px;
+      color: #d6e4ff;
+      font-weight: 700;
+    }
+
+    .speed-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 8px 14px;
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .speed-readout {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .speed-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .speed-unit {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .gauges-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .key-hints {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.68);
+      border: 1px solid rgba(158, 180, 212, 0.18);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .key-hints kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      margin-right: 3px;
+    }
+
+    /* Touch Controls Overlay for iPad / Phones / Tablets */
+    .touch-controls {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      display: none;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding:
+        0
+        calc(14px + var(--safe-right))
+        calc(16px + var(--safe-bottom))
+        calc(14px + var(--safe-left));
+    }
+
+    body.touch-enabled .touch-controls {
+      display: flex;
+    }
+
+    body.touch-enabled .key-hints {
+      display: none;
+    }
+
+    .steer-zone {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .steer-pad {
+      width: 176px;
+      height: 82px;
+      border-radius: 18px;
+      background: rgba(9, 15, 32, 0.66);
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+    }
+
+    .steer-arrow {
+      font-size: 22px;
+      font-weight: 900;
+      color: rgba(0, 240, 255, 0.65);
+      pointer-events: none;
+    }
+
+    .steer-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 52px;
+      height: 52px;
+      margin-left: -26px;
+      margin-top: -26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #5cf7ff, #0095c7);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.75);
+      pointer-events: none;
+      transition: transform 0.04s linear;
+    }
+
+    .touch-subrow {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-cluster {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 66px);
+      grid-template-rows: 54px 66px;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .t-btn {
+      border-radius: 16px;
+      background: rgba(10, 16, 34, 0.74);
+      border: 2px solid rgba(158, 180, 212, 0.42);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      touch-action: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+      transition: transform 0.08s ease, background 0.1s ease, border-color 0.1s ease;
+    }
+
+    .t-btn .t-sub {
+      font-size: 9px;
+      opacity: 0.8;
+      font-weight: 600;
+    }
+
+    .t-btn.pressed {
+      transform: scale(0.92);
+      background: rgba(0, 240, 255, 0.35);
+      border-color: #ffffff;
+    }
+
+    .t-btn-gas {
+      border-color: rgba(46, 242, 162, 0.75);
+      background: rgba(12, 42, 34, 0.76);
+    }
+
+    .t-btn-drift {
+      border-color: rgba(255, 42, 157, 0.8);
+      background: rgba(48, 12, 36, 0.78);
+    }
+
+    .t-btn-boost {
+      border-color: rgba(0, 240, 255, 0.85);
+      background: rgba(8, 36, 52, 0.78);
+    }
+
+    .t-btn-emp {
+      border-color: rgba(255, 209, 102, 0.85);
+      background: rgba(48, 34, 10, 0.78);
+    }
+
+    .t-btn-emp.ready {
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.65);
+    }
+
+    .t-btn-city {
+      border-color: rgba(168, 130, 255, 0.75);
+      background: rgba(28, 16, 54, 0.78);
+    }
+
+    .t-btn-brake {
+      border-color: rgba(255, 92, 114, 0.7);
+      background: rgba(44, 12, 20, 0.74);
+    }
+
+    /* Modals: Start Screen & Results Screen */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at center, rgba(8, 13, 28, 0.42), rgba(4, 7, 16, 0.82));
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal-card {
+      width: min(640px, 96vw);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--panel-strong);
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 240, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 900;
+      line-height: 1.12;
+      background: linear-gradient(90deg, #ffffff, #7ef6ff, #ff82c9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .modal-sub {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #c5d6f2;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+
+    .feature-box {
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(158, 180, 212, 0.2);
+      font-size: 12px;
+      line-height: 1.4;
+      color: #dce9ff;
+    }
+
+    .feature-box strong {
+      display: block;
+      color: var(--accent-gold);
+      margin-bottom: 3px;
+      font-size: 12px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      flex: 1 1 200px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #00f0ff, #ff2a9d);
+      color: #060913;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.42);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      flex: 1 1 160px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      background: rgba(14, 24, 48, 0.85);
+      color: #e9f5ff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #ffffff;
+      background: rgba(24, 38, 72, 0.95);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .result-cell {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(158, 180, 212, 0.2);
+    }
+
+    .result-cell .rc-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .result-cell .rc-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    /* Cyber Breach 3-Row Hacking Minigame Modal */
+    .breach-card {
+      width: min(560px, 96vw);
+      border-color: rgba(46, 242, 162, 0.55);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.78), 0 0 42px rgba(46, 242, 162, 0.18);
+    }
+
+    .breach-hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+    }
+
+    .breach-seq {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breach-slot {
+      min-width: 44px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: rgba(8, 16, 34, 0.9);
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      color: #ffffff;
+      transition: all 0.16s ease;
+    }
+
+    .breach-slot.active {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.45);
+    }
+
+    .breach-slot.done {
+      border-color: var(--accent-ok);
+      background: rgba(46, 242, 162, 0.2);
+      color: #b8ffe1;
+    }
+
+    .breach-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      color: #d6ecff;
+    }
+
+    .breach-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .breach-row {
+      display: grid;
+      grid-template-columns: 56px repeat(4, 1fr);
+      gap: 7px;
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(158, 180, 212, 0.16);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .breach-row.active-row {
+      border-color: var(--accent-primary);
+      background: rgba(0, 240, 255, 0.08);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.16);
+    }
+
+    .breach-row.cleared-row {
+      border-color: rgba(46, 242, 162, 0.5);
+      background: rgba(46, 242, 162, 0.08);
+    }
+
+    .breach-row-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .breach-cell {
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(158, 180, 212, 0.3);
+      background: rgba(10, 18, 36, 0.9);
+      color: #edf6ff;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .breach-cell .bc-key {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .breach-cell:hover:not(:disabled),
+    .breach-cell.focused:not(:disabled) {
+      border-color: var(--accent-primary);
+      background: rgba(0, 240, 255, 0.18);
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+    }
+
+    .breach-cell:disabled {
+      opacity: 0.46;
+      cursor: default;
+    }
+
+    .breach-cell.hit {
+      border-color: var(--accent-ok);
+      background: rgba(46, 242, 162, 0.28);
+      color: #ffffff;
+      opacity: 1;
+      box-shadow: 0 0 16px rgba(46, 242, 162, 0.45);
+    }
+
+    .breach-cell.miss {
+      border-color: var(--accent-danger);
+      background: rgba(255, 59, 92, 0.32);
+      color: #ffdce3;
+    }
+
+    .breach-status {
+      min-height: 22px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(8, 14, 28, 0.85);
+      border: 1px solid rgba(158, 180, 212, 0.22);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #cfe8ff;
+      text-align: center;
+    }
+
+    .breach-status.ok {
+      border-color: var(--accent-ok);
+      color: #b8ffe1;
+      background: rgba(10, 40, 32, 0.88);
+    }
+
+    .breach-status.err {
+      border-color: var(--accent-danger);
+      color: #ffd6de;
+      background: rgba(48, 12, 22, 0.88);
+    }
+
+    /* Compact Phone / Small Landscape Responsive Rules */
+    @media (max-width: 820px) {
+      .telemetry-card {
+        min-width: 152px;
+        max-width: 185px;
+        padding: 7px 9px;
+        gap: 5px;
+      }
+      .stat-val { font-size: 13px; }
+      .rank-badge { font-size: 16px; }
+      .minimap-frame { width: 106px; height: 106px; }
+      .world-card, .citizen-pill { min-width: 156px; max-width: 196px; padding: 5px 7px; }
+      .world-clock-row { font-size: 10px; }
+      .platform-nav { padding: 2px 4px; gap: 2px; }
+      .nav-chip { font-size: 10px; padding: 2px 5px; }
+      .flow-panel { min-width: 175px; padding: 6px 10px; }
+      .flow-badge { font-size: 16px; }
+      .speed-panel { min-width: 165px; padding: 6px 10px; }
+      .speed-num { font-size: 20px; }
+      .brand-badge { font-size: 11px; padding: 5px 8px; }
+      .glass-pill { font-size: 11px; padding: 5px 8px; }
+    }
+
+    @media (max-width: 560px) {
+      .minimap-frame { width: 88px; height: 88px; }
+      .world-card, .citizen-pill { min-width: 136px; max-width: 168px; }
+      .drive-cluster { margin-bottom: 136px; }
+      .steer-pad { width: 152px; height: 72px; }
+      .action-cluster { grid-template-columns: repeat(3, 56px); grid-template-rows: 48px 58px; gap: 6px; }
+      .t-btn { font-size: 10px; border-radius: 13px; }
+      .breach-row { grid-template-columns: 44px repeat(4, 1fr); gap: 5px; }
+      .breach-cell { min-height: 44px; font-size: 13px; }
+    }
+
+    @media (max-height: 520px) {
+      .switcher-row { margin-top: 3px; }
+      .telemetry-card { padding: 5px 8px; gap: 4px; }
+      .objective-banner { display: none; }
+      .citizen-bottom { display: none; }
+      .drive-cluster { transform: scale(0.9); transform-origin: bottom center; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="GTA Neon City V5 Web Edition Canvas"></canvas>
+
+  <div class="hud-layer" id="hud-root">
+    <!-- Top Header & Switchers -->
+    <div>
+      <div class="top-bar">
+        <div class="bar-group pointer-auto">
+          <div class="brand-badge">
+            <span class="brand-dot" id="brand-dot"></span>
+            <span>GTA NEON CITY V5</span>
+          </div>
+          <a class="glass-pill store-link" href="/" id="btn-back-store">
+            <span>&#8592;</span>
+            <span data-i18n="backStore">Store / 返回商店</span>
+          </a>
+          <nav class="platform-nav pointer-auto" id="platform-nav" aria-label="Platform Navigation">
+            <a class="nav-chip" href="/" id="nav-store" data-i18n="navStore">Store</a>
+            <a class="nav-chip" href="/world/" id="nav-world" data-i18n="navWorld">World Portal</a>
+            <a class="nav-chip" href="/hub/" id="nav-hub" data-i18n="navHub">Citizen Hub</a>
+            <a class="nav-chip" href="/mmo/" id="nav-mmo" data-i18n="navMmo">MMO</a>
+            <a class="nav-chip" href="/wiki/" id="nav-wiki" data-i18n="navWiki">Wiki</a>
+          </nav>
+        </div>
+
+        <div class="bar-group pointer-auto">
+          <button class="glass-pill breach-pill" id="btn-cyber-breach" type="button" title="Open Cyber Breach Minigame (H)">
+            <span id="breach-btn-label">Breach [H] / 入侵</span>
+          </button>
+          <button class="glass-pill ai-pill" id="btn-ai-toggle" type="button" title="Toggle AUTO AI Pilot (P)">
+            <span id="ai-label">AUTO AI [P]: OFF</span>
+          </button>
+          <button class="glass-pill" id="btn-touch-toggle" type="button" title="Toggle Touch Controls">
+            <span data-i18n="touchBtn">Touch / 触控</span>
+          </button>
+          <button class="glass-pill" id="btn-lang-toggle" type="button" title="Switch Language">
+            <span id="lang-label">EN / 中文</span>
+          </button>
+          <button class="glass-pill" id="btn-audio-toggle" type="button" title="Toggle Synth Audio">
+            <span id="audio-label">SFX: ON</span>
+          </button>
+          <button class="glass-pill" id="btn-restart" type="button" title="Restart Run (R)">
+            <span data-i18n="restartBtn">Reset / 重开</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="switcher-row">
+        <div class="chip-strip pointer-auto" id="city-strip" role="tablist" aria-label="Neon Cities"></div>
+        <div class="chip-strip pointer-auto" id="mode-strip" role="tablist" aria-label="Play Modes"></div>
+      </div>
+    </div>
+
+    <!-- Middle Telemetry & Minimap -->
+    <div class="mid-area">
+      <section class="telemetry-card" aria-label="Live Telemetry">
+        <div class="stat-row">
+          <span class="stat-label" data-i18n="modeLbl">MODE / 模式</span>
+          <span class="stat-val pink" id="hud-mode-short">SPRINT</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label" data-i18n="scoreLbl">SCORE / 分数</span>
+          <span class="stat-val cyan" id="hud-score">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label" data-i18n="timeLbl">TIME / 时间</span>
+          <span class="stat-val" id="hud-timer">00:45</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label" data-i18n="cashLbl">CASH / 现金</span>
+          <span class="stat-val gold" id="hud-cash">$0</span>
+        </div>
+
+        <div class="rank-row" id="rank-row">
+          <span class="stat-label" data-i18n="rankLbl">STYLE RANK / 评级</span>
+          <span class="rank-badge" id="hud-rank">C</span>
+        </div>
+
+        <div class="stat-row">
+          <span class="stat-label" data-i18n="wantedLbl">HEAT / 通缉</span>
+          <div class="wanted-stars" id="hud-stars" aria-label="Wanted level"></div>
+        </div>
+
+        <div class="meter-wrap">
+          <div class="meter-head">
+            <span data-i18n="hullLbl">HULL / 护甲</span>
+            <span id="hud-hp-txt">100%</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill meter-hp" id="hud-hp-bar"></div></div>
+        </div>
+
+        <div class="objective-banner" id="hud-objective">
+          Reach neon checkpoint! / 冲向霓虹检查点!
+        </div>
+      </section>
+
+      <div class="callout-zone" id="callout-zone" aria-live="polite"></div>
+
+      <div class="right-hud-slot">
+        <div class="world-card" id="hud-world-card" aria-label="12x Persistent World Clock">
+          <div class="world-clock-row">
+            <span class="sync-dot offline" id="hud-sync-dot"></span>
+            <span id="hud-world-clock">Y2077 · Spring · D1 · 20:00 (12×)</span>
+          </div>
+          <div class="world-meta-row">
+            <span class="mini-tag" id="hud-world-phase">NIGHT</span>
+            <span class="mini-tag weather" id="hud-weather-tag">NEON RAIN</span>
+            <span class="mini-tag online" id="hud-online-count">6 GHOSTS</span>
+          </div>
+        </div>
+
+        <div class="minimap-frame">
+          <canvas id="minimap-canvas" width="160" height="160"></canvas>
+          <div class="minimap-label" id="hud-city-name">DOWNTOWN</div>
+        </div>
+
+        <div class="citizen-pill" id="hud-citizen-pill" aria-label="Citizen Age and Cloud Sync">
+          <div class="citizen-top">
+            <span class="citizen-age" id="hud-citizen-age">AGE 22</span>
+            <span class="citizen-era" id="hud-citizen-era">Young Adult</span>
+          </div>
+          <div class="citizen-bottom">
+            <span id="hud-citizen-xp">0 XP</span>
+            <span class="cloud-badge" id="hud-cloud-status">LOCAL SAVE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Flow & Speedometer Cluster -->
+    <div class="bottom-hud">
+      <div class="drive-cluster">
+        <div class="flow-panel" id="flow-panel">
+          <div class="flow-top">
+            <span class="flow-badge" id="hud-flow-mult">FLOW x1</span>
+            <span class="flow-sub" id="hud-flow-status">DRIFT &amp; RELEASE / 漂移蓄流</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill meter-flow" id="hud-flow-bar" style="width: 0%;"></div>
+          </div>
+          <div class="meter-head">
+            <span id="hud-flow-speed">TOP SPD +0%</span>
+            <span id="hud-flow-bank">DRIFT +0</span>
+          </div>
+        </div>
+
+        <div class="speed-panel">
+          <div class="speed-readout">
+            <div>
+              <span class="speed-num" id="hud-speed">0</span>
+              <span class="speed-unit">KM/H</span>
+            </div>
+            <span class="stat-label" id="hud-fps">60 FPS</span>
+          </div>
+          <div class="gauges-inline">
+            <div class="meter-wrap">
+              <div class="meter-head"><span>NITRO [SHIFT]</span><span id="hud-nitro-txt">100%</span></div>
+              <div class="meter-track"><div class="meter-fill meter-nitro" id="hud-nitro-bar"></div></div>
+            </div>
+            <div class="meter-wrap">
+              <div class="meter-head"><span>EMP [Q]</span><span id="hud-emp-txt">READY</span></div>
+              <div class="meter-track"><div class="meter-fill meter-emp" id="hud-emp-bar"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-hints" id="key-hints">
+        <span><kbd>WASD</kbd>/<kbd>&#8592;&#8593;&#8595;&#8594;</kbd> Drive 驾驶</span>
+        <span><kbd>Space</kbd> Drift&#8594;FLOW 漂移连段</span>
+        <span><kbd>Shift</kbd> Boost 氮气</span>
+        <span><kbd>Q</kbd> Hero EMP 电磁脉冲</span>
+        <span><kbd>H</kbd> Cyber Breach 黑客入侵</span>
+        <span><kbd>Tab</kbd> City 换城</span>
+        <span><kbd>M</kbd> Mode 模式</span>
+        <span><kbd>P</kbd> AUTO AI</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- iPad / Mobile Touch Controls -->
+  <div class="touch-controls" id="touch-controls" aria-label="Touch Controls">
+    <div class="steer-zone">
+      <div class="touch-subrow">
+        <button class="t-btn t-btn-city" id="t-city" type="button" style="width: 82px; height: 42px;">
+          <span>CITY</span><span class="t-sub">换城</span>
+        </button>
+        <button class="t-btn t-btn-brake" id="t-brake" type="button" style="width: 86px; height: 42px;">
+          <span>BRAKE</span><span class="t-sub">刹车/倒车</span>
+        </button>
+      </div>
+      <div class="steer-pad" id="t-steer-pad" role="slider" aria-label="Steering Pad" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+        <span class="steer-arrow">&#9664;</span>
+        <div class="steer-knob" id="t-steer-knob"></div>
+        <span class="steer-arrow">&#9654;</span>
+      </div>
+    </div>
+
+    <div class="action-cluster">
+      <button class="t-btn t-btn-emp ready" id="t-emp" type="button">
+        <span>EMP</span><span class="t-sub">超载 [Q]</span>
+      </button>
+      <button class="t-btn t-btn-boost" id="t-boost" type="button">
+        <span>BOOST</span><span class="t-sub">氮气</span>
+      </button>
+      <button class="t-btn" id="t-mode" type="button">
+        <span>MODE</span><span class="t-sub">切换模式</span>
+      </button>
+      <button class="t-btn t-btn-drift" id="t-drift" type="button" style="grid-column: span 1;">
+        <span>DRIFT</span><span class="t-sub">漂移连段</span>
+      </button>
+      <button class="t-btn t-btn-gas" id="t-gas" type="button" style="grid-column: span 2;">
+        <span>THROTTLE / 油门</span><span class="t-sub">HOLD GAS</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Welcome / Instant-Launch Overlay (Live AI city runs behind it!) -->
+  <div class="modal-backdrop" id="start-modal" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal-card">
+      <div class="modal-eyebrow">ZERO-INSTALL HTML5 2.5D CYBERPUNK ENGINE · 60 FPS</div>
+      <h1 class="modal-title" id="start-title">GTA NEON CITY V5: MEGAWORLD</h1>
+      <p class="modal-sub" id="start-subtitle">
+        Instant browser edition — zero install, works on PC, Mac, iPad Safari &amp; Phones.
+        Drive across 6 extruded 2.5D neon cities, master APEX Flow-Chain drifting (x1&#8594;x10), unleash Hero EMP Overdrive, and outrun 5-Star Cyber Police!<br />
+        零安装网页即玩版：6座2.5D霓虹巨城、APEX漂移流派连段（x1&#8594;x10）、英雄EMP超载、五星警匪追击与智能AI巡航！
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-box">
+          <strong>6 NEON CITIES · 6座霓虹城</strong>
+          Downtown · Harbor · Foundry · Sakura Oldtown · Oasis Casino · Orbital Wasteland
+        </div>
+        <div class="feature-box">
+          <strong>APEX FLOW x1&#8594;x10 · 漂移连段</strong>
+          Hold Space while turning &amp; release cleanly for slingshot boost &amp; higher top speed!
+        </div>
+        <div class="feature-box">
+          <strong>4 WEB MODES · 4大玩法模式</strong>
+          Neon Sprint · 2-Min Stunt Attack (C&#8594;SSS) · 5-Star Survival · AI Auto-Pilot Showcase
+        </div>
+        <div class="feature-box">
+          <strong>12× LIVING WORLD · 实时世界与入侵</strong>
+          Synced Day/Night &amp; Weather, Online Ghost Citizens, Age 1&#8211;500 &amp; Cyber Breach Heist [H]!
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-primary" id="btn-play-now" type="button">
+          PLAY NOW / 立即开玩 (Enter)
+        </button>
+        <button class="btn-secondary" id="btn-watch-ai" type="button">
+          AI SHOWCASE / 观看AI巡航
+        </button>
+        <a class="btn-secondary" href="/" style="flex: 0 1 auto;">
+          &#8592; Store / 商店
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- End-of-Run / Summary Modal -->
+  <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card">
+      <div class="modal-eyebrow" id="result-eyebrow">RUN COMPLETE / 挑战完成</div>
+      <h2 class="modal-title" id="result-title">APEX RANK: S</h2>
+      <p class="modal-sub" id="result-sub">Downtown · APEX Flow Stunt Attack</p>
+      <div class="result-grid">
+        <div class="result-cell">
+          <div class="rc-label">FINAL SCORE / 总分</div>
+          <div class="rc-val" id="res-score">0</div>
+        </div>
+        <div class="result-cell">
+          <div class="rc-label">BEST SCORE / 历史最高</div>
+          <div class="rc-val" id="res-best" style="color: var(--accent-gold);">0</div>
+        </div>
+        <div class="result-cell">
+          <div class="rc-label">MAX FLOW / 最高连段</div>
+          <div class="rc-val" id="res-flow" style="color: var(--accent-primary);">x1</div>
+        </div>
+        <div class="result-cell">
+          <div class="rc-label">NEAR MISS + STUNTS / 擦身与飞跃</div>
+          <div class="rc-val" id="res-stunts" style="color: #ff79c6;">0</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <button class="btn-primary" id="btn-play-again" type="button">DRIVE AGAIN / 再来一局</button>
+        <button class="btn-secondary" id="btn-next-city-res" type="button">NEXT CITY / 下一座城</button>
+        <a class="btn-secondary" href="/" style="flex: 0 1 auto;">&#8592; Store / 商店</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cyber Breach Hacking & Quick Heist Modal (H Key or HUD Button) -->
+  <div class="modal-backdrop hidden" id="breach-modal" role="dialog" aria-modal="true" aria-labelledby="breach-title">
+    <div class="modal-card breach-card">
+      <div class="modal-eyebrow" id="breach-eyebrow">CYBER BREACH TERMINAL · QUICK HEIST [H]</div>
+      <h2 class="modal-title" id="breach-title">3-ROW CYBER-GRID CODE BREACH</h2>
+      <p class="modal-sub" id="breach-sub">
+        Match the 3 target hex codes row-by-row before the firewall locks! Tap cells or press keys 1&#8211;4 to earn Cash, XP &amp; Age progression.<br />
+        按行依次匹配 3 个目标十六进制密钥（点击或按 1&#8211;4 键），成功入侵可赢取现金、经验与公民成长！
+      </p>
+
+      <div class="breach-hud-row">
+        <div class="breach-seq" id="breach-target-seq" aria-label="Target Hex Sequence">
+          <span class="breach-slot active" id="breach-slot-0">--</span>
+          <span class="breach-slot" id="breach-slot-1">--</span>
+          <span class="breach-slot" id="breach-slot-2">--</span>
+        </div>
+        <div class="breach-meta">
+          <span id="breach-streak">STREAK x0</span>
+          <span id="breach-reward-preview" style="color: var(--accent-gold);">+$900</span>
+          <span id="breach-timer-txt" style="color: var(--accent-primary);">18.0s</span>
+        </div>
+      </div>
+
+      <div class="meter-track">
+        <div class="meter-fill meter-hp" id="breach-timer-bar" style="width: 100%;"></div>
+      </div>
+
+      <div class="breach-grid" id="breach-grid" role="group" aria-label="3-Row Cyber-Grid Code Matrix"></div>
+
+      <div class="breach-status" id="breach-status-msg">
+        ROW 1 READY — Tap or press [1-4] to match target hex!
+      </div>
+
+      <div class="cta-row">
+        <button class="btn-primary" id="btn-breach-new" type="button">NEW BREACH / 再次入侵 (Enter)</button>
+        <button class="btn-secondary" id="btn-breach-close" type="button">RESUME DRIVING / 返回驾驶 (H)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game_v5.js"></script>
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }</script>
+</body>
+</html>

@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#5eead4" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/static/icon_neon_v5.svg" type="image/svg+xml" />
+  <meta name="description" content="GTA Neon City V5 — Interactive 6-City Citizen Hub: Live 12-Ticker Stock Exchange &amp; NeonCoin, 16x16 Apartment Blueprint Studio, Age 1-500 Hall of Fame, Co-op Heists, GP Racing, 12 Civilian Careers, Daily Quests, 50-Tier Zero-P2W Pass &amp; Mailbox." />
+  <title>GTA Neon City V5 — 6-City Citizen Hub</title>
+  <style>
+    /* ========================================================================
+       GTA NEON CITY V5 — 6-City Citizen Hub (/hub/)
+       Zero external CDNs · Pure CSS3 Glassmorphism · iPhone / iPad / Desktop
+       Palette: #0b0f1a (Void), #5eead4 (Cyan), #ff4fb8 (Magenta), #f5c46b (Gold)
+       ======================================================================== */
+    :root {
+      --bg-void: #0b0f1a;
+      --bg-deep: #0f1526;
+      --bg-panel: rgba(16, 23, 42, 0.78);
+      --bg-panel-solid: #11192e;
+      --bg-card: rgba(21, 31, 56, 0.72);
+      --bg-input: rgba(8, 12, 24, 0.90);
+
+      --cyan: #5eead4;
+      --cyan-strong: #2dd4bf;
+      --magenta: #ff4fb8;
+      --gold: #f5c46b;
+      --green: #34d399;
+      --violet: #c084fc;
+      --danger: #fb7185;
+      --sky: #38bdf8;
+
+      --text-primary: #f1f6ff;
+      --text-secondary: #a8b9d8;
+      --text-muted: #7688ab;
+
+      --border-subtle: rgba(148, 169, 209, 0.20);
+      --border-cyan: rgba(94, 234, 212, 0.44);
+      --border-magenta: rgba(255, 79, 184, 0.45);
+      --border-gold: rgba(245, 196, 107, 0.48);
+
+      --glow-cyan: 0 0 24px rgba(94, 234, 212, 0.22);
+      --glow-magenta: 0 0 24px rgba(255, 79, 184, 0.22);
+      --glow-gold: 0 0 24px rgba(245, 196, 107, 0.24);
+      --shadow-panel: 0 18px 46px rgba(0, 0, 0, 0.48);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --touch-min: 44px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --font-display: "Bahnschrift", "Segoe UI Variable Display", "DIN Alternate", "PingFang TC", "Microsoft JhengHei UI", system-ui, -apple-system, sans-serif;
+      --font-body: "Segoe UI Variable", "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--bg-void);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(94, 234, 212, 0.10), transparent 36%),
+        radial-gradient(circle at 90% 16%, rgba(255, 79, 184, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(245, 196, 107, 0.07), transparent 44%);
+      overflow-x: hidden;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(28px + var(--safe-bottom));
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(11, 15, 26, 0.7); }
+    ::-webkit-scrollbar-thumb { background: rgba(94, 234, 212, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(94, 234, 212, 0.56); }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 2000;
+      min-height: var(--touch-min);
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      background: var(--cyan);
+      color: #06141a;
+      font-weight: 800;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus { left: 16px; }
+
+    .mono { font-family: var(--font-mono); }
+    .accent-cyan { color: var(--cyan); }
+    .accent-magenta { color: var(--magenta); }
+    .accent-gold { color: var(--gold); }
+    .accent-green { color: var(--green); }
+    .accent-danger { color: var(--danger); }
+
+    /* ========================================================================
+       TOP NAVIGATION HEADER (V5 UNIFIED 8-ROUTE NAV BAR)
+       ======================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(11, 15, 26, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.22);
+    }
+
+    .nav-inner {
+      width: min(1440px, calc(100% - 24px));
+      margin: 0 auto;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      min-height: var(--touch-min);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.22), rgba(255, 79, 184, 0.25));
+      border: 1.5px solid var(--border-cyan);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--glow-cyan);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--touch-min);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--cyan);
+      background: rgba(94, 234, 212, 0.09);
+    }
+
+    .nav-link.is-current {
+      color: var(--cyan);
+      background: rgba(94, 234, 212, 0.15);
+      border-color: var(--border-cyan);
+      box-shadow: inset 0 0 14px rgba(94, 234, 212, 0.14);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: var(--touch-min);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 26, 0.86);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .status-pill.is-live {
+      border-color: rgba(94, 234, 212, 0.62);
+      color: #c8fff5;
+      background: rgba(13, 48, 44, 0.72);
+    }
+
+    .status-pill.is-live .status-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulseBeat 1.8s infinite;
+    }
+
+    .status-pill.is-sandbox {
+      border-color: rgba(245, 196, 107, 0.62);
+      color: #ffefc8;
+      background: rgba(54, 38, 14, 0.72);
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.32); opacity: 0.6; }
+    }
+
+    /* ========================================================================
+       SHARED BUTTONS & INPUTS (>= 44px TOUCH TARGETS)
+       ======================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: var(--touch-min);
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 30, 54, 0.88);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      user-select: none;
+      transition: transform 0.15s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(28, 42, 74, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 100%);
+      color: #06141a;
+      box-shadow: 0 6px 20px rgba(94, 234, 212, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 8px 28px rgba(94, 234, 212, 0.46);
+      filter: brightness(1.05);
+      background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 100%);
+    }
+
+    .btn-magenta {
+      border-color: transparent;
+      background: linear-gradient(135deg, #ff4fb8 0%, #ec4899 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(255, 79, 184, 0.30);
+    }
+    .btn-magenta:hover:not(:disabled) {
+      box-shadow: 0 8px 28px rgba(255, 79, 184, 0.48);
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, #ff4fb8 0%, #ec4899 100%);
+    }
+
+    .btn-gold {
+      border-color: var(--border-gold);
+      background: linear-gradient(135deg, #f5c46b 0%, #f59e0b 100%);
+      color: #1a1002;
+      box-shadow: 0 6px 20px rgba(245, 196, 107, 0.28);
+    }
+    .btn-gold:hover:not(:disabled) {
+      box-shadow: 0 8px 26px rgba(245, 196, 107, 0.46);
+      filter: brightness(1.05);
+      background: linear-gradient(135deg, #f5c46b 0%, #f59e0b 100%);
+    }
+
+    .btn-danger {
+      border-color: rgba(251, 113, 133, 0.48);
+      background: rgba(72, 18, 34, 0.72);
+      color: #ffd5de;
+    }
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: rgba(110, 24, 48, 0.85);
+    }
+
+    .btn-active {
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.18);
+      color: var(--cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-lang {
+      min-height: var(--touch-min);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-cyan);
+      background: rgba(94, 234, 212, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: var(--text-muted);
+    }
+    .lang-pill.active {
+      background: var(--cyan);
+      color: #06141a;
+    }
+
+    .badge-count {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--magenta);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-mobile-menu {
+      display: none;
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 30, 54, 0.9);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px 16px;
+      background: rgba(11, 15, 26, 0.98);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-cyan);
+    }
+
+    .text-input, .select-input, .json-textarea {
+      width: 100%;
+      min-height: var(--touch-min);
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 169, 209, 0.28);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .text-input:focus, .select-input:focus, .json-textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.16);
+    }
+    .json-textarea {
+      min-height: 112px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    /* ========================================================================
+       HUB SHELL, CITIZEN HERO HUD & MODULE SWITCHER
+       ======================================================================== */
+    .hub-shell {
+      width: min(1440px, calc(100% - 24px));
+      margin: 16px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass-panel {
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-panel);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .citizen-hero {
+      position: relative;
+      overflow: hidden;
+      border-color: var(--border-cyan);
+      background:
+        linear-gradient(125deg, rgba(16, 26, 48, 0.90) 0%, rgba(22, 18, 46, 0.86) 55%, rgba(36, 17, 46, 0.84) 100%);
+    }
+
+    .citizen-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(94, 234, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(94, 234, 212, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .hero-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .citizen-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .citizen-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #0b0f1a;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--glow-cyan);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #ffffff 0%, #5eead4 52%, #ff4fb8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+
+    .hero-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 26, 0.72);
+      white-space: nowrap;
+    }
+    .pill-cyan { border-color: var(--border-cyan); color: var(--cyan); }
+    .pill-magenta { border-color: var(--border-magenta); color: #ff9ed9; }
+    .pill-gold { border-color: var(--border-gold); color: var(--gold); }
+    .pill-green { border-color: rgba(52, 211, 153, 0.5); color: var(--green); }
+
+    .kpi-strip {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-tile {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 15, 26, 0.74);
+      border: 1px solid rgba(148, 169, 209, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .sandbox-banner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 196, 107, 0.11);
+      border: 1px solid var(--border-gold);
+      color: #ffefc8;
+      font-size: 0.83rem;
+    }
+
+    /* Sticky Module Switcher */
+    .module-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 23, 42, 0.82);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      scrollbar-width: none;
+    }
+    .module-nav-bar::-webkit-scrollbar { display: none; }
+
+    .module-tab {
+      min-height: var(--touch-min);
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .module-tab:hover {
+      color: var(--text-primary);
+      background: rgba(94, 234, 212, 0.08);
+    }
+    .module-tab.active {
+      color: #06141a;
+      background: linear-gradient(135deg, #5eead4, #2dd4bf);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* Panel Headers */
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 169, 209, 0.16);
+    }
+
+    .panel-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: block;
+    }
+
+    .panel-title {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ========================================================================
+       MODULE 1: 6-CITY STOCK EXCHANGE & NEONCOIN
+       ======================================================================== */
+    .market-news-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 15, 26, 0.80);
+      border: 1px solid rgba(255, 79, 184, 0.34);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .exchange-layout {
+      display: grid;
+      grid-template-columns: minmax(290px, 360px) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .ticker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 610px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .ticker-row-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 169, 209, 0.18);
+      background: rgba(11, 15, 26, 0.76);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 74px 78px;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ticker-row-btn:hover {
+      border-color: var(--border-cyan);
+      background: rgba(20, 30, 56, 0.88);
+    }
+
+    .ticker-row-btn.selected {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.14), rgba(255, 79, 184, 0.10));
+      box-shadow: var(--glow-cyan);
+    }
+
+    .ticker-sym {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticker-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticker-sparkline {
+      width: 72px;
+      height: 28px;
+      display: block;
+    }
+
+    .ticker-price-col {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .ticker-price-val {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .ticker-chg {
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .chg-up { color: var(--cyan); }
+    .chg-down { color: var(--magenta); }
+
+    .chart-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 15, 26, 0.84);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chart-price-big {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 169, 209, 0.18);
+      background: #080c16;
+    }
+
+    #stock-candlestick-canvas {
+      width: 100%;
+      height: 290px;
+      display: block;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+
+    .ohlc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(16, 23, 42, 0.8);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .trade-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(20, 30, 56, 0.65);
+      border: 1px solid rgba(148, 169, 209, 0.2);
+    }
+
+    .qty-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .qty-input-wrap {
+      width: 96px;
+    }
+
+    .portfolio-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .holdings-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .holding-card {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid rgba(148, 169, 209, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* ========================================================================
+       MODULE 2: 16x16 APARTMENT & CREATIVE BLUEPRINT STUDIO
+       ======================================================================== */
+    .bp-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meter-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid rgba(148, 169, 209, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s var(--ease-spring);
+    }
+    .fill-cyan { background: linear-gradient(90deg, #2dd4bf, #5eead4); }
+    .fill-magenta { background: linear-gradient(90deg, #ff4fb8, #c084fc); }
+    .fill-gold { background: linear-gradient(90deg, #f59e0b, #f5c46b); }
+
+    .bp-studio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .bp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bp-grid-frame {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: #070a14;
+      border: 1.5px solid var(--border-cyan);
+      box-shadow: inset 0 0 36px rgba(94, 234, 212, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bp-grid-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .blueprint-grid-16x16 {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+      max-width: 576px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(94, 234, 212, 0.08);
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .bp-cell {
+      position: relative;
+      border: 1px solid rgba(148, 169, 209, 0.14);
+      border-radius: 4px;
+      background: rgba(11, 15, 26, 0.92);
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 900;
+      color: #0b0f1a;
+      transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      overflow: hidden;
+    }
+
+    .bp-cell:hover {
+      border-color: var(--cyan);
+      z-index: 2;
+      box-shadow: 0 0 10px rgba(94, 234, 212, 0.35);
+    }
+
+    .bp-cell.is-occupied {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .bp-rot-arrow {
+      position: absolute;
+      top: 1px;
+      right: 2px;
+      font-size: 0.5rem;
+      line-height: 1;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+
+    .bp-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .palette-btn {
+      min-height: 60px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 169, 209, 0.22);
+      background: rgba(11, 15, 26, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(20, 31, 56, 0.92);
+    }
+
+    .palette-btn.selected {
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.16);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .palette-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #0b0f1a;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .bp-json-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.82);
+      border: 1px solid rgba(148, 169, 209, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ========================================================================
+       MODULE 3: AGE 1-500 DYNASTY HALL OF FAME & MONUMENT GALLERY
+       ======================================================================== */
+    .tab-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hof-tab, .sub-tab {
+      min-height: var(--touch-min);
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 169, 209, 0.24);
+      background: rgba(11, 15, 26, 0.76);
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+
+    .hof-tab:hover, .sub-tab:hover {
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+
+    .hof-tab.active, .sub-tab.active {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.20), rgba(255, 79, 184, 0.18));
+      color: #ffffff;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .hof-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.95fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .hof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hof-row {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid rgba(148, 169, 209, 0.18);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hof-row.is-self {
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.12);
+    }
+
+    .rank-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 900;
+      background: rgba(21, 31, 56, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .rank-1 { background: linear-gradient(135deg, #f5c46b, #f59e0b); color: #1b1002; border-color: #ffe39e; }
+    .rank-2 { background: linear-gradient(135deg, #5eead4, #0ea5e9); color: #05161a; border-color: #a7f3d0; }
+    .rank-3 { background: linear-gradient(135deg, #ff4fb8, #c084fc); color: #ffffff; border-color: #fbcfe8; }
+
+    .monuments-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .monument-card {
+      padding: 13px;
+      border-radius: 14px;
+      background: linear-gradient(155deg, rgba(20, 29, 52, 0.88), rgba(34, 18, 44, 0.82));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .monument-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .monument-obelisk {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(245, 196, 107, 0.14);
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ========================================================================
+       MODULE 4: CO-OP HEISTS, GP RACING & 12 CIVILIAN CAREERS
+       ======================================================================== */
+    .active-mission-banner {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.14), rgba(255, 79, 184, 0.14));
+      border: 1px solid var(--border-cyan);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mission-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(11, 15, 26, 0.80);
+      border: 1px solid rgba(148, 169, 209, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s var(--ease-spring);
+    }
+
+    .mission-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .mission-card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .mission-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* ========================================================================
+       MODULE 5: DAILY QUESTS, 50-TIER ZERO-P2W PASS & MAILBOX PREVIEW
+       ======================================================================== */
+    .rewards-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quest-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.80);
+      border: 1px solid rgba(148, 169, 209, 0.20);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quest-card.is-claimed {
+      border-color: rgba(52, 211, 153, 0.45);
+      opacity: 0.78;
+    }
+
+    .quest-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .zero-p2w-banner {
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.14), rgba(245, 196, 107, 0.14));
+      border: 1px solid var(--border-cyan);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .pass-tier-card {
+      padding: 10px 9px;
+      border-radius: 11px;
+      background: rgba(11, 15, 26, 0.84);
+      border: 1px solid rgba(148, 169, 209, 0.20);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .pass-tier-card.is-milestone {
+      border-color: var(--border-gold);
+      background: linear-gradient(160deg, rgba(48, 34, 12, 0.72), rgba(16, 23, 42, 0.88));
+    }
+
+    .pass-tier-card.is-unlocked {
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 16px rgba(94, 234, 212, 0.12);
+    }
+
+    .pass-tier-card.is-claimed {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(14, 44, 36, 0.45);
+    }
+
+    .mail-preview-strip {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(11, 15, 26, 0.82);
+      border: 1px solid var(--border-magenta);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ========================================================================
+       SLIDE-OVER CITIZEN MAILBOX & FRIENDS DRAWER
+       ======================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(5, 8, 16, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    .mailbox-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1250;
+      width: min(480px, 100vw);
+      background: rgba(13, 19, 36, 0.96);
+      border-left: 1px solid var(--border-cyan);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      padding: calc(14px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .mail-item-card, .friend-card {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.84);
+      border: 1px solid rgba(148, 169, 209, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mail-item-card.is-unread {
+      border-color: var(--magenta);
+      background: rgba(46, 18, 42, 0.50);
+    }
+
+    .compose-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.86);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Footer & Toast Stack */
+    .hub-footer {
+      margin-top: 8px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 23, 42, 0.72);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links a {
+      color: var(--cyan);
+      font-weight: 700;
+      min-height: var(--touch-min);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .toast-stack {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + var(--safe-bottom));
+      z-index: 1400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast-item {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(13, 21, 40, 0.95);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+    }
+    .toast-item.is-gold { border-color: var(--gold); }
+    .toast-item.is-magenta { border-color: var(--magenta); }
+
+    /* ========================================================================
+       RESPONSIVE BREAKPOINTS: iPad (<= 1080px) & iPhone (<= 680px)
+       ======================================================================== */
+    @media (max-width: 1120px) {
+      .main-nav { display: none; }
+      .btn-mobile-menu { display: inline-flex; }
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .exchange-layout, .bp-studio-layout, .hof-layout, .rewards-layout {
+        grid-template-columns: 1fr;
+      }
+      .missions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pass-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .hub-shell { width: calc(100% - 16px); margin-top: 10px; gap: 12px; }
+      .glass-panel { padding: 14px; border-radius: 16px; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .portfolio-summary-grid, .bp-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .missions-grid, .monuments-grid, .bp-palette-grid { grid-template-columns: 1fr; }
+      .pass-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #stock-candlestick-canvas { height: 230px; }
+      .status-pill .status-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#hub-main" data-i18n="skipToMain">Skip to Citizen Hub</a>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR — MATCHES V5 UNIFIED 8-ROUTE ARCHITECTURE
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/hub/" aria-label="GTA Neon City V5 Citizen Hub">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 22,7.5 22,16.5 12,22 2,16.5 2,7.5" stroke="#5eead4" stroke-width="1.8" fill="rgba(94,234,212,0.14)" />
+            <polygon points="12,6.5 17.5,9.5 17.5,14.5 12,17.5 6.5,14.5 6.5,9.5" stroke="#ff4fb8" stroke-width="1.4" fill="rgba(255,79,184,0.16)" />
+            <circle cx="12" cy="12" r="2.2" fill="#f5c46b" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">GTA NEON CITY <span class="accent-cyan">V5</span></span>
+          <span class="brand-sub" data-i18n="brandSub">6-CITY CITIZEN HUB</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="V5 Platform Navigation">
+        <a class="nav-link" href="/" data-i18n="navHome">Store</a>
+        <a class="nav-link" href="/play/" data-i18n="navPlay">Play 2.5D</a>
+        <a class="nav-link" href="/world/" data-i18n="navWorld">World</a>
+        <a class="nav-link is-current" href="/hub/" aria-current="page" data-i18n="navHub">Citizen Hub</a>
+        <a class="nav-link" href="/mmo/" data-i18n="navMmo">MMO Portal</a>
+        <a class="nav-link" href="/wiki/" data-i18n="navWiki">Wiki</a>
+        <a class="nav-link" href="/legal/" data-i18n="navLegal">Legal</a>
+        
+      </nav>
+
+      <div class="nav-actions">
+        <div class="status-pill is-sandbox" id="hub-conn-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="hub-conn-text">OFFLINE SANDBOX</span>
+        </div>
+
+        <button type="button" class="btn-lang" id="btn-lang-toggle" aria-label="Toggle English and Traditional Chinese">
+          <span class="lang-pill active" id="lang-pill-en">EN</span>
+          <span class="lang-pill" id="lang-pill-zh">繁體中文</span>
+        </button>
+
+        <button type="button" class="btn" id="btn-open-mailbox" aria-controls="mailbox-drawer" aria-expanded="false">
+          <span data-i18n="mailBtn">Inbox</span>
+          <span class="badge-count" id="header-mail-badge">3</span>
+        </button>
+
+        <button type="button" class="btn-mobile-menu" id="btn-mobile-nav" aria-label="Toggle Menu" aria-controls="mobile-nav-panel" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <a class="nav-link" href="/" data-i18n="navHome">Store</a>
+      <a class="nav-link" href="/play/" data-i18n="navPlay">Play 2.5D</a>
+      <a class="nav-link" href="/world/" data-i18n="navWorld">World</a>
+      <a class="nav-link is-current" href="/hub/" aria-current="page" data-i18n="navHub">Citizen Hub</a>
+      <a class="nav-link" href="/mmo/" data-i18n="navMmo">MMO Portal</a>
+      <a class="nav-link" href="/wiki/" data-i18n="navWiki">Wiki</a>
+      <a class="nav-link" href="/legal/" data-i18n="navLegal">Legal</a>
+      
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CITIZEN HUB WORKSPACE
+       ======================================================================== -->
+  <main class="hub-shell" id="hub-main">
+    <!-- CITIZEN COMMAND HERO -->
+    <section class="glass-panel citizen-hero" aria-label="Citizen Telemetry Summary">
+      <div class="hero-row">
+        <div class="citizen-identity">
+          <div class="citizen-avatar" id="citizen-avatar">NX</div>
+          <div>
+            <h1 class="hero-title" data-i18n="hubHeroTitle">6-City Citizen Command Hub</h1>
+            <div class="hero-meta-line">
+              <strong id="citizen-handle-text">NeonVanguard_77</strong>
+              <span class="pill-tag pill-cyan" id="citizen-era-pill">Age 42 · Prime Adult</span>
+              <span class="pill-tag pill-gold" id="citizen-gen-pill">GEN 2 · +10% Legacy</span>
+              <span class="pill-tag pill-magenta" id="citizen-city-pill">Neon Downtown</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" class="btn" id="btn-sync-hub" data-i18n="syncHubBtn">Sync /api/hub</button>
+          <button type="button" class="btn btn-gold" id="btn-reset-sandbox" data-i18n="resetSandboxBtn">Reset Sandbox</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-tile">
+          <span class="kpi-label" data-i18n="kpiCash">CITIZEN CASH</span>
+          <span class="kpi-val accent-gold" id="hud-cash-val">$25,000.00</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label" data-i18n="kpiPortfolio">STOCKS &amp; NCOIN</span>
+          <span class="kpi-val accent-cyan" id="hud-portfolio-val">$0.00</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label" data-i18n="kpiReputation">REPUTATION</span>
+          <span class="kpi-val accent-magenta" id="hud-rep-val">1,280</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label" data-i18n="kpiPassTier">ZERO-P2W PASS</span>
+          <span class="kpi-val accent-green" id="hud-pass-val">Tier 8 / 50</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label" data-i18n="kpiBlueprintGrade">ESTATE PRESTIGE</span>
+          <span class="kpi-val" id="hud-estate-val">0 · Grade D</span>
+        </div>
+      </div>
+
+      <div class="sandbox-banner" id="hub-mode-banner" role="status">
+        <span id="hub-mode-banner-text" data-i18n="sandboxBannerText">
+          Interactive Deterministic Sandbox Active — All 12 stock tickers, 16×16 blueprint editor, Hall of Fame, missions, 50-tier pass &amp; mailbox work offline. Connect to /api/hub/* anytime for live server sync.
+        </span>
+        <span class="pill-tag pill-gold" id="hub-clock-pill">12× CLOCK · YEAR 2077</span>
+      </div>
+    </section>
+
+    <!-- MODULE FILTER / QUICK SWITCHER -->
+    <nav class="module-nav-bar" id="module-nav-bar" aria-label="Hub Modules">
+      <button type="button" class="module-tab active" data-module-target="all" data-i18n="modAll">All 5 Modules</button>
+      <button type="button" class="module-tab" data-module-target="exchange" data-i18n="modExchange">Stock Exchange</button>
+      <button type="button" class="module-tab" data-module-target="blueprint" data-i18n="modBlueprint">16×16 Blueprint</button>
+      <button type="button" class="module-tab" data-module-target="hall" data-i18n="modHall">Hall of Fame</button>
+      <button type="button" class="module-tab" data-module-target="missions" data-i18n="modMissions">Missions &amp; Careers</button>
+      <button type="button" class="module-tab" data-module-target="rewards" data-i18n="modRewards">Quests &amp; 50-Tier Pass</button>
+    </nav>
+
+    <!-- ======================================================================
+         MODULE 1: 6-CITY STOCK EXCHANGE & NEONCOIN
+         ====================================================================== -->
+    <section class="glass-panel hub-module" id="module-exchange" data-module="exchange" aria-label="6-City Stock Exchange and NeonCoin">
+      <div class="panel-head">
+        <div>
+          <span class="panel-eyebrow" data-i18n="exEyebrow">MODULE 1 · 12 LIVE TICKERS · CANVAS2D CANDLESTICK &amp; SPARKLINES</span>
+          <h2 class="panel-title" data-i18n="exTitle">6-City Stock Exchange &amp; NeonCoin</h2>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn" id="btn-market-tick" data-i18n="exStepTickBtn">Tick Market</button>
+          <button type="button" class="btn btn-active" id="btn-market-autotick" data-i18n="exAutoTickOn">Auto-Tick: ON</button>
+        </div>
+      </div>
+
+      <div class="market-news-strip">
+        <span class="pill-tag pill-magenta" data-i18n="exWireBadge">MARKET WIRE</span>
+        <span id="market-news-text">NeonCorp Holdings opens +2.4% on Neon Downtown defense grid expansion.</span>
+      </div>
+
+      <div class="exchange-layout">
+        <!-- 12 Tickers with Sparklines -->
+        <div class="ticker-list" id="ticker-list" role="listbox" aria-label="12 Stock and Crypto Tickers"></div>
+
+        <!-- Candlestick Chart, 1-Click Trade & Portfolio P&L -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <strong class="mono" style="font-size: 1.15rem;" id="selected-ticker-sym">NEONCORP</strong>
+                <span class="pill-tag pill-cyan" id="selected-ticker-city">Neon Downtown</span>
+                <span class="pill-tag" id="selected-ticker-sector">Megacorp</span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);" id="selected-ticker-name">NeonCorp Holdings</div>
+            </div>
+            <div style="text-align: right;">
+              <div class="chart-price-big" id="selected-ticker-price">$120.00</div>
+              <div class="mono" style="font-size: 0.82rem; font-weight: 800;" id="selected-ticker-chg">+0.00%</div>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap">
+            <canvas id="stock-candlestick-canvas" width="760" height="290" aria-label="Live Candlestick Price Chart"></canvas>
+          </div>
+
+          <div class="ohlc-bar" id="chart-ohlc-readout">
+            <span>O: -- · H: -- · L: -- · C: -- · VOL: --</span>
+          </div>
+
+          <div class="trade-bar">
+            <div class="qty-chips" id="trade-qty-chips">
+              <button type="button" class="btn btn-active" data-qty="1">1</button>
+              <button type="button" class="btn" data-qty="5">5</button>
+              <button type="button" class="btn" data-qty="10">10</button>
+              <button type="button" class="btn" data-qty="25">25</button>
+              <button type="button" class="btn" data-qty="max" data-i18n="qtyMax">MAX</button>
+            </div>
+            <div class="qty-input-wrap">
+              <input type="number" id="trade-qty-input" class="text-input mono" min="1" max="10000" value="1" aria-label="Share Quantity" />
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-stock-buy" data-i18n="buySharesBtn">Buy Shares</button>
+            <button type="button" class="btn btn-magenta" id="btn-stock-sell" data-i18n="sellSharesBtn">Sell Shares</button>
+            <button type="button" class="btn btn-danger" id="btn-stock-sell-all" data-i18n="sellAllBtn">Sell All</button>
+            <span class="mono" style="margin-left: auto; font-size: 0.78rem; color: var(--text-secondary);" id="trade-order-preview">Est: $120.00</span>
+          </div>
+
+          <div class="portfolio-summary-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label" data-i18n="pfEquity">MARKET VALUE</span>
+              <span class="kpi-val accent-cyan" id="pf-equity-val">$0.00</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label" data-i18n="pfNetWorth">NET WORTH</span>
+              <span class="kpi-val accent-gold" id="pf-networth-val">$25,000.00</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label" data-i18n="pfUnrealized">UNREALIZED P&amp;L</span>
+              <span class="kpi-val" id="pf-unrealized-val">$0.00 (0.0%)</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label" data-i18n="pfRealized">REALIZED P&amp;L</span>
+              <span class="kpi-val" id="pf-realized-val">$0.00</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-label" style="margin-bottom: 6px;" data-i18n="pfHoldingsTitle">ACTIVE HOLDINGS</div>
+            <div class="holdings-list" id="portfolio-holdings-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 2: 16x16 APARTMENT & CREATIVE BLUEPRINT STUDIO
+         ====================================================================== -->
+    <section class="glass-panel hub-module" id="module-blueprint" data-module="blueprint" aria-label="16 by 16 Apartment Blueprint Studio">
+      <div class="panel-head">
+        <div>
+          <span class="panel-eyebrow" data-i18n="bpEyebrow">MODULE 2 · 16×16 NEON GRID · LIVE COMFORT &amp; PRESTIGE SCORING</span>
+          <h2 class="panel-title" data-i18n="bpTitle">16×16 Apartment &amp; Creative Blueprint Studio</h2>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn" id="btn-bp-preset-loft" data-i18n="bpPresetLoft">Downtown Loft</button>
+          <button type="button" class="btn" id="btn-bp-preset-sakura" data-i18n="bpPresetSakura">Sakura Zen</button>
+          <button type="button" class="btn" id="btn-bp-preset-orbital" data-i18n="bpPresetOrbital">Orbital Penthouse</button>
+          <button type="button" class="btn btn-primary" id="btn-bp-save" data-i18n="bpSaveBtn">Save Blueprint</button>
+        </div>
+      </div>
+
+      <!-- Live Comfort, Prestige, Synergy & Grade Meters -->
+      <div class="bp-metrics-grid">
+        <div class="meter-card">
+          <div class="meter-head">
+            <span data-i18n="bpComfortLbl">COMFORT SCORE</span>
+            <span class="mono accent-cyan" id="bp-comfort-score">0</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-cyan" id="bp-comfort-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span data-i18n="bpPrestigeLbl">PRESTIGE SCORE</span>
+            <span class="mono accent-magenta" id="bp-prestige-score">0</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill fill-magenta" id="bp-prestige-bar" style="width: 0%;"></div></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span data-i18n="bpSynergyLbl">STYLE SYNERGY</span>
+            <span class="mono accent-gold" id="bp-synergy-val">+0%</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem;">
+            <span class="mono" id="bp-tile-count">0 / 256</span>
+            <span class="pill-tag pill-gold" id="bp-grade-badge">GRADE D</span>
+          </div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-head">
+            <span data-i18n="bpValueLbl">ESTATE VALUE</span>
+            <span class="mono accent-gold" id="bp-value-val">$0</span>
+          </div>
+          <div style="font-size: 0.74rem; color: var(--text-muted);" id="bp-selected-hint">Selected: Cyber Pod Bed</div>
+        </div>
+      </div>
+
+      <div class="bp-studio-layout">
+        <!-- Interactive 16x16 Grid -->
+        <div class="bp-grid-frame">
+          <div class="bp-toolbar">
+            <button type="button" class="btn btn-active" id="btn-bp-tool-place" data-bp-tool="place" data-i18n="bpToolPlace">Place</button>
+            <button type="button" class="btn" id="btn-bp-tool-rotate" data-bp-tool="rotate" data-i18n="bpToolRotate">Rotate 90°</button>
+            <button type="button" class="btn" id="btn-bp-tool-erase" data-bp-tool="erase" data-i18n="bpToolErase">Remove</button>
+            <button type="button" class="btn" id="btn-bp-undo" data-i18n="bpUndoBtn">Undo</button>
+            <button type="button" class="btn btn-danger" id="btn-bp-clear" data-i18n="bpClearBtn">Clear</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px;">
+            <input type="text" id="bp-name-input" class="text-input" maxlength="48" value="Neon Skyline Penthouse #77" aria-label="Blueprint Name" />
+            <select id="bp-city-select" class="select-input" aria-label="Apartment City"></select>
+          </div>
+
+          <div class="bp-grid-hud">
+            <span id="bp-hover-coord">TILE: (0, 0) · EMPTY</span>
+            <span data-i18n="bpGridTip">Tap/Click to Place · Same tile rotates 90° · Right-click removes</span>
+          </div>
+
+          <div class="blueprint-grid-16x16" id="blueprint-grid-16x16" role="grid" aria-label="16 by 16 Apartment Grid"></div>
+        </div>
+
+        <!-- Furniture Palette & JSON Export/Import -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="tab-pills-row" id="bp-category-filters">
+            <button type="button" class="sub-tab active" data-bp-cat="all" data-i18n="catAll">All</button>
+            <button type="button" class="sub-tab" data-bp-cat="living" data-i18n="catLiving">Living</button>
+            <button type="button" class="sub-tab" data-bp-cat="tech" data-i18n="catTech">Tech</button>
+            <button type="button" class="sub-tab" data-bp-cat="neon" data-i18n="catNeon">Neon</button>
+            <button type="button" class="sub-tab" data-bp-cat="luxury" data-i18n="catLuxury">Luxury</button>
+          </div>
+
+          <div class="bp-palette-grid" id="bp-palette-list" role="listbox" aria-label="Cyberpunk Furniture Palette"></div>
+
+          <div class="bp-json-box">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <strong style="font-size: 0.84rem;" data-i18n="bpJsonTitle">JSON Blueprint Export / Import</strong>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="btn-bp-export" data-i18n="bpExportBtn">Export JSON</button>
+                <button type="button" class="btn btn-gold" id="btn-bp-import" data-i18n="bpImportBtn">Import JSON</button>
+              </div>
+            </div>
+            <textarea id="bp-json-textarea" class="json-textarea" spellcheck="false" aria-label="Blueprint JSON Data" placeholder='{"schema":"neon_v5_blueprint","gridSize":16,"tiles":[]}'></textarea>
+            <div class="mono" style="font-size: 0.74rem; color: var(--cyan);" id="bp-json-status" data-i18n="bpJsonReady">Ready to export or import validated 16×16 JSON blueprints.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 3: AGE 1-500 DYNASTY HALL OF FAME & MONUMENT GALLERY
+         ====================================================================== -->
+    <section class="glass-panel hub-module" id="module-hall" data-module="hall" aria-label="Age 1 to 500 Dynasty Hall of Fame">
+      <div class="panel-head">
+        <div>
+          <span class="panel-eyebrow" data-i18n="hofEyebrow">MODULE 3 · 6-CATEGORY RANKINGS · AGE 500 IMMORTAL MONUMENTS</span>
+          <h2 class="panel-title" data-i18n="hofTitle">Age 1–500 Dynasty Hall of Fame</h2>
+        </div>
+        <div class="panel-actions">
+          <input type="search" id="hof-search-input" class="text-input" style="width: 190px;" placeholder="Filter citizen..." aria-label="Search Hall of Fame" />
+          <select id="hof-city-filter" class="select-input" style="width: 170px;" aria-label="Filter Hall of Fame by City"></select>
+        </div>
+      </div>
+
+      <div class="tab-pills-row" id="hof-category-tabs" role="tablist" aria-label="Hall of Fame Categories">
+        <button type="button" class="hof-tab active" data-hof-cat="net_worth" role="tab" aria-selected="true" data-i18n="hofCatWealth">Megaworld Tycoons</button>
+        <button type="button" class="hof-tab" data-hof-cat="age_dynasty" role="tab" aria-selected="false" data-i18n="hofCatAge">Age 1–500 Dynasties</button>
+        <button type="button" class="hof-tab" data-hof-cat="heist_master" role="tab" aria-selected="false" data-i18n="hofCatHeist">Grand Heist Legends</button>
+        <button type="button" class="hof-tab" data-hof-cat="gp_racing" role="tab" aria-selected="false" data-i18n="hofCatRace">6-City GP Kings</button>
+        <button type="button" class="hof-tab" data-hof-cat="blueprint_arch" role="tab" aria-selected="false" data-i18n="hofCatArch">Blueprint Architects</button>
+        <button type="button" class="hof-tab" data-hof-cat="ai_apex" role="tab" aria-selected="false" data-i18n="hofCatApex">9-AI APEX Challengers</button>
+      </div>
+
+      <div class="hof-layout">
+        <div>
+          <div class="kpi-label" style="margin-bottom: 8px;" id="hof-active-cat-label">MEGAWORLD TYCOONS — LIVE 6-CITY STANDINGS</div>
+          <div class="hof-list" id="hof-leaderboard-list"></div>
+        </div>
+
+        <div>
+          <div class="kpi-label" style="margin-bottom: 8px;" data-i18n="hofMonumentTitle">AGE 500 IMMORTAL MONUMENT GALLERY</div>
+          <div class="monuments-grid" id="hof-monuments-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 4: CO-OP HEISTS, GP RACING LEAGUES & 12 CIVILIAN CAREERS
+         ====================================================================== -->
+    <section class="glass-panel hub-module" id="module-missions" data-module="missions" aria-label="Co-op Heists, Racing Leagues and 12 Civilian Careers">
+      <div class="panel-head">
+        <div>
+          <span class="panel-eyebrow" data-i18n="misEyebrow">MODULE 4 · 6 HEISTS · 6 GP TRACKS · 12 NON-DRIVING CIVILIAN CAREERS</span>
+          <h2 class="panel-title" data-i18n="misTitle">Co-op Mission Board, Racing Leagues &amp; Civilian Careers</h2>
+        </div>
+        <div class="panel-actions">
+          <span class="pill-tag pill-cyan" id="missions-stats-summary">Completed: 0 · Earned: $0</span>
+        </div>
+      </div>
+
+      <div class="active-mission-banner" id="active-mission-banner">
+        <div>
+          <strong id="active-mission-title" data-i18n="misNoneActive">No Active Contract — Pick a Heist, GP League, or Civilian Career below.</strong>
+          <div style="font-size: 0.78rem; color: var(--text-secondary);" id="active-mission-meta" data-i18n="misSelectHint">1-click Launch or Accept updates your cash, Daily Quests &amp; 50-Tier Pass XP immediately.</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-gold" id="btn-complete-active-mission" disabled data-i18n="misCompleteBtn">Complete &amp; Collect Payout</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+        <div class="tab-pills-row" id="mission-subtabs" role="tablist" aria-label="Mission Board Categories">
+          <button type="button" class="sub-tab active" data-mis-tab="heists" role="tab" aria-selected="true" data-i18n="misTabHeists">6 Co-op Heists</button>
+          <button type="button" class="sub-tab" data-mis-tab="racing" role="tab" aria-selected="false" data-i18n="misTabRacing">6 GP Racing Leagues</button>
+          <button type="button" class="sub-tab" data-mis-tab="careers" role="tab" aria-selected="false" data-i18n="misTabCareers">12 Civilian Careers (Non-Driving)</button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px;" id="heist-approach-wrap">
+          <label for="heist-approach-select" class="kpi-label" data-i18n="heistApproachLbl">APPROACH:</label>
+          <select id="heist-approach-select" class="select-input" style="width: 170px;">
+            <option value="stealth">Stealth Ghost</option>
+            <option value="cyber_emp">Cyber-EMP Breach</option>
+            <option value="loud">Heavy Assault</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="missions-grid" id="missions-grid"></div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 5: DAILY QUESTS, 50-TIER ZERO-P2W PASS & MAILBOX QUICK BAR
+         ====================================================================== -->
+    <section class="glass-panel hub-module" id="module-rewards" data-module="rewards" aria-label="Daily Quests, 50-Tier Zero-P2W Pass and Citizen Mailbox">
+      <div class="panel-head">
+        <div>
+          <span class="panel-eyebrow" data-i18n="rewEyebrow">MODULE 5 · DAILY QUESTS · 50-TIER ZERO-P2W PASS · CITIZEN MAILBOX</span>
+          <h2 class="panel-title" data-i18n="rewTitle">Daily Quests, 50-Tier Zero-P2W Pass &amp; Citizen Inbox</h2>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="btn btn-gold" id="btn-pass-claim-all" data-i18n="passClaimAllBtn">Claim All Unlocked</button>
+          <button type="button" class="btn btn-magenta" id="btn-open-mailbox-inline" data-i18n="openMailboxDrawerBtn">Open Mailbox &amp; Friends</button>
+        </div>
+      </div>
+
+      <div class="rewards-layout">
+        <!-- Daily Quests -->
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <strong style="font-size: 0.96rem;" data-i18n="questsHeading">Daily Citizen Quests (6)</strong>
+            <span class="pill-tag pill-cyan" id="daily-bonus-progress">0 / 6 Claimed</span>
+          </div>
+          <div class="quest-list" id="daily-quests-list"></div>
+        </div>
+
+        <!-- 50-Tier Zero-P2W Pass -->
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="zero-p2w-banner">
+            <div>
+              <strong class="accent-cyan" data-i18n="zeroP2wTitle">ZERO PAY-TO-WIN GUARANTEE · 50 EARNABLE TIERS</strong>
+              <div style="font-size: 0.76rem; color: var(--text-secondary);" data-i18n="zeroP2wSub">100% Cosmetic Holos, Blueprint Blocks, Titles &amp; Dynasty Emblems — Zero Combat/Stat Boosts Sold.</div>
+            </div>
+            <span class="pill-tag pill-gold" id="pass-current-tier">TIER 8 / 50</span>
+          </div>
+
+          <div class="meter-card">
+            <div class="meter-head">
+              <span data-i18n="passXpLbl">SEASON PASS XP</span>
+              <span class="mono accent-cyan" id="pass-xp-label">3,850 / 25,000 XP</span>
+            </div>
+            <div class="meter-track"><div class="meter-fill fill-gold" id="pass-xp-bar" style="width: 15%;"></div></div>
+          </div>
+
+          <div class="tab-pills-row" id="pass-range-tabs" role="tablist" aria-label="Pass Tier Ranges">
+            <button type="button" class="sub-tab active" data-pass-range="1-10">1–10</button>
+            <button type="button" class="sub-tab" data-pass-range="11-20">11–20</button>
+            <button type="button" class="sub-tab" data-pass-range="21-30">21–30</button>
+            <button type="button" class="sub-tab" data-pass-range="31-40">31–40</button>
+            <button type="button" class="sub-tab" data-pass-range="41-50">41–50</button>
+            <button type="button" class="sub-tab" data-pass-range="all" data-i18n="passAll50">All 50</button>
+          </div>
+
+          <div class="pass-grid" id="pass-tiers-grid"></div>
+        </div>
+      </div>
+
+      <!-- Citizen Mailbox & Friends Quick Strip -->
+      <div class="mail-preview-strip">
+        <div>
+          <strong id="mail-preview-headline">Citizen Mailbox &amp; 6-City Friends Network</strong>
+          <div style="font-size: 0.8rem; color: var(--text-secondary);" id="mail-preview-sub">3 unread messages · 5 friends online across 6 cities</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="btn-open-inbox-tab" data-i18n="viewInboxBtn">View Inbox</button>
+          <button type="button" class="btn" id="btn-open-friends-inline" data-i18n="viewFriendsBtn">Friends Roster</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="hub-footer">
+      <span data-i18n="footerCopy">GTA Neon City V5: MEGAWORLD · Interactive 6-City Citizen Hub · Zero-CDN Pure HTML5/CSS3/Vanilla JS · Desktop, iPad &amp; iPhone Ready</span>
+      <div class="footer-links">
+        <a href="/" data-i18n="navHome">Store</a>
+        <a href="/play/" data-i18n="navPlay">Play 2.5D</a>
+        <a href="/world/" data-i18n="navWorld">World</a>
+        <a href="/mmo/" data-i18n="navMmo">MMO Portal</a>
+        <a href="/wiki/" data-i18n="navWiki">Wiki</a>
+        <a href="/legal/" data-i18n="navLegal">Legal</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       SLIDE-OVER CITIZEN MAILBOX & FRIENDS DRAWER
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mailbox-drawer" id="mailbox-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="panel-eyebrow" data-i18n="drawerEyebrow">6-CITY ENCRYPTED COMMS</span>
+        <h2 class="panel-title" id="drawer-title" data-i18n="drawerTitle">Citizen Mailbox &amp; Friends</h2>
+      </div>
+      <button type="button" class="btn btn-danger" id="btn-close-drawer" aria-label="Close Drawer" data-i18n="closeBtn">Close</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="sub-tab active" id="tab-drawer-inbox" role="tab" aria-selected="true" data-i18n="drawerInboxTab">Inbox</button>
+      <button type="button" class="sub-tab" id="tab-drawer-friends" role="tab" aria-selected="false" data-i18n="drawerFriendsTab">Friends</button>
+    </div>
+
+    <!-- INBOX VIEW -->
+    <div id="drawer-inbox-view" style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+        <span class="mono" style="font-size: 0.78rem; color: var(--cyan);" id="drawer-unread-summary">3 unread</span>
+        <button type="button" class="btn btn-gold" id="btn-mail-claim-all" data-i18n="mailClaimAllBtn">Claim All Gifts</button>
+      </div>
+
+      <div id="mailbox-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+
+      <form class="compose-box" id="mail-compose-form" novalidate>
+        <strong style="font-size: 0.84rem;" data-i18n="mailComposeTitle">Send Encrypted Citizen Mail</strong>
+        <input type="text" id="mail-to-input" class="text-input" maxlength="32" placeholder="Recipient handle (e.g. Akira_S)" required />
+        <input type="text" id="mail-subject-input" class="text-input" maxlength="64" placeholder="Subject" required />
+        <textarea id="mail-body-input" class="json-textarea" style="min-height: 76px;" maxlength="240" placeholder="Write message..." required></textarea>
+        <button type="submit" class="btn btn-primary" id="btn-mail-send" data-i18n="mailSendBtn">Send Citizen Mail</button>
+      </form>
+    </div>
+
+    <!-- FRIENDS VIEW -->
+    <div id="drawer-friends-view" style="display: flex; flex-direction: column; gap: 10px;" hidden>
+      <form style="display: flex; gap: 8px;" id="friend-add-form" novalidate>
+        <input type="text" id="friend-add-input" class="text-input" maxlength="24" placeholder="Add citizen handle..." required />
+        <button type="submit" class="btn btn-primary" id="btn-friend-add" data-i18n="addFriendBtn">Add</button>
+      </form>
+      <div id="friends-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="hub-toast-stack" aria-live="polite"></div>
+
+  <script src="./hub_v5.js"></script>
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }</script>
+</body>
+</html>

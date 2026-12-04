@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GTA Neon City V5: MEGAWORLD — Zero-CDN Interactive Bilingual Player Wiki &amp; World Encyclopedia: 6 Cities Guide, Age 1 to 500 &amp; 1h=12h World Clock, 11 Pillars / 200+ Play Ways, 9 Neural AIs &amp; 0-Exploit APEX Flow-Chain Manual, Store FAQ &amp; GitHub Guide.">
+  <meta name="theme-color" content="#5eead4">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon_neon_v5.svg" type="image/svg+xml">
+  <title>Player Wiki &amp; World Encyclopedia — GTA NEON CITY V5: MEGAWORLD</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    /* ========================================================================
+       GTA NEON CITY V5: MEGAWORLD — Player Wiki & World Encyclopedia Styles
+       Zero external CDN dependencies · Matches V5 Official Storefront Tokens
+       ======================================================================== */
+    :root {
+      --bg-void: #05070e;
+      --bg-deep: #090e1c;
+      --bg-panel: #0e162b;
+      --bg-panel-elev: #141f3a;
+      --border-subtle: rgba(143, 163, 196, 0.2);
+      --border-cyan: rgba(0, 240, 255, 0.42);
+      --border-magenta: rgba(255, 42, 133, 0.45);
+      --border-gold: rgba(255, 184, 0, 0.48);
+      --border-green: rgba(0, 255, 157, 0.42);
+      --border-violet: rgba(192, 132, 252, 0.46);
+      --text-primary: #eef4ff;
+      --text-secondary: #a8bad8;
+      --text-muted: #788cb0;
+      --cyan: #00f0ff;
+      --magenta: #ff2a85;
+      --gold: #ffb800;
+      --green: #00ff9d;
+      --violet: #c084fc;
+      --danger: #ff4d6d;
+    }
+
+    /* Bilingual visibility helpers for static HTML chrome */
+    html[data-lang="en"] .lang-zh {
+      display: none !important;
+    }
+
+    html[data-lang="zh-TW"] .lang-en {
+      display: none !important;
+    }
+
+    .accent-violet {
+      color: var(--violet);
+    }
+
+    .main-nav a.is-current {
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.34);
+    }
+
+    /* Wiki Hero & Live Command Search */
+    .wiki-hero {
+      position: relative;
+      padding: 58px 0 44px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(0, 240, 255, 0.13), transparent 52%),
+        radial-gradient(ellipse at 86% 18%, rgba(255, 42, 133, 0.1), transparent 48%),
+        radial-gradient(ellipse at 55% 100%, rgba(192, 132, 252, 0.09), transparent 55%),
+        linear-gradient(180deg, rgba(9, 14, 28, 0.94) 0%, rgba(5, 7, 14, 0.99) 100%);
+    }
+
+    .wiki-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 95%);
+      pointer-events: none;
+    }
+
+    .wiki-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .wiki-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chip-violet {
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid var(--border-violet);
+      color: var(--violet);
+    }
+
+    .chip-gold {
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+    }
+
+    .wiki-hero-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #ffffff 0%, #80f8ff 48%, #ff5ca8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(0, 240, 255, 0.22));
+    }
+
+    .wiki-hero-lead {
+      max-width: 840px;
+      margin: 0 0 26px;
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+    }
+
+    /* Search & Filter Command Bar */
+    .wiki-command-box {
+      padding: 18px 20px;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px solid var(--border-cyan);
+      background: rgba(11, 17, 34, 0.88);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-panel, 0 18px 46px rgba(0, 0, 0, 0.55)), var(--shadow-glow-cyan, 0 0 24px rgba(0, 240, 255, 0.2));
+    }
+
+    .wiki-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .wiki-search-field {
+      position: relative;
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+    }
+
+    .wiki-search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--cyan);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .wiki-search-input {
+      width: 100%;
+      padding: 13px 96px 13px 44px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      background: rgba(5, 7, 14, 0.92);
+      color: var(--text-primary);
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wiki-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .wiki-search-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16);
+    }
+
+    .wiki-search-kbd {
+      position: absolute;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kbd-hint {
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 31, 58, 0.85);
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .btn-clear-search {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff8ab8;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .btn-clear-search[hidden] {
+      display: none;
+    }
+
+    .wiki-result-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.82rem;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .wiki-category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .wiki-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(14, 22, 43, 0.88);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.2s var(--ease-spring, ease);
+    }
+
+    .wiki-cat-btn:hover {
+      border-color: var(--cyan);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .wiki-cat-btn.active {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.24);
+    }
+
+    .wiki-cat-count {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      color: inherit;
+    }
+
+    /* Quick Telemetry Strip */
+    .wiki-stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .wiki-stat-tile {
+      padding: 13px 15px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 17, 34, 0.72);
+    }
+
+    .wiki-stat-val {
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .wiki-stat-label {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Main 2-Column Encyclopedia Shell */
+    .wiki-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
+      padding: 40px 0 76px;
+      align-items: start;
+    }
+
+    .wiki-sidebar {
+      position: sticky;
+      top: calc(var(--header-h, 72px) + 18px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-panel {
+      padding: 18px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(14, 22, 43, 0.85);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .sidebar-title {
+      margin: 0 0 12px;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toc-btn:hover,
+    .toc-btn.active {
+      background: rgba(0, 240, 255, 0.1);
+      border-color: rgba(0, 240, 255, 0.28);
+      color: var(--cyan);
+    }
+
+    .toc-code {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .portal-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .portal-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 7, 14, 0.65);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+    }
+
+    .portal-link-card:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateX(2px);
+    }
+
+    .portal-route {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-tag-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 7, 14, 0.75);
+      color: var(--text-secondary);
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .quick-tag-btn:hover {
+      border-color: var(--magenta);
+      color: #ff85ba;
+    }
+
+    /* Interactive Tools Band */
+    .wiki-main {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .interactive-lab {
+      padding: 22px 24px;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px solid var(--border-cyan);
+      background: linear-gradient(155deg, rgba(14, 22, 43, 0.94) 0%, rgba(8, 13, 27, 0.96) 100%);
+      box-shadow: var(--shadow-panel, 0 18px 46px rgba(0, 0, 0, 0.5));
+    }
+
+    .lab-violet {
+      border-color: var(--border-violet);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lab-title {
+      margin: 4px 0 0;
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: 1.32rem;
+      font-weight: 800;
+    }
+
+    .clock-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-green);
+      background: rgba(0, 255, 157, 0.1);
+      color: var(--green);
+      font-family: var(--font-mono, monospace);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sim-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 7, 14, 0.72);
+    }
+
+    .sim-box-label {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .sim-big-readout {
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .sim-sub {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .age-slider-wrap {
+      padding: 16px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      background: rgba(5, 7, 14, 0.75);
+    }
+
+    .age-slider-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .age-slider-input {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .era-bar-segments {
+      display: grid;
+      grid-template-columns: 12fr 5fr 43fr 90fr 200fr 150fr;
+      gap: 3px;
+      margin: 10px 0 14px;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .era-seg {
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+
+    .era-seg.active {
+      opacity: 1;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .era-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .era-metric {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(14, 22, 43, 0.82);
+    }
+
+    .era-metric-k {
+      display: block;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .era-metric-v {
+      display: block;
+      margin-top: 3px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    /* AUTO Tier Selector & Flow-Chain Interactive Lab */
+    .auto-tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .auto-tier-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 7, 14, 0.78);
+      text-align: left;
+      transition: all 0.2s var(--ease-spring, ease);
+    }
+
+    .auto-tier-btn:hover {
+      border-color: var(--violet);
+      transform: translateY(-2px);
+    }
+
+    .auto-tier-btn.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.18);
+    }
+
+    .auto-tier-lv {
+      display: block;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .auto-tier-name {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .auto-tier-detail {
+      padding: 16px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 7, 14, 0.74);
+    }
+
+    .flow-steps-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .flow-step-card {
+      padding: 12px;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid rgba(255, 184, 0, 0.28);
+      background: rgba(255, 184, 0, 0.06);
+    }
+
+    .flow-step-num {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .flow-step-title {
+      margin: 4px 0;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .flow-step-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Encyclopedia Section Blocks & Cards */
+    .wiki-section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .wiki-section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    }
+
+    .wiki-section-banner h2 {
+      margin: 4px 0 0;
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: clamp(1.38rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+    }
+
+    .wiki-section-count {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .wiki-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .wiki-cards-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .wiki-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border-radius: var(--radius-md, 12px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(14, 22, 43, 0.88);
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-spring, ease), box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wiki-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-accent, var(--cyan)), transparent 85%);
+      opacity: 0.85;
+    }
+
+    .wiki-card:hover {
+      border-color: var(--card-accent, var(--border-cyan));
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .wiki-card-full {
+      grid-column: 1 / -1;
+    }
+
+    .wiki-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wiki-card-code {
+      display: block;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--cyan));
+    }
+
+    .wiki-card-title {
+      margin: 4px 0 0;
+      font-family: var(--font-display, system-ui, sans-serif);
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .wiki-badge {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-free {
+      background: rgba(0, 255, 157, 0.14);
+      border: 1px solid var(--border-green);
+      color: var(--green);
+    }
+
+    .badge-pro {
+      background: rgba(255, 184, 0, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+    }
+
+    .badge-core {
+      background: rgba(0, 240, 255, 0.13);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    .badge-hybrid {
+      background: rgba(192, 132, 252, 0.16);
+      border: 1px solid var(--border-violet);
+      color: var(--violet);
+    }
+
+    .wiki-card-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .wiki-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .wiki-kv {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm, 6px);
+      background: rgba(5, 7, 14, 0.65);
+      border: 1px solid rgba(143, 163, 196, 0.14);
+    }
+
+    .wiki-kv-k {
+      display: block;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .wiki-kv-v {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .wiki-bullets {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .wiki-bullets li::marker {
+      color: var(--card-accent, var(--cyan));
+    }
+
+    .wiki-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .wiki-tag {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(143, 163, 196, 0.16);
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .wiki-code-block {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      background: #040710;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      color: #a9f5ff;
+      overflow-x: auto;
+    }
+
+    .wiki-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(143, 163, 196, 0.14);
+    }
+
+    .wiki-expand-btn {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid var(--border-subtle);
+      background: rgba(5, 7, 14, 0.65);
+      color: var(--cyan);
+      font-family: var(--font-mono, monospace);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .wiki-expand-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+    }
+
+    .wiki-deep-panel {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      background: rgba(5, 7, 14, 0.78);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .wiki-deep-panel[hidden] {
+      display: none;
+    }
+
+    /* Reference Tables inside Wiki Cards */
+    .wiki-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm, 6px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .wiki-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .wiki-table th,
+    .wiki-table td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid rgba(143, 163, 196, 0.14);
+    }
+
+    .wiki-table th {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: rgba(5, 7, 14, 0.85);
+    }
+
+    .wiki-table tbody tr:hover {
+      background: rgba(0, 240, 255, 0.05);
+    }
+
+    /* Search Highlight */
+    mark.wiki-mark {
+      background: rgba(255, 184, 0, 0.32);
+      color: #fff6d6;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Empty State */
+    .wiki-empty {
+      padding: 46px 24px;
+      text-align: center;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px dashed var(--border-magenta);
+      background: rgba(14, 22, 43, 0.75);
+    }
+
+    .wiki-empty[hidden] {
+      display: none;
+    }
+
+    .wiki-empty h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display, system-ui, sans-serif);
+      color: var(--magenta);
+    }
+
+    .wiki-empty p {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 1080px) {
+      .wiki-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .wiki-sidebar {
+        position: static;
+      }
+
+      .wiki-stats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .auto-tier-tabs,
+      .flow-steps-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wiki-cards-grid,
+      .sim-grid,
+      .era-preview-grid,
+      .wiki-kv-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wiki-stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .auto-tier-tabs,
+      .flow-steps-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">
+    <span class="lang-en">Skip to player wiki encyclopedia</span>
+    <span class="lang-zh">跳至玩家維基與世界百科全書內容</span>
+  </a>
+
+  <!-- Top Navigation Bar (Cleanly Connects /, /play/, /mmo/, /legal & Wiki) -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="GTA Neon City V5: MEGAWORLD Official Storefront">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.12)"></polygon>
+            <polygon points="18,8 28,13 28,23 18,28 8,23 8,13" stroke="#ff2a85" stroke-width="1.5" fill="rgba(255,42,133,0.12)"></polygon>
+            <text x="18" y="22" text-anchor="middle" fill="#eaf2ff" font-family="monospace" font-weight="700" font-size="11">V5</text>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">GTA NEON CITY <span class="accent-cyan">V5</span></span>
+          <span class="brand-sub">
+            <span class="lang-en">PLAYER WIKI &amp; WORLD ENCYCLOPEDIA</span>
+            <span class="lang-zh">玩家維基與世界百科全書</span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Site Navigation">
+        <a href="/">
+          <span class="lang-en">Store</span>
+          <span class="lang-zh">官方商城</span>
+        </a>
+        <a href="/world/">
+          <span class="lang-en">Living World</span>
+          <span class="lang-zh">永續世界</span>
+        </a>
+        <a href="/hub/">
+          <span class="lang-en">Citizen Hub</span>
+          <span class="lang-zh">市民中樞</span>
+        </a>
+        <a href="/play/">
+          <span class="lang-en">Browser Game</span>
+          <span class="lang-zh">網頁試玩</span>
+        </a>
+        <a href="/mmo/">
+          <span class="lang-en">Live World</span>
+          <span class="lang-zh">即時大世界</span>
+        </a>
+        <a href="#wiki-top" class="is-current" aria-current="page">
+          <span class="lang-en">Player Wiki</span>
+          <span class="lang-zh">世界百科</span>
+        </a>
+        <a href="/legal/">
+          <span class="lang-en">Legal</span>
+          <span class="lang-zh">法律合規</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="btn-lang"
+          aria-label="Switch language between English and Traditional Chinese"
+          aria-pressed="false"
+        >
+          <span class="lang-pill active" data-lang-code="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-pill" data-lang-code="zh-TW">繁體中文</span>
+        </button>
+
+        <a href="/play/" class="btn btn-sm btn-play-nav">
+          <span class="lang-en">&#9654; Play Now</span>
+          <span class="lang-zh">&#9654; 立即試玩</span>
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="btn-mobile-menu"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <a href="/">
+        <span class="lang-en">Store (/)</span>
+        <span class="lang-zh">官方商城 (/)</span>
+      </a>
+      <a href="/world/">
+        <span class="lang-en">Living World Portal (/world/)</span>
+        <span class="lang-zh">永續世界公民入口 (/world/)</span>
+      </a>
+      <a href="/hub/">
+        <span class="lang-en">Citizen Hub (/hub/)</span>
+        <span class="lang-zh">市民中樞 (/hub/)</span>
+      </a>
+      <a href="/play/">
+        <span class="lang-en">Browser Game (/play/)</span>
+        <span class="lang-zh">網頁試玩版 (/play/)</span>
+      </a>
+      <a href="/mmo/">
+        <span class="lang-en">Live World MMO (/mmo/)</span>
+        <span class="lang-zh">即時大世界 (/mmo/)</span>
+      </a>
+      <a href="/legal/">
+        <span class="lang-en">Legal &amp; Compliance (/legal)</span>
+        <span class="lang-zh">法律與合規 (/legal)</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO + INSTANT CLIENT-SIDE SEARCH & CATEGORY FILTER -->
+    <section class="wiki-hero" id="wiki-top">
+      <div class="container wiki-hero-inner">
+        <div class="wiki-chips">
+          <span class="status-chip chip-live">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="lang-en">V5.0 OFFICIAL WORLD ENCYCLOPEDIA</span>
+            <span class="lang-zh">V5.0 官方玩家維基與百科全書</span>
+          </span>
+          <span class="status-chip chip-offline">
+            <span class="lang-en">ZERO-CDN · INSTANT CLIENT SEARCH</span>
+            <span class="lang-zh">零外部 CDN · 即時本地搜尋</span>
+          </span>
+          <span class="status-chip chip-violet">
+            <span class="lang-en">AGE 1&#8594;500 · 1H=12H CLOCK · 9 NEURAL AIS</span>
+            <span class="lang-zh">1&#8594;500 歲壽命 · 1h=12h 時鐘 · 9 大神經 AI</span>
+          </span>
+        </div>
+
+        <h1 class="wiki-hero-title">
+          <span class="lang-en">GTA Neon City V5: Player Wiki &amp; World Encyclopedia</span>
+          <span class="lang-zh">GTA 霓虹都市 V5：玩家維基與超級世界百科全書</span>
+        </h1>
+
+        <p class="wiki-hero-lead">
+          <span class="lang-en">
+            Master every corner of the 6-city Megalopolis — from Downtown skyscrapers to the Orbital Wasteland launchpad, Age 1&#8594;500 life eras on the persistent 1h=12h world clock, 11 gameplay pillars &amp; 200+ play ways, all 9 Neural AI models with the 0-Exploit APEX Flow-Chain manual, and open-source GitHub / Pro Store FAQs.
+          </span>
+          <span class="lang-zh">
+            全面掌握六大互聯賽博都市的生存與進階法則——涵蓋六城地標與載具指南、1h=12h 持久化世界時鐘與 1&#8594;500 歲六大人生紀元、11 大玩法支柱與 200+ 種進階玩法、9 大神經網路 AI 與零漏洞 APEX Flow-Chain 連段手冊，以及免費開源版與 Pro 商城完整問答。
+          </span>
+        </p>
+
+        <!-- Search & Category Filter Command Box -->
+        <div class="wiki-command-box" role="search" aria-label="Search Player Wiki">
+          <div class="wiki-search-row">
+            <div class="wiki-search-field">
+              <span class="wiki-search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="wiki-search"
+                class="wiki-search-input"
+                placeholder="Search cities, Age 500, 1h=12h, Heists, Cop, Parkour, APEX, GOD, SWAT, Stripe..."
+                autocomplete="off"
+                aria-label="Search encyclopedia entries"
+              >
+              <span class="wiki-search-kbd">
+                <button type="button" id="wiki-search-clear" class="btn-clear-search" hidden>
+                  <span class="lang-en">CLEAR</span>
+                  <span class="lang-zh">清除</span>
+                </button>
+                <span class="kbd-hint" aria-hidden="true">/</span>
+              </span>
+            </div>
+
+            <div class="wiki-result-meta" id="wiki-result-counter" aria-live="polite">
+              Loading encyclopedia...
+            </div>
+          </div>
+
+          <div class="wiki-category-tabs" id="wiki-category-tabs" role="tablist" aria-label="Filter encyclopedia by category">
+            <button type="button" class="wiki-cat-btn active" role="tab" aria-selected="true" data-category="all">
+              <span class="lang-en">All Guides</span>
+              <span class="lang-zh">全部條目</span>
+              <span class="wiki-cat-count" data-count-for="all">0</span>
+            </button>
+            <button type="button" class="wiki-cat-btn" role="tab" aria-selected="false" data-category="cities">
+              <span class="lang-en">1. 6 Cities Guide</span>
+              <span class="lang-zh">1. 六大城市指南</span>
+              <span class="wiki-cat-count" data-count-for="cities">0</span>
+            </button>
+            <button type="button" class="wiki-cat-btn" role="tab" aria-selected="false" data-category="lifespan">
+              <span class="lang-en">2. Age 1&#8594;500 &amp; 1h=12h Clock</span>
+              <span class="lang-zh">2. 1&#8594;500 歲與 1h=12h 時鐘</span>
+              <span class="wiki-cat-count" data-count-for="lifespan">0</span>
+            </button>
+            <button type="button" class="wiki-cat-btn" role="tab" aria-selected="false" data-category="pillars">
+              <span class="lang-en">3. 11 Pillars / 200+ Play Ways</span>
+              <span class="lang-zh">3. 11 大支柱與 200+ 玩法</span>
+              <span class="wiki-cat-count" data-count-for="pillars">0</span>
+            </button>
+            <button type="button" class="wiki-cat-btn" role="tab" aria-selected="false" data-category="neural_ai">
+              <span class="lang-en">4. 9 Neural AIs &amp; APEX Manual</span>
+              <span class="lang-zh">4. 9 大神經 AI 與 APEX 手冊</span>
+              <span class="wiki-cat-count" data-count-for="neural_ai">0</span>
+            </button>
+            <button type="button" class="wiki-cat-btn" role="tab" aria-selected="false" data-category="store_faq">
+              <span class="lang-en">5. Free vs Pro, GitHub &amp; FAQ</span>
+              <span class="lang-zh">5. 商城比較、開源與排錯</span>
+              <span class="wiki-cat-count" data-count-for="store_faq">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- World Reference Telemetry Strip -->
+        <div class="wiki-stats-row" role="list" aria-label="V5 Encyclopedia Quick Specs">
+          <div class="wiki-stat-tile" role="listitem">
+            <div class="wiki-stat-val accent-cyan">6 Cities</div>
+            <div class="wiki-stat-label">
+              <span class="lang-en">3,600m &times; 2,400m Megalopolis</span>
+              <span class="lang-zh">3,600m &times; 2,400m 六城大都會</span>
+            </div>
+          </div>
+          <div class="wiki-stat-tile" role="listitem">
+            <div class="wiki-stat-val accent-gold">1h = 12h</div>
+            <div class="wiki-stat-label">
+              <span class="lang-en">Age 1&#8594;500 · 6 Life Eras</span>
+              <span class="lang-zh">1&#8594;500 歲 · 6 大人生紀元</span>
+            </div>
+          </div>
+          <div class="wiki-stat-tile" role="listitem">
+            <div class="wiki-stat-val accent-magenta">11 Pillars</div>
+            <div class="wiki-stat-label">
+              <span class="lang-en">200+ Curated Play Ways</span>
+              <span class="lang-zh">200+ 種非開車進階玩法</span>
+            </div>
+          </div>
+          <div class="wiki-stat-tile" role="listitem">
+            <div class="wiki-stat-val accent-violet">9 Neural AIs</div>
+            <div class="wiki-stat-label">
+              <span class="lang-en">4 AUTO Tiers + 0-Exploit APEX</span>
+              <span class="lang-zh">4 階 AUTO + 零漏洞 APEX 連段</span>
+            </div>
+          </div>
+          <div class="wiki-stat-tile" role="listitem">
+            <div class="wiki-stat-val accent-green">75%+ FREE</div>
+            <div class="wiki-stat-label">
+              <span class="lang-en">MIT Open-Source · 0 KB CDN</span>
+              <span class="lang-zh">MIT 開源免費 · 零外部 CDN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN 2-COLUMN ENCYCLOPEDIA CONTENT -->
+    <div class="container wiki-layout">
+      <!-- Sticky Sidebar -->
+      <aside class="wiki-sidebar" aria-label="Encyclopedia Navigation and Shortcuts">
+        <div class="sidebar-panel">
+          <h2 class="sidebar-title">
+            <span class="lang-en">CHAPTER INDEX</span>
+            <span class="lang-zh">百科章節導覽</span>
+          </h2>
+          <div class="toc-nav" id="wiki-toc-nav">
+            <button type="button" class="toc-btn active" data-toc-cat="all">
+              <span>
+                <span class="lang-en">Full Encyclopedia</span>
+                <span class="lang-zh">完整百科總覽</span>
+              </span>
+              <span class="toc-code">ALL</span>
+            </button>
+            <button type="button" class="toc-btn" data-toc-cat="cities">
+              <span>
+                <span class="lang-en">6 Cities Guide</span>
+                <span class="lang-zh">六大城市指南</span>
+              </span>
+              <span class="toc-code">CH.01</span>
+            </button>
+            <button type="button" class="toc-btn" data-toc-cat="lifespan">
+              <span>
+                <span class="lang-en">Age 1&#8594;500 &amp; 1h=12h</span>
+                <span class="lang-zh">1&#8594;500 歲與時鐘</span>
+              </span>
+              <span class="toc-code">CH.02</span>
+            </button>
+            <button type="button" class="toc-btn" data-toc-cat="pillars">
+              <span>
+                <span class="lang-en">11 Pillars &amp; 200+ Ways</span>
+                <span class="lang-zh">11 大支柱與玩法</span>
+              </span>
+              <span class="toc-code">CH.03</span>
+            </button>
+            <button type="button" class="toc-btn" data-toc-cat="neural_ai">
+              <span>
+                <span class="lang-en">9 Neural AIs &amp; APEX</span>
+                <span class="lang-zh">9 大 AI 與連段</span>
+              </span>
+              <span class="toc-code">CH.04</span>
+            </button>
+            <button type="button" class="toc-btn" data-toc-cat="store_faq">
+              <span>
+                <span class="lang-en">Store, GitHub &amp; FAQ</span>
+                <span class="lang-zh">商城、開源與排錯</span>
+              </span>
+              <span class="toc-code">CH.05</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-panel">
+          <h2 class="sidebar-title">
+            <span class="lang-en">QUICK SEARCH TAGS</span>
+            <span class="lang-zh">熱門檢索關鍵字</span>
+          </h2>
+          <div class="quick-tags" id="wiki-quick-tags">
+            <button type="button" class="quick-tag-btn" data-query="Orbital Wasteland">Orbital Wasteland</button>
+            <button type="button" class="quick-tag-btn" data-query="Age 500">Age 500</button>
+            <button type="button" class="quick-tag-btn" data-query="1h=12h">1h=12h</button>
+            <button type="button" class="quick-tag-btn" data-query="Longevity">Longevity Clinic</button>
+            <button type="button" class="quick-tag-btn" data-query="Dynasty">Dynasty Rebirth</button>
+            <button type="button" class="quick-tag-btn" data-query="Heists">Heists</button>
+            <button type="button" class="quick-tag-btn" data-query="Syndicates">Syndicates</button>
+            <button type="button" class="quick-tag-btn" data-query="Auction House">Auction House</button>
+            <button type="button" class="quick-tag-btn" data-query="APEX">APEX Flow-Chain</button>
+            <button type="button" class="quick-tag-btn" data-query="SWAT">SWAT AI</button>
+            <button type="button" class="quick-tag-btn" data-query="GitHub">GitHub Releases</button>
+            <button type="button" class="quick-tag-btn" data-query="Stripe">Stripe Sandbox</button>
+          </div>
+        </div>
+
+        <div class="sidebar-panel">
+          <h2 class="sidebar-title">
+            <span class="lang-en">V5 ECOSYSTEM PORTALS</span>
+            <span class="lang-zh">V5 生態系快速通道</span>
+          </h2>
+          <div class="portal-links-list">
+            <a class="portal-link-card" href="/">
+              <span>
+                <span class="lang-en">Official Storefront</span>
+                <span class="lang-zh">官方數位商城</span>
+              </span>
+              <span class="portal-route">/</span>
+            </a>
+            <a class="portal-link-card" href="/play/">
+              <span>
+                <span class="lang-en">Instant Browser Game</span>
+                <span class="lang-zh">免安裝網頁遊戲</span>
+              </span>
+              <span class="portal-route">/play/</span>
+            </a>
+            <a class="portal-link-card" href="/hub/">
+              <span>
+                <span class="lang-en">6-City Citizen Hub</span>
+                <span class="lang-zh">六城市民中樞</span>
+              </span>
+              <span class="portal-route">/hub/</span>
+            </a>
+            <a class="portal-link-card" href="/mmo/">
+              <span>
+                <span class="lang-en">24/7 Live World MMO</span>
+                <span class="lang-zh">24/7 即時線上世界</span>
+              </span>
+              <span class="portal-route">/mmo/</span>
+            </a>
+            <a class="portal-link-card" href="/legal/">
+              <span>
+                <span class="lang-en">Legal &amp; Compliance</span>
+                <span class="lang-zh">法律條款與合規</span>
+              </span>
+              <span class="portal-route">/legal</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Stream: Interactive Simulators + Dynamic Encyclopedia Entries -->
+      <div class="wiki-main">
+        <!-- INTERACTIVE LAB 1: LIVE 1H=12H WORLD CLOCK & AGE 1->500 SIMULATOR -->
+        <section class="interactive-lab" id="lifespan-lab" data-lab-category="lifespan" aria-label="Interactive World Clock and Age 1 to 500 Era Simulator">
+          <div class="lab-header">
+            <div>
+              <span class="section-eyebrow">
+                <span class="lang-en">INTERACTIVE SIMULATOR · 1H = 12H PERSISTENT CLOCK</span>
+                <span class="lang-zh">互動模擬器 · 1h = 12h 持久化世界時鐘</span>
+              </span>
+              <h2 class="lab-title">
+                <span class="lang-en">Live Neon World Clock &amp; Age 1&#8594;500 Life Era Explorer</span>
+                <span class="lang-zh">即時霓虹世界時鐘與 1&#8594;500 歲人生紀元模擬器</span>
+              </h2>
+            </div>
+            <span class="clock-live-pill" id="wiki-clock-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="wiki-clock-live-readout">12x TIME SCALE · LIVE</span>
+            </span>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-box">
+              <div class="sim-box-label">
+                <span class="lang-en">LIVE SIMULATED WORLD TIME (1 REAL HR = 12 IN-GAME HRS)</span>
+                <span class="lang-zh">即時模擬世界時間（現實 1 小時 = 遊戲 12 小時）</span>
+              </div>
+              <div class="sim-big-readout" id="wiki-world-time-val">Y1 D1 · 00:00</div>
+              <div class="sim-sub" id="wiki-world-phase-val">Phase: Neon Night · Daylight 0% · 2 Real Hours = 1 In-Game Day</div>
+            </div>
+            <div class="sim-box">
+              <div class="sim-box-label">
+                <span class="lang-en">CALENDAR &amp; AGING CADENCE</span>
+                <span class="lang-zh">曆法與年齡成長節奏</span>
+              </div>
+              <div class="sim-big-readout" style="color:var(--gold);">+1 Age / 24h Real</div>
+              <div class="sim-sub">
+                <span class="lang-en">Neon Calendar: 12 in-game days/year (24 real hrs = +1 Age). MMO Realistic mode also supports 365 days/year anchored to Unix Epoch.</span>
+                <span class="lang-zh">預設霓虹曆：12 遊戲日 = 1 年（現實 24 小時長 1 歲）。MMO 寫實模式亦支援 365 遊戲日/年並以 Unix 紀元錨定，伺服器重啟不丟時間。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="age-slider-wrap">
+            <div class="age-slider-top">
+              <label for="wiki-age-slider" style="font-weight:800;">
+                <span class="lang-en">Inspect Character Age (1&#8594;500):</span>
+                <span class="lang-zh">拖動檢視角色年齡（1&#8594;500 歲）：</span>
+                <strong class="accent-cyan" id="wiki-age-readout">Age 24</strong>
+              </label>
+              <span class="wiki-badge badge-core" id="wiki-era-badge">Era 3 · Prime Adult</span>
+            </div>
+
+            <input
+              type="range"
+              id="wiki-age-slider"
+              class="age-slider-input"
+              min="1"
+              max="500"
+              value="24"
+              aria-label="Inspect character lifespan age from 1 to 500"
+            >
+
+            <div class="era-bar-segments" id="wiki-era-segments" aria-hidden="true">
+              <div class="era-seg" data-era-idx="1" style="background:#00ff9d;"></div>
+              <div class="era-seg" data-era-idx="2" style="background:#38bdf8;"></div>
+              <div class="era-seg" data-era-idx="3" style="background:#00f0ff;"></div>
+              <div class="era-seg" data-era-idx="4" style="background:#ffb800;"></div>
+              <div class="era-seg" data-era-idx="5" style="background:#c084fc;"></div>
+              <div class="era-seg" data-era-idx="6" style="background:#ff2a85;"></div>
+            </div>
+
+            <p class="sim-sub" id="wiki-era-summary" style="margin:0 0 10px;"></p>
+
+            <div class="era-preview-grid" id="wiki-era-metrics">
+              <div class="era-metric">
+                <span class="era-metric-k" id="wiki-era-k1">Skill / Prestige</span>
+                <span class="era-metric-v" id="wiki-era-v1">1.0x / 1.0x</span>
+              </div>
+              <div class="era-metric">
+                <span class="era-metric-k" id="wiki-era-k2">Longevity Clinic</span>
+                <span class="era-metric-v" id="wiki-era-v2">Tier 0 Baseline</span>
+              </div>
+              <div class="era-metric">
+                <span class="era-metric-k" id="wiki-era-k3">Dynasty Rebirth</span>
+                <span class="era-metric-v" id="wiki-era-v3">Unlocks at Age 500</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE LAB 2: 4 AUTO TIERS & 0-EXPLOIT APEX FLOW-CHAIN MANUAL -->
+        <section class="interactive-lab lab-violet" id="apex-lab" data-lab-category="neural_ai" aria-label="4 AUTO Neural AI Tiers and 0-Exploit APEX Flow-Chain Lab">
+          <div class="lab-header">
+            <div>
+              <span class="section-eyebrow" style="color:var(--violet);">
+                <span class="lang-en">NEURAL DRIVING &amp; COMBAT TELEMETRY · 4 AUTO TIERS</span>
+                <span class="lang-zh">神經駕駛與戰術遙測 · 4 大 AUTO 等級</span>
+              </span>
+              <h2 class="lab-title">
+                <span class="lang-en">AUTO AI Tier Inspector (Normal / Crazy / GOD / APEX) &amp; 0-Exploit Flow-Chain</span>
+                <span class="lang-zh">AUTO 神經 AI 分級檢視器（Normal / Crazy / GOD / APEX）與零漏洞連段機制</span>
+              </h2>
+            </div>
+            <span class="wiki-badge badge-hybrid">0-EXPLOIT VERIFIED</span>
+          </div>
+
+          <div class="auto-tier-tabs" id="wiki-auto-tabs" role="tablist" aria-label="Select AUTO AI tier">
+            <button type="button" class="auto-tier-btn active" role="tab" aria-selected="true" data-auto-tier="normal">
+              <span class="auto-tier-lv">LV.1 · FREE CORE</span>
+              <span class="auto-tier-name">Normal AUTO</span>
+            </button>
+            <button type="button" class="auto-tier-btn" role="tab" aria-selected="false" data-auto-tier="crazy">
+              <span class="auto-tier-lv">LV.2 · AI APEX PACK</span>
+              <span class="auto-tier-name">Crazy AUTO</span>
+            </button>
+            <button type="button" class="auto-tier-btn" role="tab" aria-selected="false" data-auto-tier="god">
+              <span class="auto-tier-lv">LV.3 · AI APEX PACK</span>
+              <span class="auto-tier-name">GOD AUTO</span>
+            </button>
+            <button type="button" class="auto-tier-btn" role="tab" aria-selected="false" data-auto-tier="apex">
+              <span class="auto-tier-lv">LV.4 · 20H GPU BRAIN</span>
+              <span class="auto-tier-name">APEX AUTO</span>
+            </button>
+          </div>
+
+          <div class="auto-tier-detail" id="wiki-auto-detail" aria-live="polite"></div>
+
+          <div class="flow-steps-strip" id="wiki-flow-strip" aria-label="0-Exploit APEX Flow-Chain Steps"></div>
+        </section>
+
+        <!-- DYNAMIC ENCYCLOPEDIA STREAM RENDERED BY static/wiki.js -->
+        <div id="wiki-entries-root" aria-live="polite"></div>
+
+        <!-- EMPTY SEARCH STATE -->
+        <div class="wiki-empty" id="wiki-empty-state" hidden>
+          <h3>
+            <span class="lang-en">No Matching Encyclopedia Entries</span>
+            <span class="lang-zh">找不到符合條件的百科條目</span>
+          </h3>
+          <p>
+            <span class="lang-en">Try searching in English or 繁體中文 (e.g., Downtown, Age 500, Heists, APEX, SWAT, Stripe) or reset filters.</span>
+            <span class="lang-zh">請嘗試以英文或繁體中文搜尋（例如：霓虹市中心、500 歲、劫案、APEX、SWAT、Stripe），或點擊下方重置篩選。</span>
+          </p>
+          <button type="button" class="btn btn-primary btn-sm" id="wiki-reset-filters-btn">
+            <span class="lang-en">Reset Search &amp; Show All Guides</span>
+            <span class="lang-zh">重置搜尋並顯示全部百科</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>GTA NEON CITY V5: MEGAWORLD</strong>
+        <p>
+          <span class="lang-en">
+            Zero-CDN Interactive Bilingual Player Wiki &amp; World Encyclopedia — Pure HTML5, CSS3 &amp; Vanilla JS. Works completely offline, on GitHub Pages, Cloudflare Pages, and python web_store/stripe_server.py.
+          </span>
+          <span class="lang-zh">
+            零外部 CDN 互動式雙語玩家維基與世界百科全書 — 純 HTML5、CSS3 與原生 JS 打造。完整支援離線瀏覽、GitHub Pages、Cloudflare Pages 與本地 python web_store/stripe_server.py。
+          </span>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="/">
+          <span class="lang-en">Store</span>
+          <span class="lang-zh">官方商城</span>
+        </a>
+        <a href="/play/">
+          <span class="lang-en">Browser Game</span>
+          <span class="lang-zh">網頁試玩</span>
+        </a>
+        <a href="/hub/">
+          <span class="lang-en">Citizen Hub</span>
+          <span class="lang-zh">市民中樞</span>
+        </a>
+        <a href="/mmo/">
+          <span class="lang-en">Live World</span>
+          <span class="lang-zh">即時大世界</span>
+        </a>
+        <a href="/legal/">
+          <span class="lang-en">Legal</span>
+          <span class="lang-zh">法律合規</span>
+        </a>
+        <a href="#wiki-top">
+          <span class="lang-en">Back to Top</span>
+          <span class="lang-zh">回到頂部</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Host -->
+  <div class="toast-container" id="wiki-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/static/wiki.js" defer></script>
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }</script>
+</body>
+</html>

@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#5eead4" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/static/icon_neon_v5.svg" type="image/svg+xml" />
+  <title>GTA Neon City V5 — Persistent 6-City MMO &amp; Age 1–500 Life Portal</title>
+  <style>
+    :root {
+      --bg-void: #050814;
+      --bg-deep: #090f22;
+      --bg-panel: rgba(12, 20, 40, 0.84);
+      --bg-panel-solid: #0d152b;
+      --bg-card: rgba(17, 27, 52, 0.72);
+      --bg-input: rgba(7, 12, 26, 0.9);
+      --border-soft: rgba(110, 225, 255, 0.22);
+      --border-strong: rgba(0, 240, 255, 0.5);
+      --border-hot: rgba(255, 42, 157, 0.5);
+      --border-gold: rgba(255, 209, 102, 0.52);
+
+      --cyan: #00f0ff;
+      --magenta: #ff2a9d;
+      --gold: #ffd166;
+      --green: #2ef2a2;
+      --violet: #b77dff;
+      --orange: #ff8c42;
+      --danger: #ff4769;
+
+      --text-main: #f2f7ff;
+      --text-sub: #b4c7e7;
+      --text-muted: #7c93b8;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --font-display: "Bahnschrift", "Segoe UI Variable Display", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-body: "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--bg-void);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-main);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(0, 240, 255, 0.11), transparent 36%),
+        radial-gradient(circle at 90% 18%, rgba(255, 42, 157, 0.1), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(183, 125, 255, 0.08), transparent 44%);
+      overflow-x: hidden;
+      padding:
+        var(--safe-top)
+        var(--safe-right)
+        calc(24px + var(--safe-bottom))
+        var(--safe-left);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(7, 12, 26, 0.6); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(0, 240, 255, 0.55); }
+
+    .portal-shell {
+      width: min(1440px, calc(100% - 24px));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 12px;
+    }
+
+    /* ================================================================
+       TOP NAVIGATION & SERVER CONNECTION BAR
+       ================================================================ */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.25), rgba(255, 42, 157, 0.3));
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.26);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.2vw, 21px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff, #88f7ff, #ff88cc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      letter-spacing: 0.05em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-soft);
+      background: rgba(8, 14, 30, 0.9);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .status-pill.is-online {
+      border-color: rgba(46, 242, 162, 0.65);
+      color: #baffdf;
+      background: rgba(12, 46, 36, 0.72);
+    }
+
+    .status-pill.is-online .status-dot {
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .status-pill.is-offline {
+      border-color: rgba(255, 209, 102, 0.72);
+      color: #ffe8a6;
+      background: rgba(54, 34, 12, 0.78);
+    }
+
+    .status-pill.is-offline .status-dot {
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .status-pill.is-connecting {
+      border-color: rgba(0, 240, 255, 0.65);
+      color: #baf9ff;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(16, 26, 52, 0.88);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: rgba(22, 37, 72, 0.96);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #00f0ff, #ff2a9d);
+      color: #050814;
+      font-weight: 900;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.34);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.48);
+    }
+
+    .btn-launch {
+      border: 1px solid rgba(46, 242, 162, 0.72);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.24), rgba(46, 242, 162, 0.28));
+      color: #e9fff6;
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(46, 242, 162, 0.22);
+    }
+
+    .btn-launch:hover:not(:disabled) {
+      border-color: var(--green);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.36), rgba(46, 242, 162, 0.38));
+    }
+
+    .btn-gold {
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.24), rgba(255, 140, 66, 0.24));
+      color: #fff3c7;
+      font-weight: 800;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.3);
+    }
+
+    .btn-danger {
+      border-color: rgba(255, 71, 105, 0.52);
+      background: rgba(68, 16, 30, 0.72);
+      color: #ffd5de;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+
+    /* Server Connection Strip */
+    .server-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(9, 15, 32, 0.88);
+      border: 1px solid var(--border-soft);
+    }
+
+    .server-input-group {
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .server-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(130, 175, 230, 0.28);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16);
+    }
+
+    .mono-input {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .server-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .server-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+
+    .offline-notice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(255, 209, 102, 0.14), rgba(255, 42, 157, 0.12));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: #fff2cc;
+      font-size: 12px;
+    }
+
+    .offline-notice.visible {
+      display: flex;
+    }
+
+    /* ================================================================
+       LIVE 12x PERSISTENT WORLD CLOCK BANNER (DYNAMIC DAY/NIGHT SKY)
+       ================================================================ */
+    .world-clock-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-strong);
+      padding: 18px 20px 14px;
+      background: linear-gradient(125deg, #070d26 0%, #151442 48%, #280f3c 100%);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 28px rgba(0, 240, 255, 0.14);
+      transition: background 0.8s ease;
+    }
+
+    .world-clock-banner.phase-dawn {
+      background: linear-gradient(125deg, #1b1846 0%, #5c2c58 46%, #e07a5f 100%);
+    }
+    .world-clock-banner.phase-morning {
+      background: linear-gradient(125deg, #0b2a4a 0%, #165d82 52%, #3ca6c4 100%);
+    }
+    .world-clock-banner.phase-afternoon {
+      background: linear-gradient(125deg, #0d3661 0%, #1d6494 55%, #f59e0b 100%);
+    }
+    .world-clock-banner.phase-dusk {
+      background: linear-gradient(125deg, #1b103b 0%, #7d1d57 52%, #e85d04 100%);
+    }
+    .world-clock-banner.phase-neon_night {
+      background: linear-gradient(125deg, #060b21 0%, #15123c 50%, #3a0d47 100%);
+    }
+    .world-clock-banner.phase-midnight {
+      background: linear-gradient(125deg, #030612 0%, #0b112c 54%, #1c0c30 100%);
+    }
+
+    .sky-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .clock-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .clock-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .clock-main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .sky-orb-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: rgba(5, 10, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .clock-digits {
+      font-family: var(--font-mono);
+      font-size: clamp(28px, 4.4vw, 42px);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow: 0 0 22px rgba(0, 240, 255, 0.55);
+    }
+
+    .clock-calendar {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .clock-year-line {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scale-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.22);
+      border: 1px solid rgba(0, 240, 255, 0.65);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #d4fbff;
+    }
+
+    .clock-meta-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .env-chip {
+      min-width: 142px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(6, 10, 24, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .env-chip-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c2d7f5;
+      font-weight: 700;
+    }
+
+    .env-chip-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .env-chip.event-active {
+      border-color: rgba(255, 209, 102, 0.72);
+      background: rgba(54, 24, 14, 0.65);
+    }
+
+    /* 24h Day/Night Gradient Scrubber Bar */
+    .day-cycle-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        #050a1e 0%,
+        #161442 18%,
+        #f28482 26%,
+        #38bdf8 38%,
+        #60a5fa 56%,
+        #f59e0b 72%,
+        #c026d3 82%,
+        #090d28 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .day-cycle-marker {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 14px #ffffff, 0 0 18px var(--cyan);
+      transform: translate(-50%, -50%);
+      transition: left 0.4s linear;
+    }
+
+    /* Live Stock Ticker Strip */
+    .stock-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-top: 2px;
+    }
+    .stock-ribbon::-webkit-scrollbar { display: none; }
+
+    .stock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(5, 10, 24, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .stock-pill strong { color: var(--cyan); }
+    .stock-up { color: var(--green); }
+    .stock-down { color: var(--danger); }
+
+    /* ================================================================
+       MAIN RESPONSIVE DASHBOARD GRID
+       ================================================================ */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel {
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(140, 175, 230, 0.14);
+      padding-bottom: 10px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .panel-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    /* ================================================================
+       ACCOUNT AUTH PANEL
+       ================================================================ */
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(5, 9, 20, 0.72);
+      border: 1px solid rgba(130, 175, 230, 0.18);
+    }
+
+    .tab-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(255, 42, 157, 0.22));
+      border-color: var(--border-strong);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-form.hidden, .hidden {
+      display: none !important;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      letter-spacing: 0.03em;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .hero-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .hero-card-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(130, 175, 230, 0.22);
+      background: rgba(8, 14, 30, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+
+    .hero-card-btn:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-card-btn.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.16);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+
+    .hero-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 900;
+      color: #050814;
+    }
+
+    .hero-card-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-card-power {
+      font-size: 9px;
+      color: var(--text-muted);
+      line-height: 1.15;
+    }
+
+    .auth-feedback {
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+    }
+    .auth-feedback.error {
+      display: block;
+      background: rgba(255, 71, 105, 0.16);
+      border: 1px solid rgba(255, 71, 105, 0.55);
+      color: #ffd1db;
+    }
+    .auth-feedback.ok {
+      display: block;
+      background: rgba(46, 242, 162, 0.14);
+      border: 1px solid rgba(46, 242, 162, 0.52);
+      color: #c8ffea;
+    }
+
+    .signed-in-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(46, 242, 162, 0.1));
+      border: 1px solid rgba(46, 242, 162, 0.38);
+      flex-wrap: wrap;
+    }
+
+    /* ================================================================
+       AGE 1 -> AGE 500 CHARACTER LIFE CARD
+       ================================================================ */
+    .life-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      color: #050814;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .life-id-block {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .life-username {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .gen-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(183, 125, 255, 0.24);
+      border: 1px solid rgba(183, 125, 255, 0.6);
+      color: #ebd6ff;
+    }
+
+    .age-hero-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 42, 157, 0.12));
+      border: 1px solid rgba(0, 240, 255, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .age-headline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .age-big {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .era-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 42, 157, 0.24);
+      border: 1px solid rgba(255, 42, 157, 0.65);
+      color: #ffd8ee;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .age-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(5, 9, 20, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .age-fill {
+      height: 100%;
+      width: 5%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2ef2a2 0%, #00f0ff 30%, #ff2a9d 68%, #ffd166 100%);
+      transition: width 0.35s ease;
+    }
+
+    .age-cap-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .age-milestones {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .rebirth-banner {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 209, 102, 0.08);
+      border: 1px dashed rgba(255, 209, 102, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rebirth-banner.ready {
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.25), rgba(255, 42, 157, 0.24));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.35);
+    }
+
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .perk-box {
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: rgba(7, 12, 26, 0.72);
+      border: 1px solid rgba(130, 175, 230, 0.18);
+      font-size: 11px;
+    }
+
+    .perk-box h4 {
+      margin: 0 0 5px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .perk-box.is-perks h4 { color: var(--green); }
+    .perk-box.is-limits h4 { color: var(--orange); }
+
+    .perk-list {
+      margin: 0;
+      padding-left: 14px;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Vitals & Balances */
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .meter-card {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(7, 12, 26, 0.72);
+      border: 1px solid rgba(130, 175, 230, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .meter-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .fill-health { background: linear-gradient(90deg, #ff4769, #2ef2a2); }
+    .fill-energy { background: linear-gradient(90deg, #38bdf8, #00f0ff, #b77dff); }
+
+    .wallet-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-tile {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(8, 14, 32, 0.78);
+      border: 1px solid rgba(130, 175, 230, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-tile-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-tile-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .val-gold { color: var(--gold); }
+    .val-cyan { color: var(--cyan); }
+    .val-green { color: var(--green); }
+
+    .clinic-box {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(183, 125, 255, 0.12));
+      border: 1px solid rgba(183, 125, 255, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clinic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-scrubber {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(255, 209, 102, 0.08);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* ================================================================
+       LIVE 6-CITY ONLINE PLAYERS MAP & MOVEMENT CONTROLS
+       ================================================================ */
+    .map-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(0, 240, 255, 0.36);
+      background: #040814;
+      aspect-ratio: 16 / 10;
+      min-height: 290px;
+      max-height: 460px;
+      width: 100%;
+    }
+
+    #world-map-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    .map-overlay-hud {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .map-badge {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(4, 8, 20, 0.82);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #dff8ff;
+    }
+
+    .map-tooltip {
+      position: absolute;
+      pointer-events: none;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: rgba(6, 10, 24, 0.94);
+      border: 1px solid var(--cyan);
+      font-size: 11px;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+      transform: translate(-50%, -120%);
+      white-space: nowrap;
+      z-index: 5;
+      display: none;
+    }
+
+    .city-travel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .city-travel-btn {
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(130, 175, 230, 0.24);
+      background: rgba(8, 14, 30, 0.84);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .city-travel-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(16, 28, 56, 0.95);
+    }
+
+    .city-travel-btn.current {
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(255, 42, 157, 0.15));
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.24);
+    }
+
+    .city-travel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .city-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    .city-pop-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-sub);
+    }
+
+    .movement-dock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(7, 12, 26, 0.78);
+      border: 1px solid rgba(130, 175, 230, 0.18);
+    }
+
+    .dpad-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dpad-btn {
+      min-width: 40px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(0, 240, 255, 0.42);
+      background: rgba(12, 26, 48, 0.9);
+      color: #e6fbff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .dpad-btn:hover { background: rgba(0, 240, 255, 0.22); }
+    .dpad-btn:active { transform: scale(0.94); }
+
+    .roster-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 7px;
+      max-height: 168px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .player-chip {
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(8, 14, 30, 0.76);
+      border: 1px solid rgba(130, 175, 230, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .player-chip.is-self {
+      border-color: rgba(46, 242, 162, 0.6);
+      background: rgba(14, 42, 36, 0.55);
+    }
+
+    /* ================================================================
+       BOTTOM DUAL GRID: LIVE CHAT + SHARED 6-CITY PROPERTIES BOARD
+       ================================================================ */
+    .social-economy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .channel-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .channel-strip::-webkit-scrollbar { display: none; }
+
+    .chip-tab {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(130, 175, 230, 0.22);
+      background: rgba(8, 14, 30, 0.75);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip-tab.active {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .chat-feed {
+      height: 290px;
+      overflow-y: auto;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(5, 9, 20, 0.84);
+      border: 1px solid rgba(130, 175, 230, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chat-msg {
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(16, 26, 52, 0.72);
+      border: 1px solid rgba(130, 175, 230, 0.14);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .chat-msg.is-mine {
+      border-color: rgba(0, 240, 255, 0.42);
+      background: rgba(10, 36, 54, 0.76);
+    }
+
+    .chat-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+      font-size: 11px;
+    }
+
+    .chat-user {
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .chat-chan {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 42, 157, 0.2);
+      color: #ffd0eb;
+    }
+
+    .chat-time {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .chat-compose {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Shared Properties Board */
+    .prop-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: rgba(7, 12, 26, 0.74);
+      border: 1px solid rgba(130, 175, 230, 0.18);
+      font-size: 12px;
+    }
+
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 9px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .prop-card {
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(8, 14, 30, 0.84);
+      border: 1px solid rgba(130, 175, 230, 0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prop-card.owned-mine {
+      border-color: rgba(46, 242, 162, 0.62);
+      background: rgba(10, 34, 32, 0.65);
+    }
+
+    .prop-card.owned-other {
+      border-color: rgba(255, 140, 66, 0.42);
+    }
+
+    .prop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .prop-name {
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .prop-lvl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .prop-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .prop-owner-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .owner-free { color: var(--green); }
+    .owner-mine { color: var(--cyan); font-weight: 800; }
+    .owner-rival { color: var(--orange); }
+
+    /* Toast Stack */
+    .toast-stack {
+      position: fixed;
+      right: calc(14px + var(--safe-right));
+      bottom: calc(14px + var(--safe-bottom));
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(360px, calc(100vw - 28px));
+      pointer-events: none;
+    }
+
+    .toast-item {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(8, 14, 30, 0.95);
+      border: 1px solid var(--cyan);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      animation: toastIn 0.2s ease-out;
+    }
+
+    .toast-item.toast-gold { border-color: var(--gold); color: #fff4cc; }
+    .toast-item.toast-danger { border-color: var(--danger); color: #ffd4de; }
+    .toast-item.toast-green { border-color: var(--green); color: #ceffea; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .portal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(8, 13, 28, 0.72);
+      border: 1px solid rgba(130, 175, 230, 0.16);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ================================================================
+       RESPONSIVE BREAKPOINTS (iPad Safari & Phone)
+       ================================================================ */
+    @media (max-width: 1080px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .social-economy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .portal-shell {
+        width: calc(100% - 14px);
+        gap: 10px;
+      }
+      .top-header, .panel, .world-clock-banner {
+        padding: 12px;
+      }
+      .city-travel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .perks-grid, .vitals-grid, .field-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .wallet-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .hero-picker {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .server-meta {
+        margin-left: 0;
+      }
+      .env-chip {
+        min-width: 118px;
+        flex: 1 1 118px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <!-- ==============================================================
+         TOP HEADER: BRAND, CONNECTION BADGE, BILINGUAL TOGGLE, LAUNCH
+         ============================================================== -->
+    <header class="top-header">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 22,7.5 22,16.5 12,22 2,16.5 2,7.5" stroke="#00f0ff" stroke-width="1.8" fill="rgba(0,240,255,0.14)" />
+            <circle cx="12" cy="12" r="3.6" fill="#ff2a9d" />
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1 class="brand-title" data-i18n="portalTitle">GTA NEON CITY V5 · PERSISTENT MMO PORTAL</h1>
+          <div class="brand-sub" data-i18n="portalSub">Age 1–500 Cyber Life · 12× Real-World Clock · Live 6-City Multiplayer</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-pill is-connecting" id="conn-status-pill" aria-live="polite">
+          <span class="status-dot" id="conn-status-dot"></span>
+          <span id="conn-status-text">CONNECTING...</span>
+        </div>
+        <button type="button" class="btn" id="btn-lang-toggle" title="Switch English / 繁體中文">
+          <span id="lang-toggle-label">繁體中文 / EN</span>
+        </button>
+        <a class="btn" href="/world/" id="btn-world-link" data-i18n="worldPortalBtn">Living World</a>
+        <a class="btn" href="/hub/" id="btn-hub-link" data-i18n="hubPortalBtn">Citizen Hub</a>
+        <a class="btn" href="/" id="btn-store-link" data-i18n="storeBtn">Store</a>
+        <a class="btn btn-launch" href="/play/" id="btn-launch-game-top" data-i18n="launchGameBtn">
+          &#9654; Launch 2.5D Browser Gameplay (index.html)
+        </a>
+      </div>
+    </header>
+
+    <!-- ==============================================================
+         CONFIGURABLE SERVER URL BAR (LOCALHOST OR COLAB CLOUDFLARE)
+         ============================================================== -->
+    <section class="server-bar" aria-label="Server Configuration">
+      <div class="server-input-group">
+        <label class="server-label" for="server-url-input" data-i18n="serverUrlLbl">SERVER URL</label>
+        <input
+          type="url"
+          id="server-url-input"
+          class="text-input mono-input"
+          placeholder="http://localhost:8765 or https://your-world.trycloudflare.com"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="btn btn-primary" id="btn-connect-server" data-i18n="connectBtn">Connect</button>
+      </div>
+
+      <div class="server-presets">
+        <button type="button" class="btn btn-sm" id="btn-preset-origin" data-i18n="presetOrigin">Current Host</button>
+        <button type="button" class="btn btn-sm" id="btn-preset-local">localhost:8765</button>
+        <button type="button" class="btn btn-sm" id="btn-toggle-offline" data-i18n="presetOffline">Offline Preview</button>
+      </div>
+
+      <div class="server-meta">
+        <span id="server-online-stat">ONLINE: 0</span>
+        <span id="server-accounts-stat">ACCOUNTS: 0</span>
+        <span id="server-latency-stat">PING: --</span>
+      </div>
+    </section>
+
+    <div class="offline-notice" id="offline-notice" role="status">
+      <span id="offline-notice-text">
+        OFFLINE PREVIEW MODE — Running local interactive 6-city simulation. Start world_server_v5.py or paste a Colab trycloudflare.com URL above to join live players.
+      </span>
+      <button type="button" class="btn btn-sm btn-gold" id="btn-retry-live" data-i18n="retryLiveBtn">Retry Live Server</button>
+    </div>
+
+    <!-- ==============================================================
+         LIVE 12x PERSISTENT WORLD CLOCK BANNER
+         ============================================================== -->
+    <section class="world-clock-banner phase-neon_night" id="world-clock-banner" aria-label="Live 12x Persistent World Clock">
+      <div class="sky-grid-overlay" aria-hidden="true"></div>
+      <div class="clock-content">
+        <div class="clock-top-row">
+          <div class="clock-main">
+            <div class="sky-orb-box" id="sky-orb-box" aria-hidden="true">
+              <svg id="sky-orb-svg" width="38" height="38" viewBox="0 0 38 38" fill="none">
+                <circle cx="19" cy="19" r="11" fill="#00f0ff" opacity="0.22" />
+                <circle cx="19" cy="19" r="7" fill="#ffd166" />
+              </svg>
+            </div>
+            <div>
+              <div class="clock-digits" id="world-time-str">21:30</div>
+              <div class="clock-calendar">
+                <div class="clock-year-line">
+                  <span id="world-year-day">YEAR 2077 · DAY 1 (1/365)</span>
+                  <span class="scale-tag" id="world-scale-badge">12× · 1 Real Hr = 12 In-Game Hrs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="clock-meta-cards">
+            <div class="env-chip">
+              <span class="env-chip-label" data-i18n="phaseLbl">SKY PHASE</span>
+              <span class="env-chip-val" id="world-phase-val">Neon Night</span>
+            </div>
+            <div class="env-chip">
+              <span class="env-chip-label" data-i18n="weatherLbl">GLOBAL WEATHER</span>
+              <span class="env-chip-val" id="world-weather-val">Neon Clear</span>
+            </div>
+            <div class="env-chip" id="world-event-chip">
+              <span class="env-chip-label" data-i18n="eventLbl">ACTIVE CITY EVENT</span>
+              <span class="env-chip-val" id="world-event-val">No Active Event</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-cycle-track" title="24h Neon Day/Night Cycle">
+          <div class="day-cycle-marker" id="day-cycle-marker" style="left: 88%;"></div>
+        </div>
+
+        <div class="stock-ribbon" id="stock-ribbon" aria-label="Neon Stock Exchange Ticker"></div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         MAIN DASHBOARD: LEFT (ACCOUNT + AGE 1-500 LIFE CARD) | RIGHT (6-CITY MAP)
+         ============================================================== -->
+    <main class="dashboard-grid">
+      <!-- LEFT COLUMN -->
+      <div class="col-stack">
+        <!-- 1. FREE ACCOUNT SIGN UP / SIGN IN -->
+        <section class="panel" id="auth-panel" aria-label="Account Authentication">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="panel-eyebrow" data-i18n="authEyebrow">PERSISTENT REAL-WORLD ID</span>
+              <h2 class="panel-title" data-i18n="authTitle">Free Account Sign Up / Sign In</h2>
+            </div>
+            <span class="status-pill is-offline" id="auth-mode-badge">GUEST</span>
+          </div>
+
+          <!-- Signed-in compact card -->
+          <div class="signed-in-strip hidden" id="signed-in-box">
+            <div>
+              <strong id="signed-in-name">Player</strong>
+              <div style="font-size: 11px; color: var(--text-sub);" id="signed-in-meta">Synced to persistent world</div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm" id="btn-refresh-me" data-i18n="syncNowBtn">Sync Now</button>
+              <button type="button" class="btn btn-sm btn-danger" id="btn-sign-out" data-i18n="signOutBtn">Sign Out</button>
+            </div>
+          </div>
+
+          <!-- Auth Tabs & Forms -->
+          <div id="auth-forms-wrap">
+            <div class="tab-row" role="tablist">
+              <button type="button" class="tab-btn active" id="tab-signup" role="tab" aria-selected="true" data-i18n="tabSignUp">
+                Free Sign Up
+              </button>
+              <button type="button" class="tab-btn" id="tab-signin" role="tab" aria-selected="false" data-i18n="tabSignIn">
+                Sign In
+              </button>
+            </div>
+
+            <div class="auth-feedback" id="auth-feedback" role="alert"></div>
+
+            <!-- SIGN UP FORM -->
+            <form class="auth-form" id="form-signup" novalidate>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="reg-username" data-i18n="usernameLbl">Username (3–24)</label>
+                  <input type="text" id="reg-username" class="text-input" placeholder="NeonRunner_77" maxlength="24" autocomplete="username" required />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="reg-password" data-i18n="passwordLbl">Password (6+)</label>
+                  <input type="password" id="reg-password" class="text-input" placeholder="••••••" minlength="6" autocomplete="new-password" required />
+                </div>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="reg-city" data-i18n="startCityLbl">Starting City (6 Cities)</label>
+                  <select id="reg-city" class="select-input"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="reg-vehicle" data-i18n="vehicleLbl">Starter Vehicle</label>
+                  <select id="reg-vehicle" class="select-input"></select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="reg-age">
+                  <span data-i18n="startAgeLbl">Starting Age (1–18)</span>
+                  <span id="reg-age-readout" style="font-family: var(--font-mono); color: var(--cyan);">Age 18 · Young Adult</span>
+                </label>
+                <input type="range" id="reg-age" class="range-input" min="1" max="18" step="1" value="18" />
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" data-i18n="chooseHeroLbl">Choose Hero</span>
+                <div class="hero-picker" id="hero-picker" role="radiogroup" aria-label="Hero Selection"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="btn-register-submit" data-i18n="createAccountBtn">
+                Create Free Account &amp; Enter World
+              </button>
+            </form>
+
+            <!-- SIGN IN FORM -->
+            <form class="auth-form hidden" id="form-signin" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="login-username" data-i18n="usernameLbl">Username</label>
+                <input type="text" id="login-username" class="text-input" placeholder="NeonRunner_77" autocomplete="username" required />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="login-password" data-i18n="passwordLbl">Password</label>
+                <input type="password" id="login-password" class="text-input" placeholder="••••••" autocomplete="current-password" required />
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-login-submit" data-i18n="signInBtn">
+                Sign In to Persistent World
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 2. AGE 1 -> AGE 500 CHARACTER LIFE CARD -->
+        <section class="panel" id="life-card-panel" aria-label="Age 1 to 500 Character Life Card">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="panel-eyebrow" data-i18n="lifeEyebrow">AGE 1 → AGE 500 BIOMETRICS</span>
+              <h2 class="panel-title" data-i18n="lifeTitle">Character Life Card</h2>
+            </div>
+            <span class="gen-badge" id="life-gen-badge">GEN 1</span>
+          </div>
+
+          <div class="life-header">
+            <div class="avatar-ring" id="life-avatar-ring">RT</div>
+            <div class="life-id-block">
+              <div class="life-username">
+                <span id="life-username-text">NeonVanguard</span>
+              </div>
+              <div style="font-size: 12px; color: var(--text-sub);" id="life-hero-line">
+                Rook Tanaka · VOLT (Speed Burst)
+              </div>
+              <div style="font-size: 11px; color: var(--cyan); font-family: var(--font-mono);" id="life-city-coords">
+                Neon Downtown · (0, 0)
+              </div>
+            </div>
+          </div>
+
+          <div class="age-hero-box">
+            <div class="age-headline">
+              <div class="age-big" id="life-age-display">Age 24.0</div>
+              <span class="era-pill" id="life-era-badge">Young Adult</span>
+            </div>
+            <div class="age-track" title="Lifespan Progress: Age 1 to Age 500">
+              <div class="age-fill" id="life-age-fill" style="width: 5%;"></div>
+              <div class="age-cap-tick" id="life-cap-tick" style="left: 19%;" title="Current Longevity Cap"></div>
+            </div>
+            <div class="age-milestones">
+              <span>1</span>
+              <span>18</span>
+              <span>55</span>
+              <span>120</span>
+              <span>200</span>
+              <span>350</span>
+              <span style="color: var(--gold); font-weight: 900;">500 ★</span>
+            </div>
+          </div>
+
+          <!-- Dynasty Rebirth Badge at Age 500 -->
+          <div class="rebirth-banner" id="rebirth-banner">
+            <div>
+              <div style="font-size: 12px; font-weight: 900; color: var(--gold);" id="rebirth-title">
+                &#9813; Dynasty Rebirth (Age 500 Milestone)
+              </div>
+              <div style="font-size: 11px; color: var(--text-sub);" id="rebirth-desc">
+                Reach Age 500 to ascend and pass 70% heirloom wealth &amp; deeds to Gen +1.
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-gold" id="btn-dynasty-rebirth" disabled data-i18n="rebirthBtn">
+              Dynasty Rebirth
+            </button>
+          </div>
+
+          <!-- Era Perks & Restrictions -->
+          <div class="perks-grid">
+            <div class="perk-box is-perks">
+              <h4 data-i18n="eraPerksLbl">ERA PERKS</h4>
+              <ul class="perk-list" id="life-perks-list"></ul>
+            </div>
+            <div class="perk-box is-limits">
+              <h4 data-i18n="eraLimitsLbl">ERA RESTRICTIONS</h4>
+              <ul class="perk-list" id="life-limits-list"></ul>
+            </div>
+          </div>
+
+          <!-- Vitals Bars -->
+          <div class="vitals-grid">
+            <div class="meter-card">
+              <div class="meter-head">
+                <span data-i18n="healthLbl">HEALTH</span>
+                <span id="life-health-txt" style="font-family: var(--font-mono);">100%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-health" id="life-health-bar" style="width: 100%;"></div></div>
+            </div>
+            <div class="meter-card">
+              <div class="meter-head">
+                <span data-i18n="energyLbl">ENERGY</span>
+                <span id="life-energy-txt" style="font-family: var(--font-mono);">100%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill fill-energy" id="life-energy-bar" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Wallet & Quick Life Actions -->
+          <div class="wallet-strip">
+            <div class="stat-tile">
+              <span class="stat-tile-lbl" data-i18n="cashLbl">CASH</span>
+              <span class="stat-tile-val val-gold" id="life-cash-val">$5,000</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-lbl" data-i18n="repLbl">REPUTATION</span>
+              <span class="stat-tile-val val-cyan" id="life-rep-val">0</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-tile-lbl" data-i18n="incomeLbl">INCOME/HR</span>
+              <span class="stat-tile-val val-green" id="life-income-val">$0</span>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-sm" id="btn-life-gig" style="flex: 1;" data-i18n="streetGigBtn">
+              &#9889; Street Gig (+$450)
+            </button>
+            <button type="button" class="btn btn-sm" id="btn-life-rest" style="flex: 1;" data-i18n="restRechargeBtn">
+              &#10084; Rest &amp; Recharge
+            </button>
+          </div>
+
+          <!-- Cyber-Longevity Clinic Upgrade -->
+          <div class="clinic-box">
+            <div class="clinic-top">
+              <div>
+                <div style="font-size: 12px; font-weight: 900; color: #e7d4ff;" data-i18n="clinicTitle">
+                  Cyber-Longevity Clinic
+                </div>
+                <div style="font-size: 11px; color: var(--text-sub);" id="clinic-tier-desc">
+                  Tier 0 / 5 · Lifespan Cap: Age 95
+                </div>
+              </div>
+              <span class="gen-badge" id="clinic-tier-pill">TIER 0/5</span>
+            </div>
+            <button type="button" class="btn btn-gold" id="btn-longevity-upgrade">
+              Upgrade Bio-Telomere ($2,500 · Cap Age 150)
+            </button>
+          </div>
+
+          <!-- Offline Preview Age 1-500 Scrubber (visible in Offline Preview mode only) -->
+          <div class="preview-scrubber hidden" id="offline-age-scrubber-box">
+            <div class="field-label">
+              <span style="color: var(--gold);" data-i18n="previewAgeLbl">OFFLINE PREVIEW: Test Age 1 → 500 &amp; Rebirth</span>
+              <span id="preview-age-val" style="font-family: var(--font-mono); color: #fff;">24</span>
+            </div>
+            <input type="range" id="offline-age-slider" class="range-input" min="1" max="500" step="1" value="24" />
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-stack">
+        <!-- 3. LIVE 6-CITY ONLINE PLAYERS MAP & MOVEMENT CONTROLS -->
+        <section class="panel" id="map-panel" aria-label="Live 6-City Online Players Map">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <span class="panel-eyebrow" data-i18n="mapEyebrow">3,600m × 2,400m INTERCONNECTED MEGALOPOLIS</span>
+              <h2 class="panel-title" data-i18n="mapTitle">Live 6-City Online Players Map &amp; Travel</h2>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-sm" id="btn-auto-roam" data-i18n="autoRoamBtn">Auto-Patrol: OFF</button>
+              <a class="btn btn-sm btn-launch" href="/play/" id="btn-launch-game-map" data-i18n="launchShortBtn">
+                &#9654; Play 2.5D City
+              </a>
+            </div>
+          </div>
+
+          <div class="map-stage" id="map-stage">
+            <canvas id="world-map-canvas" width="960" height="600" aria-label="Interactive 6-City Live Player Map"></canvas>
+            <div class="map-overlay-hud">
+              <span class="map-badge" id="map-pos-badge">POS: (0, 0)</span>
+              <span class="map-badge" id="map-online-badge">ONLINE: 0</span>
+              <span class="map-badge" data-i18n="mapClickHint">Click map to move &amp; sync</span>
+            </div>
+            <div class="map-tooltip" id="map-tooltip"></div>
+          </div>
+
+          <!-- Travel-to-City Buttons -->
+          <div class="city-travel-grid" id="city-travel-grid"></div>
+
+          <!-- Live Movement & Position Sync Controls -->
+          <div class="movement-dock">
+            <div class="dpad-group">
+              <span style="font-size: 11px; font-weight: 800; color: var(--text-sub);" data-i18n="moveControlsLbl">LIVE MOVE:</span>
+              <button type="button" class="dpad-btn" id="btn-move-n" title="Move North (+Z)">N &#9650;</button>
+              <button type="button" class="dpad-btn" id="btn-move-s" title="Move South (-Z)">S &#9660;</button>
+              <button type="button" class="dpad-btn" id="btn-move-w" title="Move West (-X)">W &#9664;</button>
+              <button type="button" class="dpad-btn" id="btn-move-e" title="Move East (+X)">E &#9654;</button>
+              <button type="button" class="btn btn-sm" id="btn-sync-pos" data-i18n="syncPosBtn">Sync Position</button>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-sub);" id="last-sync-label">
+              LAST SYNC: --
+            </div>
+          </div>
+
+          <!-- Online Players Roster -->
+          <div>
+            <div class="field-label" style="margin-bottom: 6px;">
+              <span data-i18n="onlineRosterLbl">ONLINE PLAYERS ACROSS ALL 6 CITIES</span>
+              <span id="roster-count-lbl" style="font-family: var(--font-mono); color: var(--cyan);">0 active</span>
+            </div>
+            <div class="roster-list" id="online-roster-list"></div>
+          </div>
+        </section>
+
+        <!-- 4. LIVE GLOBAL & CITY CHAT + SHARED 6-CITY PROPERTY BOARD -->
+        <div class="social-economy-grid">
+          <!-- LIVE PERSISTENT CHAT -->
+          <section class="panel" id="chat-panel" aria-label="Live Persistent Global and City Chat">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-eyebrow" data-i18n="chatEyebrow">PERSISTENT COMMS RELAY</span>
+                <h2 class="panel-title" data-i18n="chatTitle">Global &amp; City Chat</h2>
+              </div>
+              <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);" id="chat-count-badge">0 msgs</span>
+            </div>
+
+            <div class="channel-strip" id="chat-channel-strip" role="tablist" aria-label="Chat Channels"></div>
+
+            <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+
+            <form class="chat-compose" id="chat-form">
+              <input
+                type="text"
+                id="chat-input"
+                class="text-input"
+                maxlength="280"
+                placeholder="Send message to Global / City channel..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary" id="btn-chat-send" data-i18n="sendBtn">Send</button>
+            </form>
+          </section>
+
+          <!-- SHARED 6-CITY PROPERTY OWNERSHIP BOARD -->
+          <section class="panel" id="properties-panel" aria-label="Shared 6-City Property Ownership Board">
+            <div class="panel-head">
+              <div class="panel-title-wrap">
+                <span class="panel-eyebrow" data-i18n="propEyebrow">18 SHARED PERSISTENT VENUES</span>
+                <h2 class="panel-title" data-i18n="propTitle">6-City Property Ownership Board</h2>
+              </div>
+              <a class="btn btn-sm btn-launch" href="/play/" id="btn-launch-game-bottom" data-i18n="launchShortBtn">
+                &#9654; Play 2.5D City
+              </a>
+            </div>
+
+            <div class="channel-strip" id="prop-city-filter" role="tablist" aria-label="Property City Filter"></div>
+
+            <div class="prop-summary-bar">
+              <span id="prop-claimed-summary">Claimed: 0 / 18</span>
+              <span id="prop-mine-summary" style="color: var(--green); font-weight: 800;">Yours: 0 · +$0/hr</span>
+            </div>
+
+            <div class="prop-grid" id="properties-grid"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <span data-i18n="footerNote">
+        GTA Neon City V5 Persistent MMO Portal · Zero-CDN Pure HTML5/CSS3/JS · Desktop, iPad Safari &amp; Mobile Ready · 12× World Clock (Age 1–500)
+      </span>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="/play/" style="color: var(--cyan); font-weight: 800;" data-i18n="footerPlayLink">&#9654; 2.5D Browser Gameplay (index.html)</a>
+        <a href="/hub/" style="color: var(--magenta); font-weight: 800;" data-i18n="hubPortalBtn">Citizen Hub</a>
+        <a href="/" style="color: var(--gold); font-weight: 800;" data-i18n="footerStoreLink">Web Store</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="./mmo_client.js"></script>
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }</script>
+</body>
+</html>

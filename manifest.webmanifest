@@ -1,0 +1,105 @@
+{
+  "id": "/",
+  "name": "GTA NEON CITY — 6-City Open World",
+  "short_name": "Neon City",
+  "description": "Offline-first cyberpunk 6-city living world: instant 2.5D browser game, persistent Age 1-500 MMO, live world map, platform hub, and bilingual encyclopedia.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/play/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "background_color": "#0b0f1a",
+  "theme_color": "#5eead4",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/static/icon_neon_v5.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icon_neon_v5.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Neon City V5",
+      "short_name": "Play",
+      "description": "Launch the zero-install 2.5D browser game immediately.",
+      "url": "/play/",
+      "icons": [
+        {
+          "src": "/static/icon_neon_v5.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "6-City Living World",
+      "short_name": "World",
+      "description": "Explore the 6-city megalopolis map and live district activity.",
+      "url": "/world/",
+      "icons": [
+        {
+          "src": "/static/icon_neon_v5.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "V5 Platform Hub",
+      "short_name": "Hub",
+      "description": "Open the unified V5 command hub and live server telemetry.",
+      "url": "/hub/",
+      "icons": [
+        {
+          "src": "/static/icon_neon_v5.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "MMO Persistent World",
+      "short_name": "MMO",
+      "description": "Enter the Age 1-500 shared multiplayer world portal.",
+      "url": "/mmo/",
+      "icons": [
+        {
+          "src": "/static/icon_neon_v5.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Player Wiki & Guide",
+      "short_name": "Wiki",
+      "description": "Browse 6 cities, 200+ play ways, and 9 neural AI manuals.",
+      "url": "/wiki/",
+      "icons": [
+        {
+          "src": "/static/icon_neon_v5.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

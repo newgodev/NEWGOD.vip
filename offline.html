@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5eead4">
+  <meta name="description" content="GTA Neon City V5 — Offline Recovery Console / 離線恢復控制台 with automatic /api/health reconnection probe and local /play/ quick-launch.">
+  <title>Offline Mode — GTA Neon City V5 | 離線恢復控制台</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/static/icon_neon_v5.svg">
+  <style>
+    /* ==========================================================================
+       GTA NEON CITY V5 — Self-Contained Offline Recovery Screen
+       Matches V5 palette (#0b0f1a, #5eead4, #ff4fb8, #f5c46b) · Zero External CDNs
+       ========================================================================== */
+    :root {
+      --bg-base: #0b0f1a;
+      --bg-void: #05070e;
+      --bg-panel: rgba(14, 22, 43, 0.88);
+      --bg-card: rgba(18, 28, 52, 0.72);
+      --cyan: #5eead4;
+      --magenta: #ff4fb8;
+      --gold: #f5c46b;
+      --text-primary: #eef4ff;
+      --text-secondary: #a4b6d6;
+      --text-muted: #7589ad;
+      --border-subtle: rgba(148, 173, 212, 0.2);
+      --border-cyan: rgba(94, 234, 212, 0.42);
+      --border-magenta: rgba(255, 79, 184, 0.44);
+      --border-gold: rgba(245, 196, 107, 0.45);
+      --font-display: 'Bahnschrift', 'Segoe UI Variable Display', 'PingFang TC', 'Microsoft JhengHei UI', system-ui, -apple-system, sans-serif;
+      --font-body: 'Segoe UI Variable', 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(94, 234, 212, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(255, 79, 184, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(245, 196, 107, 0.1), transparent 46%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .offline-shell {
+      width: min(720px, 100%);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-cyan);
+      border-radius: 20px;
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.62),
+        0 0 36px rgba(94, 234, 212, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .offline-shell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--gold));
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      background: rgba(5, 7, 14, 0.64);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-cyan);
+      background: var(--bg-base);
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(94, 234, 212, 0.25);
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-title span {
+      color: var(--cyan);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-cyan);
+      background: rgba(94, 234, 212, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .lang-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-pill.active {
+      background: var(--cyan);
+      color: #04131c;
+    }
+
+    .offline-body {
+      padding: 28px 24px 24px;
+    }
+
+    .status-banner {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-magenta);
+      background: rgba(255, 79, 184, 0.12);
+      color: var(--magenta);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .status-banner.is-online {
+      border-color: var(--border-cyan);
+      background: rgba(94, 234, 212, 0.14);
+      color: var(--cyan);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--magenta);
+      box-shadow: 0 0 12px var(--magenta);
+      animation: signal-pulse 1.6s infinite;
+    }
+
+    .status-banner.is-online .status-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    @keyframes signal-pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.32);
+        opacity: 0.52;
+      }
+    }
+
+    .headline {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 4.2vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: 0.02em;
+    }
+
+    .headline-sub {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(1rem, 2.4vw, 1.24rem);
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .lead-copy {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .lead-copy p {
+      margin: 0 0 8px;
+    }
+
+    .lead-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .telemetry-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .telemetry-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--cyan);
+      word-break: break-word;
+    }
+
+    .telemetry-value.gold {
+      color: var(--gold);
+    }
+
+    .telemetry-value.magenta {
+      color: var(--magenta);
+    }
+
+    .probe-bar-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .probe-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      transition: width 0.25s linear;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #2dd4bf);
+      color: #04131c;
+      box-shadow: 0 6px 24px rgba(94, 234, 212, 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 28px rgba(94, 234, 212, 0.45);
+      filter: brightness(1.05);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #1a1000;
+      box-shadow: 0 6px 24px rgba(245, 196, 107, 0.28);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 10px 28px rgba(245, 196, 107, 0.44);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: rgba(11, 15, 26, 0.72);
+      border-color: var(--border-cyan);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(94, 234, 212, 0.12);
+    }
+
+    .quick-links {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 18px;
+    }
+
+    .quick-links-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .portal-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 7, 14, 0.65);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .portal-tile:hover {
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.08);
+    }
+
+    .portal-tile strong {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .portal-tile span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+    }
+
+    .offline-footer {
+      padding: 14px 24px;
+      background: rgba(5, 7, 14, 0.72);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    html[data-lang="en"] .zh-only {
+      opacity: 0.78;
+    }
+
+    html[data-lang="zh-TW"] .en-only {
+      opacity: 0.78;
+    }
+
+    @media (max-width: 600px) {
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-row .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="offline-shell" role="main" aria-labelledby="offline-heading">
+    <header class="top-bar">
+      <div class="brand-row">
+        <img
+          class="brand-icon"
+          src="/static/icon_neon_v5.svg"
+          width="44"
+          height="44"
+          alt="GTA Neon City V5 Emblem"
+        >
+        <div class="brand-meta">
+          <span class="brand-title">GTA NEON CITY <span>V5</span></span>
+          <span class="brand-sub">6-CITY LIVING WORLD · OFFLINE SHELL</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="lang-toggle"
+        class="lang-toggle"
+        aria-label="Switch primary language between English and Traditional Chinese"
+      >
+        <span class="lang-pill active" data-lang-btn="en">EN</span>
+        <span aria-hidden="true">/</span>
+        <span class="lang-pill" data-lang-btn="zh-TW">繁體中文</span>
+      </button>
+    </header>
+
+    <section class="offline-body">
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">UPLINK INTERRUPTED · 網路連線中斷</span>
+      </div>
+
+      <h1 id="offline-heading" class="headline">
+        <span class="en-only">Neural Uplink Offline — Auto-Reconnect Active</span>
+        <span class="headline-sub zh-only">神經網路連線中斷 — 正在自動偵測並恢復連線</span>
+      </h1>
+
+      <div class="lead-copy">
+        <p class="en-only">
+          Your device lost contact with the GTA Neon City V5 server. This offline-first PWA shell automatically probes
+          <code>/api/health</code> and restores your session the moment the grid comes back online — or launch local cached gameplay right now.
+        </p>
+        <p class="zh-only">
+          您的裝置暫時無法連線至 GTA Neon City V5 伺服器。離線優先 PWA 殼層將持續自動探測
+          <code>/api/health</code>，一旦伺服器恢復即可自動重載，或立即點擊下方按鈕啟動本地快取的網頁試玩版。
+        </p>
+      </div>
+
+      <div class="telemetry-grid" aria-label="Connection Diagnostics">
+        <div class="telemetry-card">
+          <div class="telemetry-label">Health Probe / 探測端點</div>
+          <div id="probe-endpoint" class="telemetry-value">/api/health</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="telemetry-label">Next Retry / 下次自動重連</div>
+          <div id="probe-countdown" class="telemetry-value gold">5s</div>
+        </div>
+        <div class="telemetry-card">
+          <div class="telemetry-label">Probe Status / 連線狀態</div>
+          <div id="probe-status" class="telemetry-value magenta">Waiting / 等待重連</div>
+        </div>
+      </div>
+
+      <div class="probe-bar-track" aria-hidden="true">
+        <div id="probe-bar" class="probe-bar-fill"></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="retry-btn" class="btn btn-primary">
+          <span>Reconnect Now / 立即重試連線</span>
+        </button>
+        <a href="/play/" id="quick-launch-play" class="btn btn-gold">
+          <span>Launch Local /play/ · 啟動遊戲</span>
+        </a>
+        <a href="/" class="btn btn-outline">
+          <span>Storefront / 官方首頁</span>
+        </a>
+      </div>
+
+      <nav class="quick-links" aria-label="Cached Portal Shortcuts">
+        <p class="quick-links-title">Quick-Launch Portals · 本地快速入口</p>
+        <div class="portal-grid">
+          <a class="portal-tile" href="/play/">
+            <strong>2.5D Browser Play</strong>
+            <span>/play/</span>
+          </a>
+          <a class="portal-tile" href="/world/">
+            <strong>6-City World</strong>
+            <span>/world/</span>
+          </a>
+          <a class="portal-tile" href="/hub/">
+            <strong>Platform Hub</strong>
+            <span>/hub/</span>
+          </a>
+          <a class="portal-tile" href="/mmo/">
+            <strong>MMO Portal</strong>
+            <span>/mmo/</span>
+          </a>
+          <a class="portal-tile" href="/wiki/">
+            <strong>Player Wiki</strong>
+            <span>/wiki</span>
+          </a>
+        </div>
+      </nav>
+    </section>
+
+    <footer class="offline-footer">
+      <span>Cache: neon-v5-shell-v1 · Zero-CDN PWA</span>
+      <span id="probe-meta">Attempts: 0 · Last check: --:--:--</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var HEALTH_ENDPOINT = '/api/health';
+      var PROBE_INTERVAL_SEC = 5;
+      var remainingSec = PROBE_INTERVAL_SEC;
+      var attempts = 0;
+      var probing = false;
+
+      var statusBanner = document.getElementById('status-banner');
+      var statusText = document.getElementById('status-text');
+      var countdownEl = document.getElementById('probe-countdown');
+      var probeStatusEl = document.getElementById('probe-status');
+      var probeBar = document.getElementById('probe-bar');
+      var probeMeta = document.getElementById('probe-meta');
+      var retryBtn = document.getElementById('retry-btn');
+      var langToggle = document.getElementById('lang-toggle');
+
+      function formatClock(date) {
+        var hh = String(date.getHours()).padStart(2, '0');
+        var mm = String(date.getMinutes()).padStart(2, '0');
+        var ss = String(date.getSeconds()).padStart(2, '0');
+        return hh + ':' + mm + ':' + ss;
+      }
+
+      function setLanguage(lang) {
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        var pills = document.querySelectorAll('[data-lang-btn]');
+        for (var i = 0; i < pills.length; i += 1) {
+          var isMatch = pills[i].getAttribute('data-lang-btn') === lang;
+          pills[i].classList.toggle('active', isMatch);
+        }
+      }
+
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-lang') || 'en';
+          setLanguage(current === 'en' ? 'zh-TW' : 'en');
+        });
+      }
+
+      function probeHealth() {
+        if (probing) {
+          return;
+        }
+        probing = true;
+        attempts += 1;
+        probeStatusEl.textContent = 'Probing... / 偵測中...';
+
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timeoutId = controller
+          ? window.setTimeout(function () {
+              controller.abort();
+            }, 3500)
+          : null;
+
+        fetch(HEALTH_ENDPOINT, {
+          method: 'GET',
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+          signal: controller ? controller.signal : undefined,
+        })
+          .then(function (response) {
+            if (timeoutId !== null) {
+              window.clearTimeout(timeoutId);
+            }
+            probeMeta.textContent = 'Attempts: ' + attempts + ' · Last check: ' + formatClock(new Date());
+
+            if (response && response.ok) {
+              statusBanner.classList.add('is-online');
+              statusText.textContent = 'UPLINK RESTORED · 連線已恢復';
+              probeStatusEl.textContent = 'ONLINE (200 OK) / 已上線';
+              probeStatusEl.classList.remove('magenta');
+              countdownEl.textContent = 'Reloading...';
+              probeBar.style.width = '100%';
+
+              window.setTimeout(function () {
+                if (window.location.pathname === '/offline.html') {
+                  window.location.href = '/play/';
+                } else {
+                  window.location.reload();
+                }
+              }, 600);
+              return;
+            }
+            probeStatusEl.textContent = 'Offline (HTTP ' + (response ? response.status : 'ERR') + ') / 離線';
+          })
+          .catch(function () {
+            if (timeoutId !== null) {
+              window.clearTimeout(timeoutId);
+            }
+            probeMeta.textContent = 'Attempts: ' + attempts + ' · Last check: ' + formatClock(new Date());
+            probeStatusEl.textContent = 'Offline / 伺服器無回應';
+          })
+          .finally(function () {
+            probing = false;
+            remainingSec = PROBE_INTERVAL_SEC;
+          });
+      }
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          remainingSec = PROBE_INTERVAL_SEC;
+          probeHealth();
+        });
+      }
+
+      window.addEventListener('online', function () {
+        probeHealth();
+      });
+
+      window.setInterval(function () {
+        if (probing) {
+          return;
+        }
+        remainingSec -= 1;
+        if (remainingSec <= 0) {
+          probeBar.style.width = '100%';
+          countdownEl.textContent = '0s';
+          probeHealth();
+        } else {
+          countdownEl.textContent = remainingSec + 's';
+          var pct = Math.round(((PROBE_INTERVAL_SEC - remainingSec) / PROBE_INTERVAL_SEC) * 100);
+          probeBar.style.width = pct + '%';
+        }
+      }, 1000);
+
+      // Initial connectivity probe on screen load
+      probeHealth();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#5eead4" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/static/icon_neon_v5.svg" type="image/svg+xml" />
+  <meta name="description" content="GTA Neon City V5: MEGAWORLD — Living World Citizen Web Portal (/world/): Live 12x 6-City World Clock, Citizen Passport (Age 1-500), 6-City Politics, 30-Sector Syndicate Turf Map, P2P Auction House &amp; Crafting, The Neon Chronicle, and Live NPC Pulse." />
+  <title>GTA NEON CITY V5 — Living World Citizen Portal (/world/)</title>
+  <style>
+    /* ========================================================================
+       GTA NEON CITY V5: MEGAWORLD — Living World Citizen Web Portal (/world/)
+       Zero External CDN Dependencies · Self-Contained Cyberpunk Glass CSS3
+       Palette: #0b0f1a dark glass · #5eead4 neon cyan · #ff4fb8 magenta · #f5c46b amber
+       Responsive: Mobile 1-col · iPad 2-col · Desktop 3-col · Touch >= 44px
+       ======================================================================== */
+    :root {
+      --bg-void: #0b0f1a;
+      --bg-deep: #0e1425;
+      --bg-panel: rgba(15, 21, 37, 0.84);
+      --bg-panel-solid: #11182c;
+      --bg-card: rgba(19, 27, 48, 0.78);
+      --bg-card-hover: rgba(25, 36, 62, 0.9);
+      --bg-input: rgba(8, 12, 22, 0.92);
+
+      --cyan: #5eead4;
+      --cyan-bright: #99f6e4;
+      --cyan-soft: rgba(94, 234, 212, 0.14);
+      --magenta: #ff4fb8;
+      --magenta-soft: rgba(255, 79, 184, 0.15);
+      --amber: #f5c46b;
+      --amber-soft: rgba(245, 196, 107, 0.15);
+      --green: #34d399;
+      --violet: #a78bfa;
+      --danger: #fb7185;
+
+      --text-primary: #f1f6ff;
+      --text-secondary: #aec0dd;
+      --text-muted: #7c91b5;
+
+      --border-subtle: rgba(148, 173, 214, 0.2);
+      --border-cyan: rgba(94, 234, 212, 0.46);
+      --border-magenta: rgba(255, 79, 184, 0.48);
+      --border-amber: rgba(245, 196, 107, 0.5);
+      --border-green: rgba(52, 211, 153, 0.46);
+      --border-danger: rgba(251, 113, 133, 0.5);
+
+      --shadow-panel: 0 18px 46px rgba(0, 0, 0, 0.52);
+      --shadow-cyan: 0 0 26px rgba(94, 234, 212, 0.24);
+      --shadow-magenta: 0 0 26px rgba(255, 79, 184, 0.24);
+      --shadow-amber: 0 0 26px rgba(245, 196, 107, 0.24);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --font-display: "Bahnschrift", "Segoe UI Variable Display", "DIN Alternate", "PingFang TC", "Microsoft JhengHei UI", system-ui, -apple-system, sans-serif;
+      --font-body: "Segoe UI Variable", "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, ui-monospace, monospace;
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 72px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: var(--bg-void);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(94, 234, 212, 0.11), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(255, 79, 184, 0.1), transparent 38%),
+        radial-gradient(circle at 52% 92%, rgba(245, 196, 107, 0.07), transparent 44%);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding:
+        var(--safe-top)
+        var(--safe-right)
+        calc(28px + var(--safe-bottom))
+        var(--safe-left);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(11, 15, 26, 0.72); }
+    ::-webkit-scrollbar-thumb { background: rgba(94, 234, 212, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(94, 234, 212, 0.56); }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      z-index: 3000;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--cyan);
+      color: #061318;
+      font-weight: 800;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .container {
+      width: min(1380px, calc(100% - 28px));
+      margin-inline: auto;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .accent-cyan { color: var(--cyan); }
+    .accent-magenta { color: var(--magenta); }
+    .accent-amber { color: var(--amber); }
+    .accent-green { color: var(--green); }
+    .accent-violet { color: var(--violet); }
+    .accent-danger { color: var(--danger); }
+
+    /* ========================================================================
+       BUTTONS & INPUTS (ALL TOUCH TARGETS >= 44px)
+       ======================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 29, 52, 0.88);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      user-select: none;
+      transition: transform 0.16s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--cyan);
+      background: rgba(28, 41, 72, 0.96);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-cyan {
+      border-color: var(--border-cyan);
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.24), rgba(45, 212, 191, 0.14));
+      color: #e6fffa;
+    }
+    .btn-cyan:hover:not(:disabled) {
+      border-color: var(--cyan);
+      box-shadow: var(--shadow-cyan);
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #5eead4 0%, #2dd4bf 55%, #38bdf8 100%);
+      color: #06131a;
+      font-weight: 900;
+      box-shadow: 0 8px 26px rgba(94, 234, 212, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 32px rgba(94, 234, 212, 0.48);
+    }
+
+    .btn-magenta {
+      border-color: var(--border-magenta);
+      background: linear-gradient(135deg, rgba(255, 79, 184, 0.24), rgba(167, 139, 250, 0.2));
+      color: #ffe4f5;
+    }
+    .btn-magenta:hover:not(:disabled) {
+      border-color: var(--magenta);
+      box-shadow: var(--shadow-magenta);
+    }
+
+    .btn-amber {
+      border-color: var(--border-amber);
+      background: linear-gradient(135deg, rgba(245, 196, 107, 0.24), rgba(245, 158, 11, 0.16));
+      color: #fff5db;
+    }
+    .btn-amber:hover:not(:disabled) {
+      border-color: var(--amber);
+      box-shadow: var(--shadow-amber);
+    }
+
+    .btn-danger {
+      border-color: var(--border-danger);
+      background: rgba(251, 113, 133, 0.15);
+      color: #ffe0e6;
+    }
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: rgba(251, 113, 133, 0.26);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.08);
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+    }
+
+    .btn-block { width: 100%; }
+
+    .btn-enter-game {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 13px 24px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      background: linear-gradient(135deg, #5eead4 0%, #ff4fb8 54%, #f5c46b 100%);
+      color: #090d18;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow:
+        0 0 28px rgba(94, 234, 212, 0.38),
+        0 0 42px rgba(255, 79, 184, 0.28),
+        0 12px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .btn-enter-game:hover {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.06);
+      box-shadow:
+        0 0 36px rgba(94, 234, 212, 0.56),
+        0 0 54px rgba(255, 79, 184, 0.4),
+        0 16px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-enter-game:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input::placeholder { color: var(--text-muted); }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.18);
+    }
+
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* ========================================================================
+       STICKY TOP HEADER & NAVIGATION (7 V5 PLATFORM PORTAL LINKS)
+       ======================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      min-height: var(--header-h);
+      background: rgba(11, 15, 26, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .nav-inner {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.22), rgba(255, 79, 184, 0.22));
+      border: 1px solid var(--border-cyan);
+      box-shadow: 0 0 18px rgba(94, 234, 212, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .main-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--cyan);
+      background: rgba(94, 234, 212, 0.1);
+    }
+
+    .main-nav a.is-current {
+      color: var(--cyan);
+      background: rgba(94, 234, 212, 0.15);
+      border-color: var(--border-cyan);
+      box-shadow: 0 0 16px rgba(94, 234, 212, 0.16);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stream-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 26, 0.9);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .stream-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+      flex-shrink: 0;
+    }
+
+    .stream-pill.is-live {
+      border-color: var(--border-cyan);
+      background: rgba(94, 234, 212, 0.12);
+      color: var(--cyan-bright);
+    }
+    .stream-pill.is-live .stream-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: pulseBeat 1.8s infinite;
+    }
+
+    .stream-pill.is-polling {
+      border-color: var(--border-green);
+      background: rgba(52, 211, 153, 0.12);
+      color: #a7f3d0;
+    }
+    .stream-pill.is-polling .stream-dot {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .stream-pill.is-offline {
+      border-color: var(--border-amber);
+      background: rgba(245, 196, 107, 0.14);
+      color: #fde8ba;
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .btn-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-cyan);
+      background: rgba(94, 234, 212, 0.09);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-lang:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--shadow-cyan);
+    }
+
+    .lang-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .lang-pill.active {
+      background: var(--cyan);
+      color: #06131a;
+    }
+    .lang-sep { color: var(--text-muted); }
+
+    .btn-mobile-menu {
+      display: none;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(20, 29, 52, 0.88);
+    }
+
+    .mobile-nav-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 14px 16px;
+      background: rgba(11, 15, 26, 0.98);
+      border-bottom: 1px solid var(--border-cyan);
+    }
+    .mobile-nav-panel a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(19, 27, 48, 0.75);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .mobile-nav-panel a.is-current {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(94, 234, 212, 0.14);
+    }
+
+    /* ========================================================================
+       PAGE SHELL & GLASS PANELS
+       ======================================================================== */
+    .portal-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-top: 18px;
+    }
+
+    .glass-panel {
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-panel);
+    }
+
+    .offline-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(245, 196, 107, 0.16), rgba(255, 79, 184, 0.12));
+      border: 1px solid var(--border-amber);
+      color: #fff2d1;
+      font-size: 0.86rem;
+    }
+
+    /* ========================================================================
+       HERO: LIVE 6-CITY WORLD CLOCK & STATUS
+       ======================================================================== */
+    .world-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 24px 20px;
+      border: 1.5px solid var(--border-cyan);
+      background:
+        linear-gradient(128deg, rgba(11, 15, 26, 0.94) 0%, rgba(19, 23, 52, 0.9) 52%, rgba(44, 17, 48, 0.88) 100%);
+      transition: background 0.7s ease;
+    }
+
+    .world-hero.phase-dawn {
+      background: linear-gradient(128deg, rgba(24, 20, 56, 0.94) 0%, rgba(79, 34, 72, 0.9) 52%, rgba(154, 84, 52, 0.84) 100%);
+    }
+    .world-hero.phase-day {
+      background: linear-gradient(128deg, rgba(11, 24, 48, 0.94) 0%, rgba(18, 54, 78, 0.88) 54%, rgba(30, 80, 92, 0.84) 100%);
+    }
+    .world-hero.phase-dusk {
+      background: linear-gradient(128deg, rgba(22, 16, 48, 0.94) 0%, rgba(92, 24, 72, 0.88) 52%, rgba(154, 78, 36, 0.84) 100%);
+    }
+    .world-hero.phase-midnight {
+      background: linear-gradient(128deg, rgba(11, 15, 26, 0.96) 0%, rgba(17, 22, 46, 0.94) 54%, rgba(38, 15, 44, 0.92) 100%);
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(94, 234, 212, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(94, 234, 212, 0.055) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .clock-cluster {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .phase-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(11, 15, 26, 0.65);
+      border: 1px solid rgba(94, 234, 212, 0.36);
+      box-shadow: inset 0 0 22px rgba(94, 234, 212, 0.14);
+      flex-shrink: 0;
+    }
+
+    .clock-readout-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .clock-eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(94, 234, 212, 0.16);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-bright);
+    }
+
+    .season-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(245, 196, 107, 0.16);
+      border: 1px solid var(--border-amber);
+      color: var(--amber);
+    }
+
+    .scale-explainer {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 79, 184, 0.15);
+      border: 1px solid var(--border-magenta);
+      color: #ffd3ee;
+    }
+
+    .clock-digits-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .clock-hhmm {
+      font-family: var(--font-mono);
+      font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(94, 234, 212, 0.45);
+    }
+
+    .clock-calendar-text {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.9vw, 1.24rem);
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .hero-cta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .hero-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .hero-stat-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.68);
+      border: 1px solid rgba(148, 173, 214, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .day-cycle-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        #0b0f1a 0%,
+        #1e1b4b 18%,
+        #ff4fb8 26%,
+        #5eead4 42%,
+        #38bdf8 56%,
+        #f5c46b 73%,
+        #c026d3 84%,
+        #0b0f1a 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .day-cycle-marker {
+      position: absolute;
+      top: 50%;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+      transform: translate(-50%, -50%);
+      transition: left 0.45s linear;
+    }
+
+    .world-event-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 15px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, rgba(255, 79, 184, 0.17) 0%, rgba(245, 196, 107, 0.14) 55%, rgba(94, 234, 212, 0.12) 100%);
+      border: 1px solid var(--border-amber);
+    }
+
+    .event-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .event-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--amber);
+      color: #161005;
+    }
+
+    .event-title {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .event-desc {
+      font-size: 0.85rem;
+      color: #f3e4c3;
+    }
+
+    /* 6-City Weather Strip */
+    .weather-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .weather-card {
+      padding: 10px 11px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.72);
+      border: 1px solid rgba(148, 173, 214, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .weather-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    .weather-city-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .city-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    .weather-cond {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .weather-meta {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    /* ========================================================================
+       CITIZEN PASSPORT & FREE ACCOUNT BAR
+       ======================================================================== */
+    .passport-bar {
+      padding: 16px 20px;
+      border-color: rgba(255, 79, 184, 0.34);
+      display: grid;
+      grid-template-columns: minmax(220px, 1.05fr) minmax(240px, 1.25fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .passport-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .passport-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #0b0f1a;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      box-shadow: 0 0 20px rgba(94, 234, 212, 0.28);
+      flex-shrink: 0;
+    }
+
+    .passport-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .passport-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .passport-username {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .badge-cyan {
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-bright);
+    }
+
+    .badge-magenta {
+      background: var(--magenta-soft);
+      border: 1px solid var(--border-magenta);
+      color: #ffd3ee;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--border-amber);
+      color: var(--amber);
+    }
+
+    .badge-green {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--border-green);
+      color: #a7f3d0;
+    }
+
+    .badge-violet {
+      background: rgba(167, 139, 250, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #e9d5ff;
+    }
+
+    .badge-muted {
+      background: rgba(148, 173, 214, 0.12);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .passport-vitals {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .passport-vitals-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .age-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(8, 12, 22, 0.9);
+      border: 1px solid rgba(148, 173, 214, 0.22);
+      overflow: hidden;
+    }
+
+    .age-fill {
+      height: 100%;
+      width: 5%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #5eead4 30%, #ff4fb8 70%, #f5c46b 100%);
+      transition: width 0.35s var(--ease-spring);
+    }
+
+    .age-cap-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .age-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .passport-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ========================================================================
+       5 INTERACTIVE SOCIETY TABS
+       ======================================================================== */
+    .society-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .society-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .society-tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: all 0.18s var(--ease-spring);
+    }
+
+    .society-tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(94, 234, 212, 0.08);
+      border-color: rgba(94, 234, 212, 0.22);
+    }
+
+    .society-tab-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.2), rgba(255, 79, 184, 0.2));
+      border-color: var(--border-cyan);
+      box-shadow: 0 0 22px rgba(94, 234, 212, 0.2);
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 173, 214, 0.16);
+    }
+
+    .panel-eyebrow {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .panel-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive 3-Col Desktop / 2-Col iPad / 1-Col Mobile Grid */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.18s ease, transform 0.18s var(--ease-spring), background-color 0.18s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--border-cyan);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-accent-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--card-accent, var(--cyan)), transparent 88%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .kv-tile {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(11, 15, 26, 0.72);
+      border: 1px solid rgba(148, 173, 214, 0.15);
+    }
+
+    .kv-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .kv-val {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* Inline Form Boxes & Filters */
+    .form-bar {
+      padding: 15px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 15, 26, 0.72);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 26, 0.78);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .chip-btn:hover {
+      border-color: var(--cyan);
+      color: var(--text-primary);
+    }
+    .chip-btn.active {
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.16);
+      color: var(--cyan-bright);
+      box-shadow: 0 0 14px rgba(94, 234, 212, 0.18);
+    }
+
+    /* Politics Candidates */
+    .candidate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .candidate-row {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(11, 15, 26, 0.75);
+      border: 1px solid rgba(148, 173, 214, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .candidate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vote-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .vote-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      transition: width 0.3s ease;
+    }
+
+    /* Syndicate 30-Sector Turf Map */
+    .turf-city-block {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 15, 26, 0.7);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .turf-city-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .turf-5-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sector-tile {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(18, 26, 46, 0.85);
+      border: 1.5px solid rgba(148, 173, 214, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .sector-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .sector-meter-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .sector-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Market & Crafting */
+    .inventory-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.72);
+      border: 1px solid rgba(148, 173, 214, 0.18);
+      align-items: center;
+    }
+
+    .ingredient-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ingredient-pill {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: rgba(11, 15, 26, 0.82);
+    }
+
+    .ingredient-pill.has-enough {
+      border-color: var(--border-green);
+      color: #a7f3d0;
+    }
+
+    .ingredient-pill.missing {
+      border-color: var(--border-amber);
+      color: #fde68a;
+    }
+
+    /* The Neon Chronicle Newspaper Broadsheet */
+    .chronicle-masthead {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(11, 15, 26, 0.92), rgba(26, 20, 44, 0.88));
+      border: 1px solid var(--border-amber);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chronicle-paper-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #f5c46b 0%, #ffffff 50%, #5eead4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .chronicle-lead-card {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(19, 27, 48, 0.9), rgba(28, 17, 42, 0.86));
+      border: 1.5px solid var(--border-magenta);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chronicle-lead-headline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+      font-weight: 900;
+      line-height: 1.22;
+      color: #ffffff;
+    }
+
+    .chronicle-body {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* Live World Feed & 12 NPC Citizen Schedules */
+    .events-feed {
+      max-height: 400px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-right: 4px;
+    }
+
+    .event-feed-item {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid rgba(148, 173, 214, 0.18);
+      border-left: 3px solid var(--cyan);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .npc-schedule-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .npc-slot {
+      padding: 5px 6px;
+      border-radius: 7px;
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid rgba(148, 173, 214, 0.14);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .npc-slot.is-now {
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.16);
+      color: var(--cyan-bright);
+      font-weight: 800;
+    }
+
+    /* ========================================================================
+       MODALS & TOASTS
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1400;
+      background: rgba(5, 8, 16, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      width: min(560px, 100%);
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: #0f1628;
+      border: 1.5px solid var(--border-cyan);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), var(--shadow-cyan);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 173, 214, 0.18);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(8, 12, 22, 0.85);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-tab-btn {
+      min-height: 44px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .modal-tab-btn.active {
+      border-color: var(--border-cyan);
+      background: rgba(94, 234, 212, 0.16);
+      color: #ffffff;
+    }
+
+    .form-feedback {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .form-feedback.error {
+      background: rgba(251, 113, 133, 0.16);
+      border: 1px solid var(--border-danger);
+      color: #ffdce3;
+    }
+
+    .form-feedback.ok {
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid var(--border-green);
+      color: #ccfbf1;
+    }
+
+    .clinic-tier-row {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .clinic-tier-row.is-current {
+      border-color: var(--cyan);
+      background: rgba(94, 234, 212, 0.12);
+    }
+
+    .clinic-tier-row.is-next {
+      border-color: var(--amber);
+      background: rgba(245, 196, 107, 0.1);
+    }
+
+    .toast-stack {
+      position: fixed;
+      right: calc(16px + var(--safe-right));
+      bottom: calc(16px + var(--safe-bottom));
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(380px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast-item {
+      padding: 11px 15px;
+      border-radius: 12px;
+      background: rgba(11, 15, 26, 0.96);
+      border: 1px solid var(--cyan);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      animation: toastSlide 0.2s ease-out;
+    }
+    .toast-item.toast-amber { border-color: var(--amber); color: #fff3d6; }
+    .toast-item.toast-magenta { border-color: var(--magenta); color: #ffe0f3; }
+    .toast-item.toast-danger { border-color: var(--danger); color: #ffdbe3; }
+    .toast-item.toast-green { border-color: var(--green); color: #d1fae5; }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    .portal-footer {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(11, 15, 26, 0.78);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ========================================================================
+       RESPONSIVE BREAKPOINTS: Desktop (3-col) -> iPad (2-col) -> Mobile (1-col)
+       ======================================================================== */
+    @media (max-width: 1179px) {
+      .cards-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .turf-5-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .weather-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .passport-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .passport-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+      .form-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .main-nav {
+        display: none;
+      }
+      .btn-mobile-menu {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .container {
+        width: calc(100% - 18px);
+      }
+      .world-hero {
+        padding: 16px 14px;
+      }
+      .hero-top-grid,
+      .cards-grid-3,
+      .cards-grid-2,
+      .turf-5-grid,
+      .passport-bar,
+      .form-grid-4,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .weather-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-metrics-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .section-card {
+        padding: 14px;
+      }
+      .stream-pill .stream-extra {
+        display: none;
+      }
+      .npc-schedule-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to Living World Portal</a>
+
+  <!-- ======================================================================
+       TOP NAVIGATION BAR (ALL 7 V5 PORTALS + EN/繁體中文 TOGGLE)
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/world/" aria-label="GTA Neon City V5 Living World Citizen Portal">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+            <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="#5eead4" stroke-width="2" fill="rgba(94,234,212,0.14)"></polygon>
+            <polygon points="18,8 27,13 27,23 18,28 9,23 9,13" stroke="#ff4fb8" stroke-width="1.6" fill="rgba(255,79,184,0.14)"></polygon>
+            <circle cx="18" cy="18" r="3" fill="#f5c46b"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">GTA NEON CITY <span class="accent-cyan">V5</span></span>
+          <span class="brand-sub" data-i18n="brandSub">LIVING WORLD PORTAL</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="V5 Platform Navigation">
+        <a href="/" data-i18n="navStore">Store</a>
+        <a href="/play/" data-i18n="navPlay">6-City Game</a>
+        <a href="/world/" class="is-current" aria-current="page" data-i18n="navWorld">Living World</a>
+        <a href="/hub/" data-i18n="navHub">Citizen Hub</a>
+        <a href="/mmo/" data-i18n="navMmo">MMO Hub</a>
+        <a href="/wiki/" data-i18n="navWiki">Wiki</a>
+        <a href="/legal/" data-i18n="navLegal">Legal</a>
+        
+      </nav>
+
+      <div class="nav-actions">
+        <div class="stream-pill is-offline" id="stream-status-pill" aria-live="polite">
+          <span class="stream-dot" id="stream-status-dot"></span>
+          <span id="stream-status-text">CONNECTING</span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-lang-toggle"
+          class="btn-lang"
+          aria-label="Switch language between English and Traditional Chinese"
+          aria-pressed="false"
+        >
+          <span class="lang-pill active" id="lang-pill-en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-pill" id="lang-pill-zh">繁體中文</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-mobile-menu"
+          class="btn-mobile-menu"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-panel" id="mobile-nav-panel" hidden>
+      <a href="/" data-i18n="navStore">Store</a>
+      <a href="/play/" data-i18n="navPlay">6-City Game</a>
+      <a href="/world/" class="is-current" aria-current="page" data-i18n="navWorld">Living World</a>
+      <a href="/hub/" data-i18n="navHub">Citizen Hub</a>
+      <a href="/mmo/" data-i18n="navMmo">MMO Hub</a>
+      <a href="/wiki/" data-i18n="navWiki">Wiki</a>
+      <a href="/legal/" data-i18n="navLegal">Legal</a>
+      
+    </div>
+  </header>
+
+  <main id="main-content" class="container portal-main">
+    <!-- Offline / Preview Fallback Banner -->
+    <div class="offline-banner" id="offline-banner" role="status" hidden>
+      <span id="offline-banner-text" data-i18n="offlineBannerMsg">
+        OFFLINE DEMO PREVIEW — API unreachable; running full local 6-city simulation. All 5 society tabs remain interactive.
+      </span>
+      <button type="button" class="btn btn-amber" id="btn-retry-api" data-i18n="retryApiBtn">Reconnect Live API</button>
+    </div>
+
+    <!-- ====================================================================
+         LIVE 6-CITY WORLD CLOCK & STATUS HERO
+         ==================================================================== -->
+    <section class="glass-panel world-hero phase-midnight" id="world-hero" aria-label="Live 6-City World Clock and Status">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-top-grid">
+          <div class="clock-cluster">
+            <div class="phase-orb" id="clock-phase-orb" aria-hidden="true">
+              <svg id="clock-orb-svg" viewBox="0 0 42 42" width="38" height="38" fill="none">
+                <circle cx="21" cy="21" r="13" fill="rgba(94,234,212,0.18)" stroke="#5eead4" stroke-width="1.6"></circle>
+                <circle cx="21" cy="21" r="7" fill="#f5c46b"></circle>
+              </svg>
+            </div>
+            <div class="clock-readout-block">
+              <div class="clock-eyebrow-row">
+                <span class="phase-badge" id="clock-phase-badge">MIDNIGHT</span>
+                <span class="season-badge" id="clock-season-badge">SPRING</span>
+                <span class="scale-explainer" id="clock-scale-explainer" data-i18n="clockScaleExplainer">
+                  12× Persistent Clock · 1 real hr = 12 game hrs
+                </span>
+              </div>
+              <div class="clock-digits-row">
+                <span class="clock-hhmm" id="clock-time">21:30</span>
+                <span class="clock-calendar-text" id="clock-calendar">Year 2077 · Spring · Day 1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cta-col">
+            <div class="hero-metrics-row">
+              <div class="hero-stat-box">
+                <span class="hero-stat-lbl" data-i18n="onlineCitizensLbl">ONLINE CITIZENS</span>
+                <span class="hero-stat-val accent-cyan" id="hero-online-count">0</span>
+              </div>
+              <div class="hero-stat-box">
+                <span class="hero-stat-lbl" data-i18n="activeNpcsLbl">ACTIVE NPCS</span>
+                <span class="hero-stat-val accent-magenta" id="hero-npc-count">12</span>
+              </div>
+              <div class="hero-stat-box">
+                <span class="hero-stat-lbl" data-i18n="registeredIdsLbl">CITIZENS REG</span>
+                <span class="hero-stat-val accent-amber" id="hero-accounts-count">0</span>
+              </div>
+            </div>
+
+            <a href="/play/" class="btn-enter-game" id="btn-enter-game" data-i18n="enterGameCta">
+              &#9654; ENTER 6-CITY GAME (/play/)
+            </a>
+          </div>
+        </div>
+
+        <div class="day-cycle-track" id="hero-day-track" title="24h Persistent World Day/Night Cycle">
+          <div class="day-cycle-marker" id="hero-day-marker" style="left: 88%;"></div>
+        </div>
+
+        <!-- Active World Event Banner -->
+        <div class="world-event-banner" id="world-event-banner" role="region" aria-label="Active World Event">
+          <div class="event-banner-left">
+            <span class="event-tag" data-i18n="worldEventTag">WORLD EVENT</span>
+            <strong class="event-title" id="world-event-title">Midnight Street Prix</strong>
+            <span class="event-desc" id="world-event-desc">Double street-race payouts across Neon Downtown &amp; Oasis Casino.</span>
+          </div>
+          <span class="badge badge-cyan" id="world-event-city">6-City Megalopolis</span>
+        </div>
+
+        <!-- 6-City Weather Strip -->
+        <div class="weather-strip" id="weather-strip" aria-label="6-City Weather Strip"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CITIZEN PASSPORT & FREE ACCOUNT BAR
+         ==================================================================== -->
+    <section class="glass-panel passport-bar" id="citizen-passport" aria-label="Citizen Passport and Free Account Bar">
+      <div class="passport-identity">
+        <div class="passport-avatar" id="passport-avatar">NC</div>
+        <div class="passport-name-wrap">
+          <div class="passport-name-row">
+            <span class="passport-username" id="passport-username">Guest Citizen</span>
+            <span class="badge badge-magenta" id="passport-era-badge">Prime Adult</span>
+            <span class="badge badge-violet" id="passport-gen-badge">GEN 1</span>
+          </div>
+          <div class="passport-name-row">
+            <span class="badge badge-cyan" id="passport-city-badge">Neon Downtown</span>
+            <span class="badge badge-amber" id="passport-cash-badge">5,000 NC</span>
+            <span class="badge badge-muted" id="passport-clinic-badge">Clinic T0/5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="passport-vitals">
+        <div class="passport-vitals-top">
+          <strong id="passport-age-label">Age 24 / 500</strong>
+          <span class="mono accent-amber" id="passport-cap-label">Lifespan Cap: 60</span>
+        </div>
+        <div class="age-track" title="Citizen Lifespan Progress (Age 1 to Age 500)">
+          <div class="age-fill" id="passport-age-fill" style="width: 4.8%;"></div>
+          <div class="age-cap-tick" id="passport-cap-tick" style="left: 12%;"></div>
+        </div>
+        <div class="age-ticks">
+          <span>1</span>
+          <span>18</span>
+          <span>61</span>
+          <span>151</span>
+          <span>351</span>
+          <span class="accent-amber">500 &#9733;</span>
+        </div>
+      </div>
+
+      <div class="passport-actions">
+        <button type="button" class="btn btn-amber" id="btn-longevity-quick" data-i18n="longevityClinicBtn">
+          &#9877; Longevity Clinic
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-open-register" data-i18n="registerBtn">
+          Free Register
+        </button>
+        <button type="button" class="btn btn-cyan" id="btn-open-login" data-i18n="loginBtn">
+          Login
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-logout" hidden data-i18n="logoutBtn">
+          Logout
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5 INTERACTIVE SOCIETY TABS
+         ==================================================================== -->
+    <section class="society-shell" aria-label="Living World Society Systems">
+      <div class="society-tabs-bar" id="society-tablist" role="tablist" aria-label="Society Tabs">
+        <button type="button" class="society-tab-btn active" role="tab" id="tab-btn-politics" aria-selected="true" aria-controls="panel-politics" data-tab="politics">
+          <span aria-hidden="true">&#127963;</span>
+          <span data-i18n="tabPolitics">6-City Politics &amp; Elections</span>
+        </button>
+        <button type="button" class="society-tab-btn" role="tab" id="tab-btn-syndicates" aria-selected="false" aria-controls="panel-syndicates" data-tab="syndicates">
+          <span aria-hidden="true">&#9876;</span>
+          <span data-i18n="tabSyndicates">Syndicate Turf Map</span>
+        </button>
+        <button type="button" class="society-tab-btn" role="tab" id="tab-btn-market" aria-selected="false" aria-controls="panel-market" data-tab="market">
+          <span aria-hidden="true">&#128177;</span>
+          <span data-i18n="tabMarket">P2P Auction House &amp; Crafting</span>
+        </button>
+        <button type="button" class="society-tab-btn" role="tab" id="tab-btn-chronicle" aria-selected="false" aria-controls="panel-chronicle" data-tab="chronicle">
+          <span aria-hidden="true">&#128240;</span>
+          <span data-i18n="tabChronicle">The Neon Chronicle</span>
+        </button>
+        <button type="button" class="society-tab-btn" role="tab" id="tab-btn-pulse" aria-selected="false" aria-controls="panel-pulse" data-tab="pulse">
+          <span aria-hidden="true">&#128225;</span>
+          <span data-i18n="tabPulse">Live World Feed &amp; NPC Pulse</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: 6-CITY POLITICS & ELECTIONS -->
+      <section class="tab-panel" id="panel-politics" role="tabpanel" aria-labelledby="tab-btn-politics">
+        <div class="glass-panel section-card">
+          <div class="panel-head">
+            <div>
+              <span class="panel-eyebrow" data-i18n="politicsEyebrow">DEMOCRATIC 6-CITY GOVERNANCE · 7-DAY CYCLE</span>
+              <h2 class="panel-title" data-i18n="politicsTitle">6-City Politics, District Laws &amp; Mayoral Elections</h2>
+              <p class="panel-sub" data-i18n="politicsSub">
+                Inspect sitting Mayors, bounded tax rates (5%–25%), +15% city infrastructure buffs, register as a candidate (Age &ge; 21), and cast 1-click ballots.
+              </p>
+            </div>
+            <span class="badge badge-cyan" id="politics-cycle-badge">Cycle #1 · 14 Real Hrs</span>
+          </div>
+
+          <form class="form-bar" id="politics-register-form" novalidate>
+            <div class="card-top">
+              <strong data-i18n="runMayorTitle">Register as Mayoral Candidate (Age &ge; 21 · 5,000 NC Deposit)</strong>
+              <span class="badge badge-amber" id="politics-age-eligibility">Age Check</span>
+            </div>
+            <div class="form-grid-4">
+              <div class="field-group">
+                <label class="field-label" for="pol-city-select" data-i18n="cityLbl">City</label>
+                <select id="pol-city-select" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pol-slogan-input" data-i18n="sloganLbl">Campaign Slogan</label>
+                <input type="text" id="pol-slogan-input" class="input" maxlength="96" placeholder="Lower taxes, faster streets!" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="pol-platform-select" data-i18n="infraFocusLbl">Proposed Infra Buff</label>
+                <select id="pol-platform-select" class="select">
+                  <option value="business">Business (+15% Revenue)</option>
+                  <option value="racing">Racing (+15% Race Payouts)</option>
+                  <option value="longevity">Longevity (+15% Bio-Vitality)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-pol-register" data-i18n="registerCandidateBtn">
+                Register Candidate
+              </button>
+            </div>
+          </form>
+
+          <div class="cards-grid-3" id="politics-cities-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SYNDICATE TURF MAP -->
+      <section class="tab-panel" id="panel-syndicates" role="tabpanel" aria-labelledby="tab-btn-syndicates" hidden>
+        <div class="glass-panel section-card">
+          <div class="panel-head">
+            <div>
+              <span class="panel-eyebrow" data-i18n="syndicatesEyebrow">6 CITIES × 5 SECTORS = 30 CONTROLLABLE TURF ZONES</span>
+              <h2 class="panel-title" data-i18n="syndicatesTitle">Syndicate Turf Map &amp; Clan Operations</h2>
+              <p class="panel-sub" data-i18n="syndicatesSub">
+                Form a Syndicate (2–5 char tag), recruit up to 20 members, and contest any of the 30 city sectors for hourly treasury tribute.
+              </p>
+            </div>
+            <span class="badge badge-magenta" id="syndicate-membership-badge">Independent Citizen</span>
+          </div>
+
+          <div class="cards-grid-2">
+            <!-- Create Syndicate Form -->
+            <form class="form-bar" id="syndicate-create-form" novalidate>
+              <strong data-i18n="createSyndicateTitle">Create New Syndicate</strong>
+              <div class="form-grid-3">
+                <div class="field-group">
+                  <label class="field-label" for="syn-tag-input" data-i18n="synTagLbl">Tag (2–5 chars)</label>
+                  <input type="text" id="syn-tag-input" class="input mono" maxlength="5" placeholder="APEX" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="syn-name-input" data-i18n="synNameLbl">Syndicate Name</label>
+                  <input type="text" id="syn-name-input" class="input" maxlength="36" placeholder="Neon Apex Collective" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="syn-color-select" data-i18n="synColorLbl">Banner Color</label>
+                  <select id="syn-color-select" class="select">
+                    <option value="#5eead4">Neon Cyan (#5eead4)</option>
+                    <option value="#ff4fb8">Cyber Magenta (#ff4fb8)</option>
+                    <option value="#f5c46b">Solar Amber (#f5c46b)</option>
+                    <option value="#a78bfa">Void Violet (#a78bfa)</option>
+                    <option value="#34d399">Bio Emerald (#34d399)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid-3">
+                <div class="field-group" style="grid-column: span 2;">
+                  <label class="field-label" for="syn-motto-input" data-i18n="synMottoLbl">Syndicate Motto</label>
+                  <input type="text" id="syn-motto-input" class="input" maxlength="100" placeholder="Own the skyline across all 6 cities." />
+                </div>
+                <button type="submit" class="btn btn-magenta" id="btn-syn-create" data-i18n="createSyndicateBtn">
+                  Create Syndicate
+                </button>
+              </div>
+            </form>
+
+            <!-- Active Syndicates Roster / Join -->
+            <div class="form-bar">
+              <div class="card-top">
+                <strong data-i18n="activeSyndicatesTitle">Active Syndicates (1-Click Join)</strong>
+                <span class="badge badge-cyan" id="syndicates-count-badge">0 Syndicates</span>
+              </div>
+              <div class="cards-grid-2" id="syndicates-roster-grid"></div>
+            </div>
+          </div>
+
+          <div class="filter-strip" id="turf-city-filters" role="group" aria-label="Filter 30 sectors by city"></div>
+
+          <!-- 30-Sector Territory Grid -->
+          <div id="turf-map-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: P2P AUCTION HOUSE & CRAFTING -->
+      <section class="tab-panel" id="panel-market" role="tabpanel" aria-labelledby="tab-btn-market" hidden>
+        <div class="glass-panel section-card">
+          <div class="panel-head">
+            <div>
+              <span class="panel-eyebrow" data-i18n="marketEyebrow">ESCROW-SAFE VIRTUAL ECONOMY · 5% CITY TAX SINK</span>
+              <h2 class="panel-title" data-i18n="marketTitle">P2P Auction House &amp; Cyber-Gear Crafting</h2>
+              <p class="panel-sub" data-i18n="marketSub">
+                100% Virtual Neon Credits (NC) only — zero fiat or RMT. Filter escrow listings for 1-click buyout or craft mythic gear from scavenged data shards.
+              </p>
+            </div>
+            <span class="badge badge-green" data-i18n="escrowVerifiedBadge">Escrow Protected · Virtual NC Only</span>
+          </div>
+
+          <div class="inventory-strip" id="market-inventory-strip" aria-label="Citizen Crafting Inventory"></div>
+
+          <div class="form-bar">
+            <div class="form-grid-4">
+              <div class="field-group">
+                <label class="field-label" for="market-search-input" data-i18n="searchItemsLbl">Search Listings</label>
+                <input type="search" id="market-search-input" class="input" placeholder="Serum, Hover-Bike, Shard..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="market-category-select" data-i18n="categoryLbl">Category</label>
+                <select id="market-category-select" class="select">
+                  <option value="all">All Categories</option>
+                  <option value="cyber_implant">Cyber-Implants</option>
+                  <option value="vehicle_blueprint">Vehicle Blueprints</option>
+                  <option value="rare_collectible">Rare Collectibles &amp; Shards</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="market-rarity-select" data-i18n="rarityLbl">Rarity</label>
+                <select id="market-rarity-select" class="select">
+                  <option value="all">All Rarities</option>
+                  <option value="common">Common</option>
+                  <option value="uncommon">Uncommon</option>
+                  <option value="rare">Rare</option>
+                  <option value="epic">Epic</option>
+                  <option value="legendary">Legendary</option>
+                  <option value="mythic">Mythic</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="market-sort-select" data-i18n="sortLbl">Sort By</label>
+                <select id="market-sort-select" class="select">
+                  <option value="buyout_asc">Buyout: Low → High</option>
+                  <option value="buyout_desc">Buyout: High → Low</option>
+                  <option value="ending_soon">Ending Soon</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-top">
+            <h3 class="card-title" data-i18n="activeListingsTitle">Active Escrow Listings</h3>
+            <span class="badge badge-cyan" id="market-listings-count">0 Active</span>
+          </div>
+          <div class="cards-grid-3" id="market-listings-grid"></div>
+
+          <div class="card-top" style="margin-top: 8px; padding-top: 14px; border-top: 1px solid rgba(148, 173, 214, 0.16);">
+            <h3 class="card-title" data-i18n="craftingBenchTitle">Cyber-Implant &amp; Vehicle Blueprint Crafting Workbench</h3>
+            <span class="badge badge-amber" id="market-recipes-count">12 Recipes</span>
+          </div>
+          <div class="cards-grid-3" id="market-recipes-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: THE NEON CHRONICLE -->
+      <section class="tab-panel" id="panel-chronicle" role="tabpanel" aria-labelledby="tab-btn-chronicle" hidden>
+        <div class="glass-panel section-card">
+          <div class="chronicle-masthead">
+            <span class="panel-eyebrow" id="chronicle-dateline">YEAR 2077 · DAY 1 · 12× GLOBAL CLOCK</span>
+            <h2 class="chronicle-paper-title" data-i18n="chronicleMasthead">THE NEON CHRONICLE</h2>
+            <div class="card-sub" data-i18n="chronicleTagline">
+              6-City Persistent World Record · Bilingual Daily Front Page &amp; Historical Archive
+            </div>
+          </div>
+
+          <div class="form-bar">
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label class="field-label" for="chronicle-search-input" data-i18n="chronicleSearchLbl">Search Archive</label>
+                <input type="search" id="chronicle-search-input" class="input" placeholder="Mayor, Heist, APEX, Age 500..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="chronicle-edition-select" data-i18n="chronicleEditionLbl">World Edition</label>
+                <select id="chronicle-edition-select" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="chronicle-kind-select" data-i18n="chronicleKindLbl">News Desk</label>
+                <select id="chronicle-kind-select" class="select">
+                  <option value="all">All 8 Desks</option>
+                  <option value="mayor_elected">Politics &amp; Elections</option>
+                  <option value="grand_heist">Grand Heists</option>
+                  <option value="turf_captured">Syndicate Turf Wars</option>
+                  <option value="age_milestone">Age 1–500 Milestones</option>
+                  <option value="ai_record">Neural AI Records</option>
+                  <option value="stock_crash">Stock Market</option>
+                  <option value="convoy_raided">Highway Convoys</option>
+                  <option value="mega_property_bought">Tycoon Real Estate</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="chronicle-lead-container"></div>
+          <div class="cards-grid-3" id="chronicle-articles-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: LIVE WORLD FEED & NPC PULSE -->
+      <section class="tab-panel" id="panel-pulse" role="tabpanel" aria-labelledby="tab-btn-pulse" hidden>
+        <div class="glass-panel section-card">
+          <div class="panel-head">
+            <div>
+              <span class="panel-eyebrow" data-i18n="pulseEyebrow">REAL-TIME SSE STREAM · 12 AUTONOMOUS NPC CITIZENS</span>
+              <h2 class="panel-title" data-i18n="pulseTitle">Live World Feed &amp; 12-NPC Citizen Schedule Pulse</h2>
+              <p class="panel-sub" data-i18n="pulseSub">
+                Streaming live events from /api/world/stream &amp; /api/world/events alongside 12 persistent NPCs whose daily routines track the 12× world clock.
+              </p>
+            </div>
+            <div class="filter-strip">
+              <button type="button" class="btn btn-cyan" id="btn-pulse-pause" data-i18n="pauseStreamBtn">Pause Feed</button>
+              <button type="button" class="btn btn-ghost" id="btn-pulse-refresh" data-i18n="refreshBtn">Refresh</button>
+            </div>
+          </div>
+
+          <div class="form-bar">
+            <div class="card-top">
+              <strong data-i18n="liveFeedHeading">Live 6-City Event Wire</strong>
+              <span class="badge badge-cyan" id="pulse-events-count">0 Events</span>
+            </div>
+            <div class="events-feed" id="pulse-events-feed" aria-live="polite"></div>
+          </div>
+
+          <div class="card-top">
+            <h3 class="card-title" data-i18n="npcSchedulesHeading">12 Persistent NPC Citizen Schedules (Synced to 12× Clock)</h3>
+            <span class="badge badge-magenta" id="pulse-npcs-badge">12 / 12 Active</span>
+          </div>
+          <div class="filter-strip" id="npc-city-filters" role="group" aria-label="Filter NPC citizens by city"></div>
+          <div class="cards-grid-3" id="pulse-npcs-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+      <span data-i18n="footerNote">
+        GTA Neon City V5 Living World Citizen Portal (/world/) · 12× World Clock (1 real hr = 12 game hrs) · Age 1–500 · Zero-CDN Pure HTML5/CSS3/JS
+      </span>
+      <div class="footer-links">
+        <a href="/" data-i18n="navStore">Store</a>
+        <a href="/play/" data-i18n="navPlay">6-City Game</a>
+        <a href="/hub/" data-i18n="navHub">Citizen Hub</a>
+        <a href="/mmo/" data-i18n="navMmo">MMO Hub</a>
+        <a href="/wiki/" data-i18n="navWiki">Wiki</a>
+        <a href="/legal/" data-i18n="navLegal">Legal</a>
+        
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       FREE REGISTER / LOGIN MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="auth-modal-title" data-i18n="authModalTitle">Free V5 Citizen Account</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="btn-auth-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" id="auth-tab-register" role="tab" aria-selected="true" data-i18n="registerBtn">
+          Free Register
+        </button>
+        <button type="button" class="modal-tab-btn" id="auth-tab-login" role="tab" aria-selected="false" data-i18n="loginBtn">
+          Login
+        </button>
+      </div>
+
+      <div class="form-feedback" id="auth-modal-feedback" role="alert" hidden></div>
+
+      <form id="register-form" class="field-group" style="gap: 12px;" novalidate>
+        <div class="cards-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="reg-username" data-i18n="usernameLbl">Username (3–24)</label>
+            <input type="text" id="reg-username" class="input" maxlength="24" autocomplete="username" placeholder="NeonCitizen_77" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="reg-password" data-i18n="passwordLbl">Password (6+)</label>
+            <input type="password" id="reg-password" class="input" minlength="6" autocomplete="new-password" placeholder="••••••" required />
+          </div>
+        </div>
+
+        <div class="cards-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="reg-city" data-i18n="startCityLbl">Starting City</label>
+            <select id="reg-city" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="reg-hero" data-i18n="heroLbl">Hero Archetype</label>
+            <select id="reg-hero" class="select">
+              <option value="street_runner">Rook Tanaka — VOLT</option>
+              <option value="shadow_hacker">Mira Vale — WRAITH</option>
+              <option value="chrono_tactician">Dex Okoro — CHRONO</option>
+              <option value="tycoon_broker">Nova Reyes — MAGNET</option>
+              <option value="foundry_enforcer">Brick Duarte — REDLINE</option>
+              <option value="orbital_engineer">Jinx Okafor — STATIC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="reg-age">
+            <span data-i18n="startAgeLbl">Starting Age (1–18)</span>
+            <span class="mono accent-cyan" id="reg-age-readout">Age 18</span>
+          </label>
+          <input type="range" id="reg-age" class="range-input" min="1" max="18" step="1" value="18" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-submit-register" data-i18n="createCitizenBtn">
+          Create Free Citizen Passport
+        </button>
+      </form>
+
+      <form id="login-form" class="field-group" style="gap: 12px;" hidden novalidate>
+        <div class="field-group">
+          <label class="field-label" for="login-username" data-i18n="usernameLbl">Username</label>
+          <input type="text" id="login-username" class="input" autocomplete="username" placeholder="NeonCitizen_77" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="login-password" data-i18n="passwordLbl">Password</label>
+          <input type="password" id="login-password" class="input" autocomplete="current-password" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-submit-login" data-i18n="signInCitizenBtn">
+          Login to Living World
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CYBER-LONGEVITY CLINIC MODAL (AGE 1..500 & DYNASTY REBIRTH)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="clinic-modal" role="dialog" aria-modal="true" aria-labelledby="clinic-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 class="modal-title" id="clinic-modal-title" data-i18n="clinicModalTitle">Cyber-Longevity Clinic (Age 1–500)</h2>
+        <button type="button" class="btn btn-icon btn-ghost" id="btn-clinic-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <p class="panel-sub" id="clinic-modal-summary" data-i18n="clinicModalDesc">
+        Extend peak biological vitality up to Age 500 across 5 Cyber-Longevity Tiers. Reach Age 500 to unlock Dynasty Rebirth (Gen +1, 70% heirloom transfer).
+      </p>
+
+      <div id="clinic-tiers-list" class="field-group" style="gap: 8px;"></div>
+
+      <div class="cards-grid-2">
+        <button type="button" class="btn btn-amber btn-block" id="btn-clinic-upgrade" data-i18n="upgradeClinicBtn">
+          Upgrade Next Clinic Tier
+        </button>
+        <button type="button" class="btn btn-magenta btn-block" id="btn-clinic-rebirth" disabled data-i18n="dynastyRebirthBtn">
+          Dynasty Rebirth (Age 500)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="./world_portal.js" defer></script>
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }</script>
+</body>
+</html>

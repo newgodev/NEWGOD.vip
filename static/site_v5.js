@@ -536,8 +536,36 @@
     }
   }
 
+  function checkStripeReturnUnlock() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      var paid = params.get('paid');
+      var sku = params.get('sku');
+      var sess = params.get('session_id') || '';
+      var validSkus = ['ai_model1_normal', 'ai_model2_crazy', 'ai_model3_god', 'ai_model4_apex'];
+      if (paid === 'stripe' && sku && validSkus.indexOf(sku) !== -1 && sess.indexOf('cs_') === 0) {
+        var current = getUnlockedSkus();
+        if (current.indexOf(sku) === -1) {
+          current.push(sku);
+          saveUnlockedSkus(current);
+        }
+        var keyMsg = document.getElementById('license-feedback');
+        if (keyMsg) {
+          keyMsg.textContent = (state.lang === 'zh-TW'
+            ? '✓ Stripe 付款成功！已為本裝置解鎖：'
+            : '✓ Stripe payment received! Unlocked on this device: ') + sku + ' (' + sess.slice(0, 16) + '...)';
+          keyMsg.className = 'license-msg is-ok';
+        }
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname + '#store');
+        }
+      }
+    } catch (e) { /* ignore */ }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     bindEvents();
+    checkStripeReturnUnlock();
     applyI18n();
   });
 })();

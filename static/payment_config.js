@@ -17,11 +17,11 @@ window.NEON_PAYMENT_CONFIG = {
     ai_model3_god: '',
     ai_model4_apex: ''
   },
-  // Optional direct Stripe Payment Links (alternative to backend Checkout):
+  // Live Stripe Payment Links (NEWGOD verified live account):
   stripePaymentLinks: {
-    ai_model1_normal: '',
-    ai_model2_crazy: '',
-    ai_model3_god: '',
-    ai_model4_apex: ''
+    ai_model1_normal: 'https://buy.stripe.com/dRm28rex1djh4mlewH04801',
+    ai_model2_crazy: 'https://buy.stripe.com/3cI14nex1enl6ut60b04802',
+    ai_model3_god: 'https://buy.stripe.com/bJe7sLagL3IH1a91JV04803',
+    ai_model4_apex: 'https://buy.stripe.com/8x25kD3Sncfd8CB2NZ04804'
   }
 };

@@ -2,18 +2,29 @@
    GTA NEON CITY (https://newgod.vip) — Sub-Portal Additive Polish Layer
    Injected into: /play/, /world/, /hub/, /mmo/, /wiki/
    Zero external CDNs · Zero destructive layout overrides · WCAG 2.2 AA/AAA
+   Obsidian (#050608) & Acid-Lime (#c6ff00) Studio Finish · iPhone 390x844+
    ========================================================================== */
 
 :root {
   --ng-obsidian: #050608;
   --ng-obsidian-elev: #0c0e13;
+  --ng-obsidian-glass: rgba(5, 6, 8, 0.9);
+  --ng-obsidian-card: rgba(12, 14, 19, 0.88);
   --ng-ivory: #f5f2eb;
   --ng-lime: #c6ff00;
+  --ng-lime-soft: rgba(198, 255, 0, 0.12);
+  --ng-lime-border: rgba(198, 255, 0, 0.36);
   --ng-lime-glow: rgba(198, 255, 0, 0.24);
+  --ng-border-hairline: rgba(245, 242, 235, 0.12);
   --ng-crimson: #ff3355;
   --ng-scroll-track: #080a0e;
   --ng-scroll-thumb: rgba(198, 255, 0, 0.36);
   --ng-scroll-thumb-hover: rgba(198, 255, 0, 0.72);
+  --ng-safe-top: env(safe-area-inset-top, 0px);
+  --ng-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ng-safe-left: env(safe-area-inset-left, 0px);
+  --ng-safe-right: env(safe-area-inset-right, 0px);
+  --ng-tap-min: 44px;
 }
 
 /* 1. Signature Studio Text Selection */
@@ -138,7 +149,805 @@ textarea,
   border: 0 !important;
 }
 
-/* 6. Reduced-Motion Safety (WCAG 2.3.3) */
+/* ==========================================================================
+   6. NON-CANVAS PORTAL FOUNDATION (/world/, /hub/, /mmo/, /wiki/)
+      Scoped via :not(:has(#game-canvas)) so /play/ full-bleed canvas stays
+      100% untouched on desktop and iPhone Safari.
+   ========================================================================== */
+html:not(:has(#game-canvas)) {
+  background-color: var(--ng-obsidian);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body:not(:has(#game-canvas)) {
+  background-color: var(--ng-obsidian);
+  overflow-x: clip;
+  padding-left: var(--ng-safe-left);
+  padding-right: var(--ng-safe-right);
+  padding-bottom: max(28px, calc(20px + var(--ng-safe-bottom)));
+}
+
+/* Prevent sticky header double safe-area gap while protecting iOS notch */
+body:not(:has(#game-canvas)):has(> .site-header) {
+  padding-top: 0;
+}
+
+/* Defensive overflow & flex-shrink guards inside document portals */
+body:not(:has(#game-canvas)) :where(
+  main,
+  section,
+  article,
+  aside,
+  .container,
+  .portal-shell,
+  .hub-shell,
+  .portal-main,
+  .wiki-main,
+  .wiki-layout,
+  .col-stack
+) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body:not(:has(#game-canvas)) :where(img, video, iframe) {
+  max-width: 100%;
+}
+
+body:not(:has(#game-canvas)) :where(pre, .wiki-code-block, .wiki-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   7. UNIFIED OBSIDIAN (#050608) & ACID-LIME (#c6ff00) STUDIO POLISH
+      Preserves dynamic day/night sky gradients and semantic status colors.
+   ========================================================================== */
+body:not(:has(#game-canvas)) .skip-link {
+  background: var(--ng-lime);
+  color: var(--ng-obsidian);
+}
+
+body:not(:has(#game-canvas)) .site-header {
+  height: auto;
+  min-height: var(--header-h, 68px);
+  padding-top: var(--ng-safe-top);
+  padding-left: var(--ng-safe-left);
+  padding-right: var(--ng-safe-right);
+  background: var(--ng-obsidian-glass);
+  border-bottom: 1px solid rgba(198, 255, 0, 0.22);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(245, 242, 235, 0.05);
+}
+
+body:not(:has(#game-canvas)) .top-header {
+  background: var(--ng-obsidian-glass);
+  border-color: rgba(198, 255, 0, 0.22);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(245, 242, 235, 0.05);
+}
+
+/* Desktop horizontal nav safety (prevents awkward 2-row clipping on narrow laptops) */
+body:not(:has(#game-canvas)) .main-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+body:not(:has(#game-canvas)) .main-nav::-webkit-scrollbar {
+  display: none;
+}
+
+body:not(:has(#game-canvas)) .main-nav a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+body:not(:has(#game-canvas)) .main-nav a:hover,
+body:not(:has(#game-canvas)) .mobile-nav-panel a:hover,
+body:not(:has(#game-canvas)) .portal-link-card:hover,
+body:not(:has(#game-canvas)) .footer-links a:hover {
+  color: var(--ng-lime);
+}
+
+body:not(:has(#game-canvas)) .main-nav a.is-current,
+body:not(:has(#game-canvas)) .mobile-nav-panel a.is-current {
+  color: var(--ng-lime);
+  background: var(--ng-lime-soft);
+  border-color: rgba(198, 255, 0, 0.52);
+  box-shadow: 0 0 16px rgba(198, 255, 0, 0.14);
+}
+
+body:not(:has(#game-canvas)) .btn-lang {
+  border-color: var(--ng-lime-border);
+  background: rgba(198, 255, 0, 0.08);
+}
+
+body:not(:has(#game-canvas)) .btn-lang:hover {
+  border-color: var(--ng-lime);
+  box-shadow: 0 0 18px var(--ng-lime-glow);
+}
+
+body:not(:has(#game-canvas)) .lang-pill.active {
+  background: var(--ng-lime);
+  color: var(--ng-obsidian);
+}
+
+/* Unified acid-lime active tabs & chips across all 4 sibling portals */
+body:not(:has(#game-canvas)) .module-tab.active {
+  background: var(--ng-lime);
+  color: var(--ng-obsidian);
+  border-color: var(--ng-lime);
+  box-shadow: 0 0 20px var(--ng-lime-glow);
+}
+
+body:not(:has(#game-canvas)) :where(
+  .society-tab-btn.active,
+  .wiki-cat-btn.active,
+  .hof-tab.active,
+  .sub-tab.active,
+  .chip-btn.active,
+  .chip-tab.active,
+  .toc-btn.active,
+  .auto-tier-btn.active
+) {
+  border-color: rgba(198, 255, 0, 0.58);
+  color: var(--ng-lime);
+  box-shadow: 0 0 16px rgba(198, 255, 0, 0.16);
+}
+
+/* Deep obsidian elevated cards & drawers (keeps dynamic gradient surfaces intact) */
+body:not(:has(#game-canvas)) :where(
+  .glass-panel:not(.world-hero):not(.citizen-hero),
+  .panel,
+  .wiki-command-box,
+  .sidebar-panel,
+  .wiki-card,
+  .item-card,
+  .mission-card,
+  .server-bar,
+  .portal-footer,
+  .hub-footer,
+  .site-footer,
+  .mobile-nav-panel:not([hidden])
+) {
+  background-color: var(--ng-obsidian-card);
+  border-color: var(--ng-border-hairline);
+}
+
+body:not(:has(#game-canvas)) :where(.modal-dialog, .mailbox-drawer) {
+  background-color: #090b10;
+  border-color: var(--ng-lime-border);
+}
+
+body:not(:has(#game-canvas)) :where(
+  .wiki-card,
+  .item-card,
+  .mission-card,
+  .weather-card,
+  .sector-tile,
+  .portal-link-card
+):hover {
+  border-color: rgba(198, 255, 0, 0.42);
+}
+
+body:not(:has(#game-canvas)) :where(
+  .input,
+  .select,
+  .text-input,
+  .select-input,
+  .json-textarea,
+  .wiki-search-input
+) {
+  background-color: #07090d;
+  border-color: rgba(245, 242, 235, 0.16);
+}
+
+body:not(:has(#game-canvas)) :where(
+  .input,
+  .select,
+  .text-input,
+  .select-input,
+  .json-textarea,
+  .wiki-search-input
+):focus {
+  border-color: var(--ng-lime);
+  box-shadow: 0 0 0 3px var(--ng-lime-glow);
+}
+
+/* Smooth momentum touch scrolling for existing horizontal strips */
+.society-tabs-bar,
+.module-nav-bar,
+.stock-ribbon,
+.channel-strip,
+.chip-strip {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.society-tabs-bar::-webkit-scrollbar,
+.module-nav-bar::-webkit-scrollbar,
+.stock-ribbon::-webkit-scrollbar,
+.channel-strip::-webkit-scrollbar,
+.chip-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   8. TABLET & MOBILE RESPONSIVE POLISH (<= 768px)
+      Touch ergonomics (>= 42px-44px), zero iOS input auto-zoom,
+      horizontally scrollable nav/chip strips & safe-area overlays.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Prevent iOS Safari auto-zoom on focused form fields (< 16px) */
+  body:not(:has(#game-canvas)) :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea
+  ) {
+    font-size: max(16px, 1rem);
+    min-height: var(--ng-tap-min);
+  }
+
+  /* Guarantee comfortable >= 42px tap targets across all sibling portals */
+  body:not(:has(#game-canvas)) :where(
+    .btn,
+    .btn-sm,
+    .btn-lang,
+    .tab-btn,
+    .chip-btn,
+    .chip-tab,
+    .wiki-cat-btn,
+    .toc-btn,
+    .portal-link-card,
+    .wiki-expand-btn,
+    .quick-tag-btn,
+    .hof-tab,
+    .sub-tab,
+    .module-tab,
+    .society-tab-btn,
+    .mobile-nav-panel a,
+    .footer-links a
+  ) {
+    min-height: 42px;
+    align-items: center;
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .btn-mobile-menu,
+    .btn-icon,
+    .btn-icon-close,
+    .dpad-btn
+  ) {
+    min-width: var(--ng-tap-min);
+    min-height: var(--ng-tap-min);
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .quick-tag-btn,
+    .wiki-expand-btn,
+    .chip-tab,
+    .tab-btn
+  ) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body:not(:has(#game-canvas)) .footer-links a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  body:not(:has(#game-canvas)) :where(.quick-tag-btn, .chip-tab) {
+    padding: 8px 12px;
+  }
+
+  body:not(:has(#game-canvas)) .wiki-expand-btn {
+    padding: 8px 14px;
+  }
+
+  /* Sticky Top Header (/world/, /hub/, /wiki/) — zero horizontal clipping */
+  body:not(:has(#game-canvas)) .site-header {
+    min-height: 58px;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .nav-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 10px;
+    padding: 8px 0;
+    height: auto;
+    min-height: 56px;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .brand {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 180px;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .brand-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .brand-title,
+  body:not(:has(#game-canvas)) .site-header .brand-sub {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .nav-actions {
+    flex: 1 1 auto;
+    max-width: 100%;
+    gap: 6px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    align-items: center;
+    padding-bottom: 2px;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .nav-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .nav-actions > * {
+    flex-shrink: 0;
+  }
+
+  body:not(:has(#game-canvas)) .mobile-nav-panel:not([hidden]) {
+    padding: 12px max(14px, var(--ng-safe-right)) 16px max(14px, var(--ng-safe-left));
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid var(--ng-lime-border);
+  }
+
+  /* MMO Portal Top Header (/mmo/) — clean single-row swipeable action bar */
+  body:not(:has(#game-canvas)) .top-header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  body:not(:has(#game-canvas)) .top-header .brand-cluster {
+    flex-wrap: nowrap;
+    min-width: 0;
+    width: 100%;
+  }
+
+  body:not(:has(#game-canvas)) .top-header .brand-titles {
+    min-width: 0;
+    flex: 1;
+  }
+
+  body:not(:has(#game-canvas)) .top-header .header-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    scroll-snap-type: x proximity;
+  }
+
+  body:not(:has(#game-canvas)) .top-header .header-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  body:not(:has(#game-canvas)) .top-header .header-actions > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Horizontally scrollable chip & category strips across all portals */
+  body:not(:has(#game-canvas)) :where(
+    .wiki-chips,
+    .wiki-category-tabs,
+    .filter-strip,
+    .tab-pills-row,
+    .server-presets,
+    .quick-tags,
+    .qty-chips
+  ) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+    scroll-snap-type: x proximity;
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .wiki-chips,
+    .wiki-category-tabs,
+    .filter-strip,
+    .tab-pills-row,
+    .server-presets,
+    .quick-tags,
+    .qty-chips
+  )::-webkit-scrollbar {
+    display: none;
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .wiki-chips,
+    .wiki-category-tabs,
+    .filter-strip,
+    .tab-pills-row,
+    .server-presets,
+    .quick-tags,
+    .qty-chips
+  ) > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Wiki stacked sidebar TOC becomes a compact swipeable jump strip */
+  body:not(:has(#game-canvas)) .toc-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+    scroll-snap-type: x proximity;
+  }
+
+  body:not(:has(#game-canvas)) .toc-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  body:not(:has(#game-canvas)) .toc-btn {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    background: rgba(5, 6, 8, 0.78);
+    padding: 8px 12px;
+    scroll-snap-align: start;
+  }
+
+  body:not(:has(#game-canvas)) .toc-btn:not(.active) {
+    border-color: var(--ng-border-hairline);
+  }
+
+  /* Wiki search ergonomics on touchscreens */
+  body:not(:has(#game-canvas)) .kbd-hint {
+    display: none;
+  }
+
+  body:not(:has(#game-canvas)) .wiki-search-input {
+    padding-right: 78px;
+  }
+
+  body:not(:has(#game-canvas)) .wiki-layout {
+    padding: 24px 0 52px;
+    gap: 20px;
+  }
+
+  /* Safe-area drawers, modals & toasts */
+  body:not(:has(#game-canvas)) .mailbox-drawer {
+    width: min(480px, 100%);
+    padding-top: calc(14px + var(--ng-safe-top));
+    padding-bottom: calc(20px + var(--ng-safe-bottom));
+    padding-left: max(16px, var(--ng-safe-left));
+    padding-right: max(16px, var(--ng-safe-right));
+  }
+
+  body:not(:has(#game-canvas)) .modal-backdrop {
+    padding:
+      max(12px, var(--ng-safe-top))
+      max(12px, var(--ng-safe-right))
+      max(12px, var(--ng-safe-bottom))
+      max(12px, var(--ng-safe-left));
+  }
+
+  body:not(:has(#game-canvas)) .modal-dialog {
+    max-height: calc(100dvh - 24px - var(--ng-safe-top) - var(--ng-safe-bottom));
+    padding: 16px;
+  }
+
+  body:not(:has(#game-canvas)) :where(.toast-stack, .toast-container) {
+    left: max(12px, var(--ng-safe-left));
+    right: max(12px, var(--ng-safe-right));
+    bottom: max(14px, calc(10px + var(--ng-safe-bottom)));
+    max-width: none;
+  }
+}
+
+/* ==========================================================================
+   9. PHONE SINGLE-COLUMN CARD & GRID COLLAPSE (<= 640px)
+      Collapses multi-column card/form grids cleanly to 1fr while keeping
+      interactive canvas grids (.blueprint-grid-16x16, .era-bar-segments) intact.
+   ========================================================================== */
+@media (max-width: 640px) {
+  body:not(:has(#game-canvas)) :where(
+    .hero-top-grid,
+    .cards-grid-3,
+    .cards-grid-2,
+    .turf-5-grid,
+    .passport-bar,
+    .form-grid-4,
+    .form-grid-3,
+    .exchange-layout,
+    .bp-studio-layout,
+    .hof-layout,
+    .rewards-layout,
+    .missions-grid,
+    .monuments-grid,
+    .holdings-list,
+    .bp-palette-grid,
+    .dashboard-grid,
+    .social-economy-grid,
+    .perks-grid,
+    .vitals-grid,
+    .field-row-2,
+    .prop-grid,
+    .roster-list,
+    .wiki-layout,
+    .wiki-cards-grid,
+    .sim-grid,
+    .era-preview-grid,
+    .wiki-kv-grid,
+    .auto-tier-tabs,
+    .flow-steps-strip,
+    .playways-grid,
+    .ai-grid,
+    .sku-grid,
+    .map-explorer-grid,
+    .verifier-card,
+    .opensource-card
+  ) {
+    grid-template-columns: 1fr;
+  }
+
+  body:not(:has(#game-canvas)) .passport-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  body:not(:has(#game-canvas)) .passport-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  body:not(:has(#game-canvas)) .trade-bar .btn-primary,
+  body:not(:has(#game-canvas)) .trade-bar .btn-magenta,
+  body:not(:has(#game-canvas)) .trade-bar .btn-danger {
+    flex: 1 1 110px;
+  }
+
+  body:not(:has(#game-canvas)) #trade-order-preview {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  body:not(:has(#game-canvas)) .server-input-group {
+    flex-wrap: wrap;
+  }
+
+  body:not(:has(#game-canvas)) .server-input-group .server-label {
+    flex: 1 0 100%;
+  }
+
+  body:not(:has(#game-canvas)) .server-input-group .text-input {
+    flex: 1 1 170px;
+    min-width: 0;
+  }
+
+  body:not(:has(#game-canvas)) .chat-compose .text-input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  body:not(:has(#game-canvas)) .chat-compose .btn {
+    flex-shrink: 0;
+  }
+}
+
+/* ==========================================================================
+   10. COMPACT iPHONE SAFARI POLISH (<= 480px · 390x844 & 375x667)
+       Zero clipped links, zero cramped numeric tiles, clean above-the-fold fit.
+   ========================================================================== */
+@media (max-width: 480px) {
+  body:not(:has(#game-canvas)) .container {
+    width: calc(100% - 20px);
+  }
+
+  body:not(:has(#game-canvas)) :where(.portal-shell, .hub-shell) {
+    width: calc(100% - 16px);
+    gap: 12px;
+  }
+
+  body:not(:has(#game-canvas)) .portal-main {
+    gap: 14px;
+    padding-top: 12px;
+  }
+
+  /* Compact two-row sticky header so brand + actions never crowd on 390px */
+  body:not(:has(#game-canvas)) .site-header .nav-inner {
+    padding: 6px 0;
+    row-gap: 6px;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .brand-title {
+    font-size: 0.9rem;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .nav-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  body:not(:has(#game-canvas)) .site-header .nav-actions .btn-mobile-menu {
+    margin-left: auto;
+  }
+
+  body:not(:has(#game-canvas)) :where(.stream-pill, .status-pill) {
+    padding: 5px 9px;
+    font-size: 0.68rem;
+    min-height: 40px;
+  }
+
+  body:not(:has(#game-canvas)) .btn-lang {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    min-height: 40px;
+  }
+
+  /* Compact obsidian panels & cards for crisp 390px rhythm */
+  body:not(:has(#game-canvas)) :where(
+    .glass-panel,
+    .panel,
+    .section-card,
+    .interactive-lab,
+    .wiki-command-box,
+    .sidebar-panel,
+    .world-hero,
+    .world-clock-banner
+  ) {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  body:not(:has(#game-canvas)) .wiki-hero {
+    padding: 26px 0 22px;
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .wiki-card,
+    .item-card,
+    .mission-card,
+    .monument-card,
+    .prop-card
+  ) {
+    padding: 14px;
+    overflow-wrap: break-word;
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .wiki-card-head,
+    .card-top,
+    .quest-top,
+    .prop-top,
+    .panel-head
+  ) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Collapse tight secondary grids cleanly & balance odd KPI/stat tiles */
+  body:not(:has(#game-canvas)) :where(.city-travel-grid, .kv-grid) {
+    grid-template-columns: 1fr;
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .wallet-strip,
+    .hero-metrics-row,
+    .kpi-strip,
+    .wiki-stats-row,
+    .weather-strip,
+    .pass-grid
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body:not(:has(#game-canvas)) :where(
+    .wallet-strip,
+    .hero-metrics-row,
+    .kpi-strip,
+    .wiki-stats-row
+  ) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Keep Hub stock ticker rows & Hall of Fame rows crisp without horizontal overflow */
+  body:not(:has(#game-canvas)) .ticker-row-btn {
+    grid-template-columns: minmax(0, 1fr) 56px 72px;
+    gap: 6px;
+    padding: 8px 9px;
+  }
+
+  body:not(:has(#game-canvas)) .ticker-sparkline {
+    width: 56px;
+  }
+
+  body:not(:has(#game-canvas)) .hof-row {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  body:not(:has(#game-canvas)) .hof-row > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  body:not(:has(#game-canvas)) .map-stage {
+    min-height: 220px;
+    aspect-ratio: 4 / 3;
+  }
+
+  body:not(:has(#game-canvas)) :where(.clock-hhmm, .clock-digits) {
+    font-size: clamp(1.8rem, 8.5vw, 2.5rem);
+  }
+
+  body:not(:has(#game-canvas)) :where(.phase-orb, .sky-orb-box) {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+  }
+
+  body:not(:has(#game-canvas)) .btn-enter-game {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Clean stacked footers with safe bottom clearance */
+  body:not(:has(#game-canvas)) :where(
+    .portal-footer,
+    .hub-footer,
+    .site-footer .footer-inner
+  ) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  body:not(:has(#game-canvas)) .footer-links {
+    gap: 6px 14px;
+  }
+}
+
+/* ==========================================================================
+   11. REDUCED-MOTION SAFETY (WCAG 2.3.3)
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

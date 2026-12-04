@@ -578,34 +578,34 @@
     {
       id: 'free-entry',
       q: {
-        en: 'Is GTA Neon City really $0 free to play? What is included at entry?',
-        'zh-TW': 'GTA 霓虹都市真的是 $0 免費入場嗎？免費版包含哪些內容？'
+        en: 'Is GTA Neon City really $0 free to play? What is included in the 3D browser engine?',
+        'zh-TW': 'GTA 霓虹都市真的是 $0 免費入場嗎？真 3D 瀏覽器引擎包含哪些內容？'
       },
       a: {
-        en: 'Yes — entry is 100% free ($0 forever, zero subscription). You can jump straight into the playable browser edition (/play/), roam all 6 cities, enter the Living World (/world/), Citizen Hub (/hub/), MMO (/mmo/), and Wiki (/wiki/), or run the open-source Python desktop engine without entering a credit card.',
-        'zh-TW': '完全免費（永久 $0，無月費訂閱）。無需綁定信用卡即可立即開啟網頁試玩版（/play/）、探索全部六大賽博都市、進入永續生活世界（/world/）、市民中樞（/hub/）、MMO（/mmo/）與百科（/wiki/），或下載開源 Python 桌面版引擎。'
+        en: 'Yes — entry is 100% free ($0 forever, zero subscription). Launch the true 3D WebGL browser engine (/play/) at 60 FPS with zero download to drive across all 6 interconnected 3D cyberpunk cities and 7 illuminated suspension bridges using our behind-the-car 3D chase camera, plus enter the Living World (/world/), Citizen Hub (/hub/), MMO (/mmo/), and Wiki (/wiki/) without a credit card.',
+        'zh-TW': '完全免費（永久 $0，無月費訂閱）。無需下載或綁定信用卡即可直入 60 FPS 真 3D WebGL 瀏覽器引擎（/play/），以第三人稱 3D 追尾視角馳騁全部 6 座無縫互聯的 3D 賽博都市與 7 座發光跨海懸索橋，同時暢玩永續生活世界（/world/）、市民中樞（/hub/）、MMO（/mmo/）與百科（/wiki/）。'
       }
     },
     {
       id: 'ai-tiers',
       q: {
-        en: 'How do the 5 AI speed tiers differ (Free Base vs. Models 1–4)?',
-        'zh-TW': '5 階 AI 速度模型（免費基礎版與 Model 1–4）有什麼差別？'
+        en: 'How do the 5 Neural AI Auto-Pilot tiers work inside the 3D engine (Free Base vs. Models 1–4)?',
+        'zh-TW': '5 階神經 AI 自動駕駛如何在真 3D 引擎內運作（免費基礎版與 Model 1–4）？'
       },
       a: {
-        en: 'Tier 0 (Free $0) gives you full manual control and baseline Built-in AutoPilot (~460.6s). Model 1 — Normal AI ($2.00) runs a 30M-step PPO policy clearing 8/8 checkpoints in ~372.4s. Model 2 — Crazy AI ($4.00) upgrades to 40M steps at ~319.5s with 0 recovers (-53s faster). Model 3 — GOD AI ($8.00) unleashes 163+ m/s hyper-speed with diagonal lag-blink warps. Model 4 — APEX Mode ($14.99) is our flagship engine targeting sub-30s 0-fail runs using Quantum time-freeze, 0-frame cancel, and exact Held-Karp TSP routing.',
-        'zh-TW': '階級 0（免費 $0）提供完整手動駕駛與內建基礎輔助（約 460.6 秒）。Model 1 普通 AI（$2.00）為 3,000 萬步 PPO 模型，約 372.4 秒完成 8/8 檢查點；Model 2 狂暴 AI（$4.00）升級至 4,000 萬步，約 319.5 秒 0 重置完賽（快 53 秒）；Model 3 戰神 GOD AI（$8.00）飆破 163+ m/s 並搭載對角延遲瞬閃；旗艦 Model 4 APEX 模式（$14.99）鎖定 30 秒內 0 失誤目標，整合量子時間凍結、0 幀取消與 Held-Karp 精確最佳路徑演算法。'
+        en: 'All 5 tiers run live inside the real 3D WebGL engine with instant HUD switching. Tier 0 (Free $0) includes full manual driving plus Built-in AutoPilot (~460.6s). Model 1 — Normal AI ($2.00) runs a 30M-step PPO policy clearing 8/8 checkpoints in ~372.4s. Model 2 — Crazy AI ($4.00) upgrades to 40M steps at ~319.5s with 0 recovers (-53s faster). Model 3 — GOD AI ($8.00) unleashes 163+ m/s hyper-speed with diagonal lag-blink warps. Model 4 — APEX Mode ($14.99) is our flagship engine targeting sub-30s 0-fail runs using Quantum time-freeze, 0-frame cancel, and exact Held-Karp TSP routing.',
+        'zh-TW': '全部 5 階神經 AI 皆於真 3D WebGL 引擎內即時運作並可透過 HUD 隨時切換。階級 0（免費 $0）提供完整手動駕駛與內建自動輔助（約 460.6 秒）；Model 1 普通 AI（$2.00）為 3,000 萬步 PPO 模型，約 372.4 秒完成 8/8 檢查點；Model 2 狂暴 AI（$4.00）升級至 4,000 萬步，約 319.5 秒 0 重置完賽（快 53 秒）；Model 3 戰神 GOD AI（$8.00）飆破 163+ m/s 並搭載對角延遲瞬閃；旗艦 Model 4 APEX 模式（$14.99）鎖定 30 秒內 0 失誤目標，整合量子時間凍結、0 幀取消與 Held-Karp 精確最佳路徑演算法。'
       }
     },
     {
       id: 'mobile-pwa',
       q: {
-        en: 'Can I play smoothly on iPhone, iPad, or Android as a PWA?',
-        'zh-TW': '支援在 iPhone、iPad 或 Android 手機上直接以 PWA 遊玩嗎？'
+        en: 'Does the true 3D WebGL engine run at 60 FPS on iPhone Safari, iPad, and Desktop?',
+        'zh-TW': '真 3D WebGL 引擎在 iPhone Safari、iPad 與電腦上都能順跑 60 FPS 嗎？'
       },
       a: {
-        en: 'Yes. GTA Neon City ships as a zero-CDN Progressive Web App (/manifest.webmanifest + /sw.js) with responsive touch controls, notched safe-area framing, and Add-to-Home-Screen full-screen launch on iOS Safari, iPadOS, and Android Chrome — zero App Store download required.',
-        'zh-TW': '支援！GTA 霓虹都市內建零外部 CDN 的標準 PWA（/manifest.webmanifest 與 /sw.js），配備觸控 HUD、瀏海安全區適配，可在 iPhone、iPad Safari 與 Android Chrome 一鍵「加入主畫面」全螢幕暢玩，免經應用程式商店下載。'
+        en: 'Yes. /play/ is a real 3D WebGL third-person driving engine engineered for 60 FPS on iPhone Safari (portrait and landscape), iPad, Android Chrome, and Desktop. It features a zero-overlap iOS touch HUD with notched safe-area framing, Add-to-Home-Screen PWA support (/manifest.webmanifest + /sw.js), and zero-CDN private Cloudflare edge delivery — no App Store download required.',
+        'zh-TW': '可以！/play/ 是專為 iPhone Safari（直向與橫向）、iPad、Android Chrome 及桌面瀏覽器打造、目標 60 FPS 的真 3D WebGL 第三人稱駕駛引擎。內建零重疊 iOS 觸控 HUD 與瀏海安全區適配，支援 PWA 一鍵「加入主畫面」全螢幕啟動（/manifest.webmanifest + /sw.js），並由零外部 CDN 的私有 Cloudflare 邊緣網路高速傳遞——免經 App Store 下載。'
       }
     },
     {
@@ -626,8 +626,8 @@
         'zh-TW': '付費 AI 階級升級的退款政策是什麼？'
       },
       a: {
-        en: 'All digital sales are strictly final — NO REFUNDS. Because every AI model tier is an instant-delivery digital entitlement unlocked immediately upon payment (and the full 6-city base game is $0 free to test on your exact device first), completed purchases cannot be refunded, exchanged, or reversed.',
-        'zh-TW': '所有數位商品一經售出恕不退費（All Digital Sales Final — No Refunds）。由於所有 AI 階級均屬付款後即時交付解鎖之數位授權，且本遊戲全部六大城市已提供 $0 永久免費版供您事先於個人裝置完整測試，完成結帳後概不接受退款、退換或撤銷。'
+        en: 'All digital sales are strictly final — NO REFUNDS. Because every AI model tier is an instant-delivery digital entitlement unlocked immediately upon payment (and the full 6-city 3D base game is $0 free to test on your exact device first), completed purchases cannot be refunded, exchanged, or reversed.',
+        'zh-TW': '所有數位商品一經售出恕不退費（All Digital Sales Final — No Refunds）。由於所有 AI 階級均屬付款後即時交付解鎖之數位授權，且本遊戲完整 6 城真 3D 基礎版已提供 $0 永久免費供您事先於個人裝置實測，完成結帳後概不接受退款、退換或撤銷。'
       }
     }
   ];
@@ -639,7 +639,8 @@
   var I18N = {
     en: {
       skip_to_content: 'Skip to main content',
-      nav_play: 'Play',
+      nav_play: 'Play Free',
+      nav_world: '6 Cities',
       nav_cities: '6 Cities',
       nav_race: 'AI Race',
       nav_store: 'AI Store',
@@ -650,8 +651,8 @@
       topbar_cta: 'PLAY FREE',
       mobile_cta: 'PLAY FREE',
 
-      hero_eyebrow: '6 CITIES · 12× LIVING WORLD · $0 FREE ENTRY',
-      hero_subtitle: 'Six interconnected cyberpunk districts, live street pursuit, and neural auto-pilot warfare — instant in your browser.',
+      hero_eyebrow: 'TRUE 3D WEBGL · 60 FPS IPHONE & DESKTOP · 6 CITIES · $0 FREE',
+      hero_subtitle: 'Drive 6 interconnected 3D cyberpunk cities across 7 illuminated suspension bridges with a behind-the-car 3D chase camera, live 5-tier Neural AI Auto-Pilot, and zero-overlap iOS touch controls — 60 FPS instant in your browser.',
       hero_cta_inline: 'Play Right Here — Free',
       hero_cta_fullscreen: 'Open Fullscreen',
       hero_cta_store: 'AI Upgrades ($2–$14.99)',
@@ -660,21 +661,23 @@
       metric_clock: 'World Clock',
       metric_entry: 'Base Entry',
 
-      stage_eyebrow: '01 · INSTANT BROWSER ENGINE',
-      stage_title: 'Drop Into the Megalopolis Right Here',
-      stage_lead: 'Zero download, zero sign-up wall — boot the live 6-city engine inline or expand into full viewport mode.',
-      stage_pill: 'LIVE 6-CITY ENGINE · ZERO INSTALL · $0 FREE',
-      stage_overlay_title: 'Ready on Midnight Expressway',
-      stage_overlay_copy: 'Keyboard, touch, and gamepad controls supported immediately inside this frame.',
-      stage_launch_btn: 'Play Right Here — Free',
+      stage_eyebrow: '01 · TRUE 3D WEBGL BROWSER ENGINE',
+      stage_title: 'Drive the True 3D Megalopolis Right Here',
+      stage_lead: 'Zero download, zero sign-up gate — boot our 60 FPS third-person 3D WebGL engine with live 5-tier AI Auto-Pilot and zero-overlap iOS touch HUD right here or fullscreen.',
+      stage_pill: 'TRUE 3D WEBGL · 60 FPS · ZERO INSTALL · $0 FREE',
+      stage_overlay_title: 'Play True 3D Right Here — Free',
+      stage_overlay_copy: 'Real 3D WebGL chase camera across 6 cities & 7 illuminated bridges — zero-overlap iPhone touch HUD, keyboard & gamepad ready.',
+      stage_launch_btn: 'Launch True 3D Inline',
+      embed_launch: 'Launch True 3D Inline',
       stage_fullscreen_btn: 'Open Fullscreen',
-      stage_live_tag: 'LIVE · GTA NEON CITY 6-CITY ENGINE',
+      stage_live_tag: 'LIVE · GTA NEON CITY TRUE 3D WEBGL ENGINE',
       stage_expand_btn: 'Open Fullscreen',
-      stage_close_btn: 'Exit Inline Stage',
+      stage_close_btn: 'Close 3D Stage',
+      embed_close: 'Close 3D Stage',
 
       world_eyebrow: '02 · 6-CITY MEGALOPOLIS',
       world_title: 'Six Interconnected Districts, Zero Paywalls',
-      world_lead: 'Drive seamless 200 m highway bridges and maglev rings across 3,600 m × 2,400 m of living neon territory — every district included free.',
+      world_lead: 'Seamless 3,600 m × 2,400 m 3D regional grid linked by 7 illuminated suspension bridges and maglev corridors — every 3D city unlocked at $0.',
 
       race_eyebrow: '03 · LIVE 5-TIER AI BENCHMARK',
       race_title: 'Five Neural Tiers. One Midnight Expressway.',
@@ -686,21 +689,23 @@
       store_title: 'Free Game Forever. Optional AI Upgrades.',
       store_lead: 'One-time digital unlock keys via Stripe or Gumroad — no subscriptions, no recurring charges, instant browser activation.',
       free_strip_title: 'WHOLE GAME ENTRY — $0.00 FREE FOREVER',
-      free_strip_desc: 'All 6 cities, 204+ activities, Living World, Citizen Hub, MMO & Wiki are completely free to play before you spend a cent.',
+      free_strip_desc: 'Drive the complete true 3D WebGL 6-city open world, 7 illuminated bridges, 204+ activities, Built-in AutoPilot, Living World, Citizen Hub, MMO & Wiki for $0 before spending a cent.',
       free_strip_cta: 'PLAY FREE NOW',
+      norefund_tag: 'ALL SALES FINAL',
       norefund_strip_title: 'ALL DIGITAL SALES FINAL — STRICTLY NO REFUNDS',
-      norefund_strip_desc: 'Every AI Auto-Pilot tier delivers an instant-use digital license key. Because the entire 6-city game is free to evaluate first, all completed digital sales are final with strictly no refunds, returns, or exchanges.',
+      norefund_strip_desc: 'Every AI Auto-Pilot tier delivers an instant-use digital license key. Because the entire 6-city 3D game is free to evaluate first, all completed digital sales are final with strictly no refunds, returns, or exchanges.',
       norefund_policy_link: 'Read Full Policy',
 
       license_eyebrow: 'INSTANT KEY UNLOCK',
       license_title: 'Activate Your AI License Key',
       license_desc: 'Already purchased via Stripe or Gumroad? Paste your signed NEONV5-<b64url>.<sig> license key below to unlock your AI Auto-Pilot tier immediately.',
       license_submit: 'Activate Key',
+      license_btn: 'Activate Key',
       license_placeholder: 'NEONV5-<payload>.<signature>',
 
       faq_eyebrow: '05 · FREQUENTLY ASKED QUESTIONS',
       faq_title: 'Straight Answers Before You Drive',
-      footer_tagline: 'Free 6-city cyberpunk open world in your browser. Zero download, zero external CDN dependencies.',
+      footer_tagline: 'True 3D WebGL 6-city cyberpunk open-world driving in your browser at 60 FPS. Zero download, zero external CDNs, private Cloudflare edge delivery.',
 
       /* Dynamic UI strings */
       period_onetime: 'USD · ONE-TIME',
@@ -743,6 +748,7 @@
     'zh-TW': {
       skip_to_content: '跳至主要內容',
       nav_play: '即點即玩',
+      nav_world: '六大都市',
       nav_cities: '六大都市',
       nav_race: 'AI 競速',
       nav_store: 'AI 商城',
@@ -753,8 +759,8 @@
       topbar_cta: '免費遊玩',
       mobile_cta: '免費遊玩',
 
-      hero_eyebrow: '六大都市 · 12× 永續世界 · $0 免費入場',
-      hero_subtitle: '六座無縫互聯的賽博龐克都市、即時街頭追逐與神經網路自動駕駛對決——瀏覽器即開即玩。',
+      hero_eyebrow: '真 3D WEBGL · IPHONE 與桌面 60 FPS · 六大都市 · $0 免費入場',
+      hero_subtitle: '真 3D 第三人稱追尾視角馳騁六座無縫互聯賽博都市與 7 座發光懸索大橋，內建 3D 即時五階神經 AI 自動駕駛與零重疊 iOS 觸控介面——iPhone Safari、iPad 與桌面 60 FPS 免安裝即開即玩。',
       hero_cta_inline: '立即本頁免費開玩',
       hero_cta_fullscreen: '全螢幕開啟',
       hero_cta_store: 'AI 階級升級 ($2–$14.99)',
@@ -763,21 +769,23 @@
       metric_clock: '永續世界流速',
       metric_entry: '免費入場門檻',
 
-      stage_eyebrow: '01 · 瀏覽器即時引擎',
-      stage_title: '免安裝，直接降落超級大都會',
-      stage_lead: '零下載、零註冊門檻——直接於本頁啟動六大都市即時引擎，或一鍵切換全螢幕暢玩。',
-      stage_pill: '六城即時引擎 · 零安裝 · $0 永久免費',
-      stage_overlay_title: '午夜霓虹高速・引擎待命',
-      stage_overlay_copy: '支援鍵盤、手機觸控與遊戲手把，點擊立即啟動。',
-      stage_launch_btn: '立即本頁免費開玩',
+      stage_eyebrow: '01 · 真 3D WEBGL 瀏覽器引擎',
+      stage_title: '直接於本頁駕馭真 3D 霓虹大都會',
+      stage_lead: '免下載、免登入註冊——點擊於本頁立即啟動 60 FPS 真 3D 第三人稱 WebGL 引擎，內建即時五階神經 AI 自動駕駛與零重疊 iPhone 觸控 HUD，或一鍵全螢幕暢玩。',
+      stage_pill: '真 3D WEBGL · 60 FPS · 零安裝 · $0 永久免費',
+      stage_overlay_title: '即刻於本頁免費試駕真 3D 引擎',
+      stage_overlay_copy: '真 3D 追尾視角縱橫 6 城 7 橋，完整支援零重疊 iOS 直橫向觸控 HUD、鍵盤與手把。',
+      stage_launch_btn: '本頁啟動真 3D 引擎',
+      embed_launch: '本頁啟動真 3D 引擎',
       stage_fullscreen_btn: '全螢幕開啟',
-      stage_live_tag: 'LIVE · GTA 霓虹都市六城即時引擎',
+      stage_live_tag: '運行中 · GTA 霓虹都市真 3D WEBGL 引擎',
       stage_expand_btn: '全螢幕開啟',
-      stage_close_btn: '關閉內嵌畫面',
+      stage_close_btn: '關閉 3D 舞台',
+      embed_close: '關閉 3D 舞台',
 
       world_eyebrow: '02 · 六大都市超級大都會',
       world_title: '六座無縫互聯城市，全區零付費牆',
-      world_lead: '橫跨 3,600m × 2,400m 的 200 公尺跨海大橋與磁浮環線，六大賽博城區全數免費開放探索。',
+      world_lead: '橫跨 3,600m × 2,400m 的真 3D 區域路網、7 座發光跨海懸索橋與磁浮環線——全六座 3D 都市永久 $0 開放探索。',
 
       race_eyebrow: '03 · 五階神經 AI 即時競速實測',
       race_title: '五大神經 AI 階級，同場極速對決',
@@ -789,21 +797,23 @@
       store_title: '本體永久免費，選配神經 AI 升級',
       store_lead: '透過 Stripe 或 Gumroad 一次買斷數位解鎖——零月費訂閱、無自動扣款，付款立即啟用。',
       free_strip_title: '完整遊戲本體入場 — $0.00 永久免費',
-      free_strip_desc: '全部六大都市、204+ 玩法、永續世界、市民中樞、MMO 與百科全數免費暢玩，無需花費一毛錢。',
+      free_strip_desc: '全部 6 座真 3D 都市、7 座發光懸索橋、204+ 玩法、內建自動輔助、永續世界、市民中樞、MMO 與百科全數 $0 免費暢玩。',
       free_strip_cta: '立即免費遊玩',
+      norefund_tag: '售出不退',
       norefund_strip_title: '所有數位商品售出不退 — 嚴格不退款政策',
-      norefund_strip_desc: '每款 AI 階級均於付款後即時發放數位解鎖授權；因全六城本體已永久免費供您先行體驗測試，所有完成之數位訂單一經售出恕不退費、退換或撤銷。',
+      norefund_strip_desc: '每款 AI 階級均於付款後即時發放數位解鎖授權；因全六城真 3D 本體已永久免費供您先行體驗測試，所有完成之數位訂單一經售出恕不退費、退換或撤銷。',
       norefund_policy_link: '閱讀完整條款',
 
       license_eyebrow: '授權金鑰即時解鎖',
       license_title: '啟用您的 AI 數位授權金鑰',
       license_desc: '已於 Stripe 或 Gumroad 購買？在下方貼上簽章金鑰 NEONV5-<b64url>.<sig>，立即於本裝置解鎖 AI 階級。',
       license_submit: '啟用金鑰',
+      license_btn: '啟用金鑰',
       license_placeholder: 'NEONV5-<payload>.<signature>',
 
       faq_eyebrow: '05 · 常見問題與政策',
       faq_title: '上路前的透明解答',
-      footer_tagline: '瀏覽器即開即玩的六大都市賽博龐克開放世界——零下載、零外部 CDN 依賴。',
+      footer_tagline: '瀏覽器 60 FPS 真 3D WebGL 六大都市賽博龐克開放世界——零下載、零外部 CDN，私有 Cloudflare 邊緣網路高速傳遞。',
 
       /* Dynamic UI strings */
       period_onetime: 'USD・一次買斷',

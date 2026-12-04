@@ -1,0 +1,9 @@
+# GTA NEON CITY (https://newgod.vip) — Cloudflare Pages Redirects
+# Canonical trailing-slash normalization for sub-portal directories
+
+/play /play/ 301
+/world /world/ 301
+/hub /hub/ 301
+/mmo /mmo/ 301
+/wiki /wiki/ 301
+/legal /legal/ 301

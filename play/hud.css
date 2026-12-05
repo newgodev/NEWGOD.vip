@@ -137,6 +137,7 @@ body.mode-onfoot .telemetry-driving-only {
 #hud-top-bar,
 #v4-guide-strip,
 #hud-callouts,
+#v4-power-cutin,
 #hud-npc-dialogue,
 #hud-bottom-dock,
 #hud-radar-wrap {
@@ -146,6 +147,7 @@ body.mode-onfoot .telemetry-driving-only {
 body:not(.hud-playing) #hud-top-bar,
 body:not(.hud-playing) #v4-guide-strip,
 body:not(.hud-playing) #hud-callouts,
+body:not(.hud-playing) #v4-power-cutin,
 body:not(.hud-playing) #hud-npc-dialogue,
 body:not(.hud-playing) #hud-bottom-dock,
 body:not(.hud-playing) #hud-radar-wrap {
@@ -179,7 +181,7 @@ body:not(.hud-playing) #hud-bottom-dock * {
 
 .hud-top-left {
   height: 32px;
-  padding: 0 8px;
+  padding: 0 8px 0 4px;
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
@@ -198,6 +200,27 @@ body:not(.hud-playing) #hud-bottom-dock * {
   background: var(--hero-accent);
   box-shadow: 0 0 8px var(--hero-accent);
   flex-shrink: 0;
+}
+
+.hud-hero-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  display: block;
+  border: 1.5px solid var(--hero-accent);
+  box-shadow:
+    0 0 9px color-mix(in srgb, var(--hero-accent) 62%, transparent),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--hero-accent) 64%, #ffffff 10%),
+    #0e1626 78%
+  );
+  font-size: 0;
+  color: transparent;
 }
 
 .hud-city-badge {
@@ -379,7 +402,7 @@ body:not(.hud-playing) #hud-bottom-dock * {
   }
 
   .hud-top-left {
-    padding: 0 7px;
+    padding: 0 7px 0 4px;
     gap: 5px;
     max-width: calc(100% - 156px);
   }
@@ -654,6 +677,259 @@ body.guide-visible #hud-callouts {
 .hud-toast.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 3A. ZZZ / Persona-Style Superpower Cut-In Flash Banner (strictly pointer-events: none) */
+#v4-power-cutin,
+#v4-power-cutin * {
+  pointer-events: none !important;
+}
+
+#v4-power-cutin {
+  --cutin-accent: var(--hero-accent, #5EEAD4);
+  position: fixed;
+  top: calc(var(--safe-top) + 86px);
+  left: 50%;
+  width: min(368px, calc(100vw - 20px));
+  height: 76px;
+  z-index: 25;
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  filter:
+    drop-shadow(0 0 16px color-mix(in srgb, var(--cutin-accent) 64%, transparent))
+    drop-shadow(0 10px 24px rgba(0, 0, 0, 0.72));
+}
+
+#v4-power-cutin.is-active {
+  animation: cutinSlide 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.v4-cutin-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+  background: linear-gradient(
+    112deg,
+    #070B14 0%,
+    color-mix(in srgb, var(--cutin-accent) 24%, #081020) 58%,
+    rgba(7, 11, 20, 0.96) 100%
+  );
+  border-top: 2px solid var(--cutin-accent);
+  border-bottom: 2px solid var(--cutin-accent);
+}
+
+.v4-cutin-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  background: linear-gradient(180deg, var(--cutin-accent) 0%, color-mix(in srgb, var(--cutin-accent) 55%, #ffffff) 100%);
+  clip-path: polygon(16px 0%, 100% 0%, 4px 100%, 0% 100%);
+  z-index: 3;
+}
+
+.v4-cutin-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 3;
+}
+
+.v4-cutin-art {
+  position: relative;
+  width: 206px;
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cutin-accent) 44%, #0e1626) 0%,
+    #070B14 100%
+  );
+  -webkit-mask-image: linear-gradient(104deg, #000 0%, #000 76%, transparent 98%);
+  mask-image: linear-gradient(104deg, #000 0%, #000 76%, transparent 98%);
+}
+
+.v4-cutin-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.04);
+  will-change: transform;
+  font-size: 0;
+  color: transparent;
+}
+
+.v4-cutin-img.is-broken {
+  opacity: 0;
+}
+
+#v4-power-cutin.is-active .v4-cutin-img {
+  animation: cutinEyeZoom 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.v4-cutin-slash {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: 0;
+  width: 44px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.78) 45%,
+    color-mix(in srgb, var(--cutin-accent) 85%, #ffffff) 62%,
+    transparent 100%
+  );
+  transform: translate3d(-90px, 0, 0) skewX(-22deg);
+  opacity: 0;
+  mix-blend-mode: screen;
+  z-index: 4;
+}
+
+#v4-power-cutin.is-active .v4-cutin-slash {
+  animation: cutinSlashSweep 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.v4-cutin-meta {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 24px 6px 6px;
+}
+
+.v4-cutin-alias {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cutin-accent);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--cutin-accent) 82%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.v4-cutin-power {
+  font-family: var(--font-ui);
+  font-size: 15.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 0 14px color-mix(in srgb, var(--cutin-accent) 78%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  #v4-power-cutin {
+    width: min(468px, calc(100vw - 32px));
+    height: 92px;
+  }
+
+  .v4-cutin-art {
+    width: 256px;
+  }
+
+  .v4-cutin-alias {
+    font-size: 11px;
+  }
+
+  .v4-cutin-power {
+    font-size: 20px;
+  }
+}
+
+@keyframes cutinSlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) translateX(-48px) scaleX(0.92);
+  }
+  13% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) translateX(4px) scaleX(1.01);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) translateX(0) scaleX(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) translateX(0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) translateX(40px) scaleX(0.96);
+  }
+}
+
+@keyframes cutinEyeZoom {
+  0% {
+    transform: scale(1.13);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes cutinSlashSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-70px, 0, 0) skewX(-22deg);
+  }
+  18% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(490px, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes cutinFadeReduced {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* V4 NPC Dialogue Banner */
@@ -2290,6 +2566,66 @@ body.touch-enabled .touch-zone {
   background: rgba(12, 28, 28, 0.74);
 }
 
+/* V4 Hub Heroes Tab Card with Crisp 64x64 Rounded-Square Anime Portrait */
+.hub-hero-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hub-hero-portrait-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 1px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-accent, #5EEAD4) 46%, #101b32) 0%,
+    #070B14 100%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--card-accent, #5EEAD4) 72%, rgba(255, 255, 255, 0.22));
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--card-accent, #5EEAD4) 30%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.hub-hero-card.is-active .hub-hero-portrait-wrap {
+  border-color: var(--card-accent, var(--v4-lime));
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--card-accent, #c6ff00) 58%, transparent),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.hub-hero-portrait {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 180ms ease, opacity 140ms ease;
+  font-size: 0;
+  color: transparent;
+}
+
+.hub-hero-card.is-active .hub-hero-portrait {
+  transform: scale(1.04);
+}
+
+.hub-hero-portrait.is-broken {
+  opacity: 0;
+}
+
+.hub-hero-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
 .hub-card-top {
   display: flex;
   align-items: flex-start;
@@ -2890,6 +3226,30 @@ body.touch-enabled .touch-zone {
   flex-shrink: 0;
 }
 
+.start-hero-chip {
+  padding: 0 10px 0 5px;
+  justify-content: flex-start;
+}
+
+.start-hero-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  display: block;
+  border: 1.5px solid var(--hero-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--hero-accent) 62%, transparent);
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--hero-accent) 64%, #ffffff 10%),
+    #0e1626 78%
+  );
+  font-size: 0;
+  color: transparent;
+}
+
 .start-pill-text {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3390,6 +3750,25 @@ body.touch-enabled .touch-zone {
     font-size: 10.5px;
   }
 
+  .start-hero-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  #v4-power-cutin {
+    top: calc(var(--safe-top) + 64px);
+    width: min(360px, calc(100vw - 24px));
+    height: 64px;
+  }
+
+  .v4-cutin-art {
+    width: 176px;
+  }
+
+  .v4-cutin-power {
+    font-size: 14px;
+  }
+
   .start-btn-hero {
     min-height: 38px;
     font-size: 12.5px;
@@ -3455,6 +3834,15 @@ body.touch-enabled .touch-zone {
 @media (prefers-reduced-motion: reduce) {
   .touch-power.is-ready,
   .touch-enter.is-near {
+    animation: none;
+  }
+
+  #v4-power-cutin.is-active {
+    animation: cutinFadeReduced 1150ms ease forwards;
+  }
+
+  #v4-power-cutin.is-active .v4-cutin-img,
+  #v4-power-cutin.is-active .v4-cutin-slash {
     animation: none;
   }
 

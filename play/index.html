@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#070B14">
-  <link rel="stylesheet" href="./hud.css?v=3d6">
+  <link rel="stylesheet" href="./hud.css?v=3d7">
   <!-- newgod-seo-meta-start -->
   <title>Play Free Browser Edition — GTA NEON CITY</title>
   <meta name="description" content="Play GTA NEON CITY instantly in your browser for $0 free with zero download. Explore 6 interconnected cyberpunk cities with live 12x day-night cycles, dynamic weather, and cloud auto-saves.">
@@ -36,7 +36,7 @@
     <!-- 1. Slim V4 Top HUD Bar (height <= 40px, safe-area inset) -->
     <header id="hud-top-bar" role="banner">
       <div class="hud-top-left hud-glass">
-        <span id="hud-hero-dot" class="hud-hero-dot" aria-hidden="true"></span>
+        <img id="hud-hero-avatar" class="hud-hero-avatar" src="./portraits/rook_avatar.webp" alt="" width="24" height="24" decoding="async">
         <span id="hud-city-badge" class="hud-city-badge">DOWNTOWN</span>
         <span class="hud-top-hp" aria-label="Health">
           <span class="hud-top-hp-track" aria-hidden="true">
@@ -101,6 +101,20 @@
       </div>
 
       <div id="hud-toast" class="hud-toast is-hidden"></div>
+    </div>
+
+    <!-- 3A. ZZZ / Persona-Style Superpower Cut-In Flash Banner (pointer-events: none) -->
+    <div id="v4-power-cutin" class="v4-power-cutin is-hidden" aria-hidden="true">
+      <div class="v4-cutin-frame">
+        <div class="v4-cutin-art">
+          <img id="v4-cutin-img" class="v4-cutin-img" src="./portraits/rook_cutin.webp" alt="" decoding="async">
+        </div>
+        <span class="v4-cutin-slash" aria-hidden="true"></span>
+        <div class="v4-cutin-meta">
+          <span id="v4-cutin-alias" class="v4-cutin-alias">VOLT</span>
+          <span id="v4-cutin-power" class="v4-cutin-power">SPEED BURST</span>
+        </div>
+      </div>
     </div>
 
     <!-- 3B. V4 NPC Dialogue Banner (hidden unless talking to an NPC) -->
@@ -453,8 +467,8 @@
             <span id="start-diff-dot" class="start-pill-dot" aria-hidden="true"></span>
             <span id="start-diff-label" class="start-pill-text">Normal · 1.0×</span>
           </button>
-          <button id="btn-start-hero" class="start-pill-chip" type="button" aria-label="Cycle Hero">
-            <span id="start-hero-dot" class="start-pill-dot" aria-hidden="true"></span>
+          <button id="btn-start-hero" class="start-pill-chip start-hero-chip" type="button" aria-label="Cycle Hero">
+            <img id="start-hero-avatar" class="start-hero-avatar" src="./portraits/rook_avatar.webp" alt="" width="26" height="26" decoding="async">
             <span id="start-hero-label" class="start-pill-text">Rook VOLT</span>
           </button>
         </div>
@@ -555,7 +569,7 @@
     </div>
   </div>
 
-  <script src="/static/payment_config.js?v=3d6"></script>
-  <script src="./game3d.bundle.js?v=3d6" defer></script>
+  <script src="/static/payment_config.js?v=3d7"></script>
+  <script src="./game3d.bundle.js?v=3d7" defer></script>
 </body>
 </html>

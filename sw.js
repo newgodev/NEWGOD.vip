@@ -4,7 +4,7 @@
  * GTA Neon City V5 — Offline-First PWA Service Worker
  *
  * Caching strategy:
- *  - Versioned shell cache: neon-v5-shell-v4 (old caches purged on activate)
+ *  - Versioned shell cache: neon-v5-shell-v5 (old caches purged on activate)
  *  - Precache: core app shell assets + /offline.html
  *  - NEVER intercepts or caches non-GET (POST/PUT/PATCH/DELETE) requests
  *  - NEVER intercepts or caches SSE streams (/api/world/stream, text/event-stream)
@@ -14,7 +14,7 @@
  *  - Zero external CDN dependencies
  */
 
-const CACHE_NAME = 'neon-v5-shell-v4';
+const CACHE_NAME = 'neon-v5-shell-v5';
 const OFFLINE_URL = '/offline.html';
 
 const CORE_PRECACHE_URLS = [
@@ -216,11 +216,33 @@ async function getOfflineNavigationResponse(cache) {
 }
 
 /**
- * Stale-while-revalidate strategy for HTML, CSS, JS, and static shell assets.
- * Serves cached responses instantly while refreshing in the background, and
- * falls back to /offline.html on failed document navigations.
+ * Network-first strategy for HTML document navigations so deployments (like 3D engine
+ * upgrades) appear immediately on iOS Safari without stale cached 2D pages.
+ */
+async function networkFirstNavigation(request) {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const networkResponse = await fetch(request, { cache: 'no-cache' });
+    if (isCacheableResponse(networkResponse, false)) {
+      cache.put(request, networkResponse.clone()).catch(() => {});
+    }
+    return networkResponse;
+  } catch (_err) {
+    const cached = await cache.match(request);
+    if (cached) {
+      return cached;
+    }
+    return getOfflineNavigationResponse(cache);
+  }
+}
+
+/**
+ * Stale-while-revalidate strategy for static CSS, JS, and media shell assets.
  */
 async function staleWhileRevalidate(event, request, isNavigation) {
+  if (isNavigation) {
+    return networkFirstNavigation(request);
+  }
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request);
 

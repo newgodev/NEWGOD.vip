@@ -4,7 +4,7 @@
  * GTA Neon City V5 — Offline-First PWA Service Worker
  *
  * Caching strategy:
- *  - Versioned shell cache: neon-v5-shell-v5 (old caches purged on activate)
+ *  - Versioned shell cache: neon-v5-shell-v6 (old caches purged on activate)
  *  - Precache: core app shell assets + /offline.html
  *  - NEVER intercepts or caches non-GET (POST/PUT/PATCH/DELETE) requests
  *  - NEVER intercepts or caches SSE streams (/api/world/stream, text/event-stream)
@@ -14,7 +14,7 @@
  *  - Zero external CDN dependencies
  */
 
-const CACHE_NAME = 'neon-v5-shell-v5';
+const CACHE_NAME = 'neon-v5-shell-v6';
 const OFFLINE_URL = '/offline.html';
 
 const CORE_PRECACHE_URLS = [

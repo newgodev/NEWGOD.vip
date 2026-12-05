@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#050608">
-  <link rel="stylesheet" href="./hud.css?v=3d5">
+  <meta name="theme-color" content="#070B14">
+  <link rel="stylesheet" href="./hud.css?v=3d6">
   <!-- newgod-seo-meta-start -->
   <title>Play Free Browser Edition — GTA NEON CITY</title>
   <meta name="description" content="Play GTA NEON CITY instantly in your browser for $0 free with zero download. Explore 6 interconnected cyberpunk cities with live 12x day-night cycles, dynamic weather, and cloud auto-saves.">
@@ -29,21 +29,31 @@
   <link rel="stylesheet" href="/static/portal_polish.css">
   <!-- newgod-portal-polish-end -->
 </head>
-<body>
+<body class="mode-driving">
   <canvas id="game-canvas" aria-label="GTA Neon City 3D Viewport"></canvas>
 
   <div id="hud-root">
-    <!-- 1. Ultra-Slim Top HUD Bar (height <= 40px, safe-area inset) -->
+    <!-- 1. Slim V4 Top HUD Bar (height <= 40px, safe-area inset) -->
     <header id="hud-top-bar" role="banner">
       <div class="hud-top-left hud-glass">
+        <span id="hud-hero-dot" class="hud-hero-dot" aria-hidden="true"></span>
         <span id="hud-city-badge" class="hud-city-badge">DOWNTOWN</span>
-        <span class="hud-divider" aria-hidden="true"></span>
-        <span id="hud-score" class="hud-metric hud-score" aria-label="Score">0</span>
+        <span class="hud-top-hp" aria-label="Health">
+          <span class="hud-top-hp-track" aria-hidden="true">
+            <span id="hud-top-hp-bar" class="hud-top-hp-fill"></span>
+          </span>
+        </span>
         <span id="hud-cash" class="hud-metric hud-cash" aria-label="Cash">$500</span>
+        <span id="hud-missions-count" class="hud-metric hud-missions" aria-label="Missions">0/8</span>
+        <span id="hud-score" class="hud-metric hud-score" aria-label="Score">0</span>
         <span id="hud-wanted" class="hud-wanted is-hidden" aria-label="Wanted Level"></span>
       </div>
 
       <div class="hud-top-right">
+        <button id="btn-hub" class="hud-pill-btn hud-hub-btn" type="button" aria-label="Open V4 Hub">
+          <span id="btn-hub-label">HUB</span>
+        </button>
+
         <button id="btn-cam" class="hud-pill-btn" type="button" aria-label="Cycle Camera">
           <svg class="hud-ico" viewBox="0 0 18 18" aria-hidden="true">
             <path d="M2.5 5.5h8.2a1.3 1.3 0 0 1 1.3 1.3v4.4a1.3 1.3 0 0 1-1.3 1.3H2.5a1.3 1.3 0 0 1-1.3-1.3V6.8a1.3 1.3 0 0 1 1.3-1.3Zm9.8 2.3 3.4-2v6.4l-3.4-2V7.8Z" fill="currentColor"/>
@@ -64,7 +74,15 @@
       </div>
     </header>
 
-    <!-- 2. Dynamic Minimalist Callouts (pointer-events: none) -->
+    <!-- 2. Collapsible Single-Line V4 GUIDE / Active Mission Strip (max height 30px) -->
+    <div id="v4-guide-strip" class="v4-guide-strip is-hidden" role="status" aria-live="polite">
+      <span id="v4-guide-tag" class="v4-guide-tag">GUIDE 1/8</span>
+      <span id="v4-guide-text" class="v4-guide-text">Enter any glowing mission beam or tap EXIT to explore</span>
+      <span id="v4-guide-timer" class="v4-guide-timer is-hidden"></span>
+      <button id="btn-guide-dismiss" class="v4-guide-close" type="button" aria-label="Dismiss Guide">×</button>
+    </div>
+
+    <!-- 3. Dynamic Minimalist Callouts (pointer-events: none) -->
     <div id="hud-callouts" aria-live="polite" aria-atomic="false">
       <div id="hud-flow-pill" class="hud-flow-pill is-hidden">
         <span id="hud-flow-text" class="hud-flow-text">APEX FLOW ×2</span>
@@ -85,66 +103,148 @@
       <div id="hud-toast" class="hud-toast is-hidden"></div>
     </div>
 
-    <!-- 3. Optional Circular Mini-Radar (hidden by default on <640px portrait, toggleable in Menu) -->
+    <!-- 3B. V4 NPC Dialogue Banner (hidden unless talking to an NPC) -->
+    <div id="hud-npc-dialogue" class="hud-npc-dialogue is-hidden" role="status" aria-live="polite">
+      <div class="npc-dlg-head">
+        <span id="npc-dlg-name" class="npc-dlg-name">STREET FIXER</span>
+        <button id="btn-npc-dlg-close" class="npc-dlg-close" type="button" aria-label="Close Dialogue">×</button>
+      </div>
+      <p id="npc-dlg-text" class="npc-dlg-text"></p>
+    </div>
+
+    <!-- 4. Optional Circular Mini-Radar (hidden by default on <640px portrait, toggleable in Hub/Menu) -->
     <div id="hud-radar-wrap" class="hud-radar-wrap is-hidden" aria-hidden="true">
       <canvas id="minimap-canvas" width="184" height="184" aria-label="City Mini-Radar"></canvas>
       <span class="hud-radar-rim" aria-hidden="true"></span>
     </div>
 
-    <!-- 4. Bottom Dock: Ergonomic iOS Multi-Touch Controls + Compact Telemetry Gauge -->
+    <!-- 5. Bottom Dock: Context-Switching iOS Multi-Touch Controls + V4 Compact Telemetry & Power Plate -->
     <div id="hud-bottom-dock">
+      <!-- 5A. Bottom-Left Touch Zone (Switches Driving <-> On-Foot automatically) -->
       <div id="touch-left" class="touch-zone touch-left">
-        <button id="touch-brake" class="touch-btn touch-brake" type="button" aria-label="Brake">BRAKE</button>
-        <div id="touch-steer" class="touch-steer" role="slider" aria-label="Steering" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
-          <span class="steer-arrow steer-arrow-l" aria-hidden="true">◀</span>
-          <span class="steer-rail" aria-hidden="true"></span>
-          <span id="touch-steer-knob" class="steer-knob" aria-hidden="true"></span>
-          <span class="steer-arrow steer-arrow-r" aria-hidden="true">▶</span>
+        <!-- Driving Left Controls -->
+        <div class="touch-driving-only touch-stack-left">
+          <div class="touch-sub-row">
+            <button id="touch-brake" class="touch-btn touch-brake" type="button" aria-label="Brake">BRAKE</button>
+            <button id="touch-exit" class="touch-btn touch-exit" type="button" aria-label="Exit Vehicle">EXIT</button>
+          </div>
+          <div id="touch-steer" class="touch-steer" role="slider" aria-label="Steering" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+            <span class="steer-arrow steer-arrow-l" aria-hidden="true">◀</span>
+            <span class="steer-rail" aria-hidden="true"></span>
+            <span id="touch-steer-knob" class="steer-knob" aria-hidden="true"></span>
+            <span class="steer-arrow steer-arrow-r" aria-hidden="true">▶</span>
+          </div>
+        </div>
+
+        <!-- On-Foot Left Controls (360-degree Virtual Thumbstick + ENTER / MUG-TALK) -->
+        <div class="touch-onfoot-only touch-stack-left">
+          <div class="touch-sub-row">
+            <button id="touch-enter" class="touch-btn touch-enter" type="button" aria-label="Enter Vehicle">ENTER</button>
+            <button id="touch-interact" class="touch-btn touch-interact" type="button" aria-label="Interact">MUG</button>
+          </div>
+          <div id="touch-stick" class="touch-stick" role="application" aria-label="Move Thumbstick">
+            <span class="stick-ring" aria-hidden="true"></span>
+            <span class="stick-cross stick-cross-h" aria-hidden="true"></span>
+            <span class="stick-cross stick-cross-v" aria-hidden="true"></span>
+            <span id="touch-stick-knob" class="stick-knob" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
 
-      <div id="hud-telemetry" class="hud-telemetry hud-glass" aria-label="Vehicle Telemetry">
-        <div class="telemetry-speed-row">
-          <span id="hud-speed" class="telemetry-speed">0</span>
-          <span class="telemetry-unit">KM/H</span>
-        </div>
-        <div class="telemetry-bars">
-          <div class="micro-bar-row">
-            <span class="micro-bar-tag micro-tag-nitro">N2O</span>
-            <div class="micro-bar-track">
-              <div id="hud-nitro-bar" class="micro-bar-fill micro-bar-nitro"></div>
+      <!-- 5B. Bottom-Center Compact Telemetry + V4 Power Plate -->
+      <div id="hud-telemetry" class="hud-telemetry hud-glass" aria-label="V4 Telemetry">
+        <!-- Driving View: KM/H + N2O + HP -->
+        <div class="telemetry-driving-only">
+          <div class="telemetry-speed-row">
+            <span id="hud-speed" class="telemetry-speed">0</span>
+            <span class="telemetry-unit">KM/H</span>
+          </div>
+          <div class="telemetry-bars">
+            <div class="micro-bar-row">
+              <span class="micro-bar-tag micro-tag-nitro">N2O</span>
+              <div class="micro-bar-track">
+                <div id="hud-nitro-bar" class="micro-bar-fill micro-bar-nitro"></div>
+              </div>
+            </div>
+            <div class="micro-bar-row">
+              <span class="micro-bar-tag micro-tag-hull">HP</span>
+              <div class="micro-bar-track">
+                <div id="hud-hull-bar" class="micro-bar-fill micro-bar-hull"></div>
+              </div>
             </div>
           </div>
-          <div class="micro-bar-row">
-            <span class="micro-bar-tag micro-tag-hull">HP</span>
-            <div class="micro-bar-track">
-              <div id="hud-hull-bar" class="micro-bar-fill micro-bar-hull"></div>
+        </div>
+
+        <!-- On-Foot View: Active Weapon Badge + HP -->
+        <div class="telemetry-onfoot-only">
+          <div class="telemetry-weapon-row">
+            <span id="hud-weapon-dot" class="telemetry-weapon-dot" aria-hidden="true"></span>
+            <span id="hud-weapon-name" class="telemetry-weapon-name">HORNET SMG</span>
+          </div>
+          <div id="hud-weapon-cat" class="telemetry-weapon-cat">SMG</div>
+          <div class="telemetry-bars">
+            <div class="micro-bar-row">
+              <span class="micro-bar-tag micro-tag-hull">HP</span>
+              <div class="micro-bar-track">
+                <div id="hud-foot-hp-bar" class="micro-bar-fill micro-bar-hull"></div>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- V4 Power Pip Strip (shared in Vehicle & On Foot) + Optional Radio Tag -->
+        <div id="hud-power-strip" class="hud-power-strip">
+          <span id="hud-power-name" class="hud-power-name">SPEED BURST</span>
+          <span id="hud-power-pips" class="hud-power-pips" aria-label="Power Charges">
+            <span class="power-pip is-filled"></span>
+            <span class="power-pip is-filled"></span>
+            <span class="power-pip is-filled"></span>
+            <span class="power-pip is-hidden"></span>
+          </span>
+        </div>
+        <div id="hud-radio-chip" class="hud-radio-chip is-hidden">♪ NEON WAVE</div>
       </div>
 
+      <!-- 5C. Bottom-Right Touch Zone (Switches Driving <-> On-Foot automatically) -->
       <div id="touch-right" class="touch-zone touch-right">
-        <div class="touch-right-row">
-          <button id="touch-drift" class="touch-btn touch-drift" type="button" aria-label="Drift">DRIFT</button>
-          <button id="touch-nitro" class="touch-btn touch-nitro" type="button" aria-label="Nitro">NITRO</button>
+        <!-- Driving Right Controls -->
+        <div class="touch-driving-only touch-stack-right">
+          <div class="touch-right-row">
+            <button id="touch-drift" class="touch-btn touch-drift" type="button" aria-label="Drift">DRIFT</button>
+            <button id="touch-nitro" class="touch-btn touch-nitro" type="button" aria-label="Nitro">NITRO</button>
+          </div>
+          <div class="touch-right-row">
+            <button id="touch-emp" class="touch-btn touch-power is-ready" type="button" aria-label="Hero Power">
+              <span id="touch-emp-label">POWER</span>
+              <span id="touch-emp-cd" class="touch-emp-cd"></span>
+            </button>
+            <button id="touch-gas" class="touch-btn touch-gas" type="button" aria-label="Gas">GAS</button>
+          </div>
         </div>
-        <div class="touch-right-row">
-          <button id="touch-emp" class="touch-btn touch-emp is-ready" type="button" aria-label="EMP Blast">
-            <span id="touch-emp-label">EMP</span>
-            <span id="touch-emp-cd" class="touch-emp-cd"></span>
-          </button>
-          <button id="touch-gas" class="touch-btn touch-gas" type="button" aria-label="Gas">GAS</button>
+
+        <!-- On-Foot Right Controls -->
+        <div class="touch-onfoot-only touch-stack-right">
+          <div class="touch-right-row">
+            <button id="touch-swap" class="touch-btn touch-swap" type="button" aria-label="Swap Weapon">SWAP</button>
+            <button id="touch-jump" class="touch-btn touch-jump" type="button" aria-label="Jump">JUMP</button>
+          </div>
+          <div class="touch-right-row">
+            <button id="touch-foot-power" class="touch-btn touch-power is-ready" type="button" aria-label="Hero Power">
+              <span id="touch-foot-power-label">POWER</span>
+              <span id="touch-foot-power-cd" class="touch-emp-cd"></span>
+            </button>
+            <button id="touch-fire" class="touch-btn touch-fire" type="button" aria-label="Fire Weapon">FIRE</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 5. Desktop-Only Subtle Keyboard Hint Strip (hidden on touch & <900px) -->
+    <!-- 6. Desktop-Only Subtle Keyboard Hint Strip (strictly hidden on touch & <900px) -->
     <div id="hud-kb-hint" class="hud-kb-hint" aria-hidden="true">
-      WASD Drive · SPACE Drift · SHIFT Boost · Q EMP · C Cam · P AI · H Breach
+      WASD Move/Drive · E Enter/Exit · F Fire/Attack · Q Hero Power · 1-9/Wheel Weapon · G Mug · T Talk · N Radio · Tab V4 Hub · C Cam · P AI
     </div>
 
-    <!-- 6. Slide-Over Command Menu Drawer -->
+    <!-- 7. Slide-Over Quick Command Drawer (backward compatible with openDrawer) -->
     <div id="drawer-scrim" class="drawer-scrim is-hidden" aria-hidden="true"></div>
     <aside id="hud-drawer" class="hud-drawer" aria-hidden="true" aria-label="Game Menu">
       <div class="drawer-head">
@@ -163,6 +263,10 @@
       </div>
 
       <div class="drawer-body">
+        <button id="btn-drawer-open-hub" class="drawer-hub-cta" type="button">
+          OPEN V4 HUB · HEROES · ARMORY · GARAGE
+        </button>
+
         <section class="drawer-section">
           <div id="drawer-lbl-cities" class="drawer-section-label">6-CITY TELEPORT</div>
           <div id="drawer-cities" class="drawer-grid-2"></div>
@@ -209,24 +313,170 @@
       </div>
     </aside>
 
-    <!-- 7. Instant Clean Start Overlay (live moving 3D AI city behind translucent glass) -->
-    <div id="start-overlay" class="start-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
-      <div class="start-card hud-glass-heavy">
-        <div class="start-eyebrow">V5 · 6-CITY MEGAWORLD</div>
-        <h1 id="start-title" class="start-title">GTA NEON CITY 3D</h1>
-        <p id="start-subtitle" class="start-subtitle">6 neon cities · 3D physics · APEX flow &amp; neural AI</p>
-        <div class="start-actions">
-          <button id="btn-drive-now" class="start-btn start-btn-primary" type="button">DRIVE NOW 3D</button>
-          <button id="btn-watch-ai" class="start-btn start-btn-secondary" type="button">WATCH AI 3D</button>
+    <!-- 8. Authentic V4 Full In-Window Hub Modal (6 Tabs: Heroes, Armory, Garage, Missions, AI/Diff, Radio/Sys) -->
+    <div id="v4-hub-modal" class="v4-hub-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="v4-hub-title">
+      <div class="v4-hub-panel hud-glass-heavy">
+        <div class="v4-hub-header">
+          <div class="v4-hub-title-wrap">
+            <span class="v4-hub-badge">V4 // MEGAWORLD</span>
+            <h2 id="v4-hub-title" class="v4-hub-title">NEON CITY HUB</h2>
+          </div>
+          <div class="v4-hub-status-row">
+            <span id="hub-stat-hero" class="hub-status-chip hub-chip-hero">VOLT</span>
+            <span id="hub-stat-cash" class="hub-status-chip hub-chip-cash">$500</span>
+            <span id="hub-stat-missions" class="hub-status-chip hub-chip-missions">0/8</span>
+            <button id="btn-hub-close" class="modal-close-mini" type="button" aria-label="Close Hub">✕</button>
+          </div>
         </div>
-        <div class="start-footer">
-          <a id="start-store-link" class="start-store-link" href="/">← Store</a>
-          <button id="btn-start-lang" class="start-lang-btn" type="button">繁中</button>
+
+        <nav class="v4-hub-tabs" role="tablist" aria-label="V4 Hub Sections">
+          <button id="hub-tab-heroes" class="v4-tab-btn is-active" type="button" role="tab" data-tab="heroes" aria-selected="true">HEROES</button>
+          <button id="hub-tab-armory" class="v4-tab-btn" type="button" role="tab" data-tab="armory" aria-selected="false">ARMORY</button>
+          <button id="hub-tab-garage" class="v4-tab-btn" type="button" role="tab" data-tab="garage" aria-selected="false">GARAGE</button>
+          <button id="hub-tab-missions" class="v4-tab-btn" type="button" role="tab" data-tab="missions" aria-selected="false">MISSIONS</button>
+          <button id="hub-tab-ai" class="v4-tab-btn" type="button" role="tab" data-tab="ai" aria-selected="false">AI &amp; DIFF</button>
+          <button id="hub-tab-settings" class="v4-tab-btn" type="button" role="tab" data-tab="settings" aria-selected="false">RADIO &amp; SYS</button>
+        </nav>
+
+        <div class="v4-hub-body">
+          <!-- Tab 1: 6 V4 Heroes -->
+          <section id="hub-pane-heroes" class="v4-hub-pane is-active" role="tabpanel">
+            <div id="hub-heroes-grid" class="hub-card-grid hub-grid-2"></div>
+          </section>
+
+          <!-- Tab 2: 16 V4 Weapons Armory -->
+          <section id="hub-pane-armory" class="v4-hub-pane" role="tabpanel">
+            <div id="hub-armory-filters" class="hub-filter-bar" role="group" aria-label="Weapon Categories"></div>
+            <div id="hub-armory-grid" class="hub-card-grid hub-grid-2"></div>
+          </section>
+
+          <!-- Tab 3: V4 Garage (8 Paints + 4 Lv1-5 Upgrades) -->
+          <section id="hub-pane-garage" class="v4-hub-pane" role="tabpanel">
+            <div class="hub-garage-banner">
+              <span id="hub-garage-lbl-wallet" class="hub-banner-lbl">AVAILABLE CASH</span>
+              <span id="hub-garage-cash" class="hub-banner-cash">$500</span>
+            </div>
+            <div id="hub-lbl-paints" class="hub-section-heading">METALLIC CYBERPUNK PAINTS (8)</div>
+            <div id="hub-garage-paints" class="hub-paint-grid"></div>
+            <div id="hub-lbl-upgrades" class="hub-section-heading">PERFORMANCE UPGRADES (LV 1–5)</div>
+            <div id="hub-garage-upgrades" class="hub-card-grid hub-grid-2"></div>
+          </section>
+
+          <!-- Tab 4: 8 V4 Missions + 6 Cities + 4 Arcade Modes -->
+          <section id="hub-pane-missions" class="v4-hub-pane" role="tabpanel">
+            <div class="hub-mission-progress">
+              <div class="hub-mp-top">
+                <span id="hub-lbl-v4missions" class="hub-section-heading">V4 CAMPAIGN MISSIONS</span>
+                <span id="hub-mp-count" class="hub-mp-count">0 / 8</span>
+              </div>
+              <div class="hub-mp-track" aria-hidden="true">
+                <div id="hub-mp-bar" class="hub-mp-bar"></div>
+              </div>
+            </div>
+            <div id="hub-missions-grid" class="hub-card-grid hub-grid-2"></div>
+            <div id="hub-lbl-cities" class="hub-section-heading">6 MEGALOPOLIS CITIES · TELEPORT</div>
+            <div id="hub-cities-grid" class="hub-compact-grid-3"></div>
+            <div id="hub-lbl-modes" class="hub-section-heading">4 ARCADE MODES</div>
+            <div id="hub-modes-grid" class="hub-compact-grid-2"></div>
+          </section>
+
+          <!-- Tab 5: 5 V4 Difficulty Tiers + 5 Neural AI Tiers -->
+          <section id="hub-pane-ai" class="v4-hub-pane" role="tabpanel">
+            <div id="hub-lbl-diff" class="hub-section-heading">V4 DIFFICULTY TIERS (5)</div>
+            <div id="hub-diff-grid" class="hub-diff-list"></div>
+            <div class="hub-ai-head-row">
+              <span id="hub-lbl-aitiers" class="hub-section-heading">NEURAL AI TIERS (5)</span>
+              <button id="btn-hub-ai-toggle" class="hub-mini-toggle" type="button">AUTO-PILOT: OFF</button>
+            </div>
+            <div id="hub-ai-tiers" class="drawer-tier-list"></div>
+          </section>
+
+          <!-- Tab 6: 4 Cyberpunk Radio Stations + Records + Settings + Portal -->
+          <section id="hub-pane-settings" class="v4-hub-pane" role="tabpanel">
+            <div id="hub-lbl-radio" class="hub-section-heading">CYBERPUNK RADIO STATIONS (4)</div>
+            <div id="hub-radio-grid" class="hub-card-grid hub-grid-2"></div>
+
+            <div id="hub-lbl-records" class="hub-section-heading">LIVE SESSION RECORDS</div>
+            <div class="hub-records-grid">
+              <div class="hub-record-cell">
+                <span id="rec-lbl-score" class="hub-rec-lbl">SCORE</span>
+                <span id="rec-val-score" class="hub-rec-val">0</span>
+              </div>
+              <div class="hub-record-cell">
+                <span id="rec-lbl-cash" class="hub-rec-lbl">CASH</span>
+                <span id="rec-val-cash" class="hub-rec-val hub-rec-lime">$500</span>
+              </div>
+              <div class="hub-record-cell">
+                <span id="rec-lbl-missions" class="hub-rec-lbl">MISSIONS</span>
+                <span id="rec-val-missions" class="hub-rec-val hub-rec-teal">0/8</span>
+              </div>
+              <div class="hub-record-cell">
+                <span id="rec-lbl-streak" class="hub-rec-lbl">STREAK</span>
+                <span id="rec-val-streak" class="hub-rec-val hub-rec-amber">+0%</span>
+              </div>
+            </div>
+
+            <div id="hub-lbl-sys" class="hub-section-heading">SYSTEM &amp; CONTROLS</div>
+            <div class="hub-compact-grid-2">
+              <button id="btn-hub-sfx" class="drawer-toggle-btn is-on" type="button">SFX: ON</button>
+              <button id="btn-hub-guide" class="drawer-toggle-btn is-on" type="button">GUIDE: ON</button>
+              <button id="btn-hub-radar" class="drawer-toggle-btn" type="button">RADAR: OFF</button>
+              <button id="btn-hub-touch" class="drawer-toggle-btn" type="button">TOUCH: AUTO</button>
+              <button id="btn-hub-lang" class="drawer-toggle-btn" type="button">LANG: EN</button>
+              <button id="btn-hub-breach" class="drawer-action-btn drawer-action-cyan" type="button">CYBER BREACH</button>
+            </div>
+            <button id="btn-hub-reset" class="drawer-action-btn hub-reset-wide" type="button">RESET RUN</button>
+
+            <div id="hub-lbl-portal" class="hub-section-heading">NEON PORTAL</div>
+            <nav class="drawer-links" aria-label="Portal Navigation">
+              <a id="hub-link-store" class="drawer-link-chip" href="/">Store</a>
+              <a id="hub-link-world" class="drawer-link-chip" href="/world/">World</a>
+              <a id="hub-link-hub" class="drawer-link-chip" href="/hub/">Hub</a>
+              <a id="hub-link-mmo" class="drawer-link-chip" href="/mmo/">MMO</a>
+              <a id="hub-link-wiki" class="drawer-link-chip" href="/wiki/">Wiki</a>
+            </nav>
+          </section>
         </div>
       </div>
     </div>
 
-    <!-- 8. Run Summary Modal -->
+    <!-- 9. Authentic V4 Title Menu Overlay (over live moving 3D Neon City!) -->
+    <div id="start-overlay" class="start-overlay" role="dialog" aria-modal="true" aria-labelledby="start-title">
+      <div class="start-card hud-glass-heavy">
+        <div class="start-eyebrow">V5 · AUTHENTIC V4 MEGAWORLD</div>
+        <h1 id="start-title" class="start-title">GTA NEON CITY 3D</h1>
+        <p id="start-subtitle" class="start-subtitle">6 cities · 6 heroes · 16 weapons · 8 missions · neural AI</p>
+
+        <!-- Quick Inline Difficulty Pill Cycle & Hero Quick Badge -->
+        <div class="start-quick-pills">
+          <button id="btn-start-difficulty" class="start-pill-chip" type="button" aria-label="Cycle Difficulty">
+            <span id="start-diff-dot" class="start-pill-dot" aria-hidden="true"></span>
+            <span id="start-diff-label" class="start-pill-text">Normal · 1.0×</span>
+          </button>
+          <button id="btn-start-hero" class="start-pill-chip" type="button" aria-label="Cycle Hero">
+            <span id="start-hero-dot" class="start-pill-dot" aria-hidden="true"></span>
+            <span id="start-hero-label" class="start-pill-text">Rook VOLT</span>
+          </button>
+        </div>
+
+        <!-- Primary Hero CTA -->
+        <button id="btn-drive-now" class="start-btn start-btn-primary start-btn-hero" type="button">PLAY · 開始遊戲 3D</button>
+
+        <!-- Crisp Secondary Action Row -->
+        <div class="start-secondary-row">
+          <button id="btn-start-heroes" class="start-btn start-btn-teal" type="button">CHARACTERS (6)</button>
+          <button id="btn-start-hub" class="start-btn start-btn-amber" type="button">ARMORY &amp; HUB</button>
+          <button id="btn-watch-ai" class="start-btn start-btn-secondary" type="button">WATCH AI 3D</button>
+        </div>
+
+        <div class="start-footer">
+          <a id="start-store-link" class="start-store-link" href="/">← Store</a>
+          <button id="btn-start-lang" class="start-lang-btn" type="button">EN / 繁中</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Run Summary Modal -->
     <div id="summary-modal" class="center-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="summary-title">
       <div class="modal-card summary-card hud-glass-heavy">
         <div class="summary-top">
@@ -266,7 +516,7 @@
       </div>
     </div>
 
-    <!-- 9. Mobile-Friendly Cyber Breach Quick-Hack Modal -->
+    <!-- 11. Mobile-Friendly Cyber Breach Quick-Hack Modal -->
     <div id="breach-modal" class="center-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="breach-title">
       <div class="modal-card breach-card hud-glass-heavy">
         <div class="breach-head">
@@ -305,7 +555,7 @@
     </div>
   </div>
 
-  <script src="/static/payment_config.js?v=3d5"></script>
-  <script src="./game3d.bundle.js?v=3d5" defer></script>
+  <script src="/static/payment_config.js?v=3d6"></script>
+  <script src="./game3d.bundle.js?v=3d6" defer></script>
 </body>
 </html>

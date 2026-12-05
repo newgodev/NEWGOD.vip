@@ -6,7 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://buy.stripe.com https://gumroad.com; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data: https://api.newgod.vip https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://buy.stripe.com https://gumroad.com; upgrade-insecure-requests
 
 /static/*
   Cache-Control: public, max-age=3600, must-revalidate
@@ -20,3 +20,9 @@
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
+
+/play/models/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/apex-admin/*
+  X-Robots-Tag: noindex, nofollow

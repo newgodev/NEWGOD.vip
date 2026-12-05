@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEON APEX · Data Control &amp; Box Accounts Admin</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --panel: #0e1424;
+      --panel2: #141c31;
+      --border: rgba(94, 234, 212, 0.22);
+      --cyan: #47f3ff;
+      --pink: #ff3fa4;
+      --gold: #ffd147;
+      --green: #2ee8b8;
+      --red: #ff4d6d;
+      --text: #eaf2ff;
+      --muted: #8ea2c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #151b36 0%, var(--bg) 55%);
+      color: var(--text); min-height: 100vh;
+    }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 22px; background: rgba(10, 14, 26, 0.92);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.06em; font-size: 16px; }
+    .brand-badge {
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--pink)); color: #050811;
+    }
+    .env-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: rgba(71, 243, 255, 0.1); color: var(--cyan);
+    }
+    .env-pill.sandbox { color: var(--green); border-color: rgba(46, 232, 184, 0.45); background: rgba(46, 232, 184, 0.12); }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+      padding: 7px 13px; border-radius: 8px; font-weight: 600; font-size: 12px; transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); background: #1a2540; }
+    .btn.primary { background: linear-gradient(135deg, #22d3ee, #3b82f6); color: #040812; border: none; font-weight: 800; }
+    .btn.gold { background: linear-gradient(135deg, #ffd147, #f59e0b); color: #0b0903; border: none; font-weight: 800; }
+    .btn.danger { background: rgba(255, 77, 109, 0.16); border-color: rgba(255, 77, 109, 0.5); color: #ff8aa0; }
+    .btn.ok { background: rgba(46, 232, 184, 0.16); border-color: rgba(46, 232, 184, 0.5); color: var(--green); }
+    main { max-width: 1360px; margin: 0 auto; padding: 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--cyan); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      padding: 9px 16px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border);
+      color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: rgba(71, 243, 255, 0.14); border-color: var(--cyan); color: var(--text); }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    input, select {
+      background: #0a1020; border: 1px solid rgba(142, 162, 200, 0.3); color: var(--text);
+      padding: 7px 10px; border-radius: 8px; font-size: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: middle; }
+    th { color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+    .tag.live { background: rgba(71, 243, 255, 0.15); color: var(--cyan); }
+    .tag.sandbox { background: rgba(46, 232, 184, 0.16); color: var(--green); }
+    .tag.admin { background: rgba(255, 209, 71, 0.2); color: var(--gold); }
+    .tag.banned { background: rgba(255, 77, 109, 0.22); color: var(--red); }
+    .tag.frozen { background: rgba(255, 165, 0, 0.2); color: #ffb347; }
+    .tag.street { background: rgba(71, 215, 255, 0.15); color: #47d7ff; }
+    .tag.tuner { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .tag.exotic { background: rgba(255, 63, 164, 0.2); color: #ff69b4; }
+    .tag.mythic { background: rgba(255, 209, 71, 0.22); color: #ffd147; }
+    .hidden { display: none !important; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; padding: 10px 16px; border-radius: 10px;
+      background: #102438; border: 1px solid var(--cyan); color: var(--text); font-size: 13px;
+      font-weight: 600; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); z-index: 99;
+    }
+    .auth-gate {
+      max-width: 480px; margin: 70px auto; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; text-align: center;
+    }
+    .auth-gate h1 { margin: 0 0 8px; font-size: 20px; }
+    .auth-gate p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .auth-row { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .small { font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">DATA CONTROL</span>
+      <span>NEON APEX · Box Accounts &amp; Economy Console</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span id="env-indicator" class="env-pill">CONNECTING...</span>
+      <span id="admin-identity" class="small">未登入</span>
+      <button id="btn-refresh" class="btn hidden">重新整理</button>
+      <button id="btn-backup" class="btn gold hidden">匯出完整備份 JSON</button>
+      <a href="/play/" class="btn" style="text-decoration:none">回到 3D 超跑遊戲</a>
+      <button id="btn-signout" class="btn danger hidden">登出</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="auth-gate" class="auth-gate">
+      <h1>管理員資料控制登入</h1>
+      <p>此後台透過 <b>Firebase Auth JWT</b> 與 <b>Scheme A 權威 Worker API</b> 驗證 <code>role === 'admin'</code>，所有變更皆寫入不可竄改之 <code>admin_audit</code> 紀錄。</p>
+      <div class="auth-row">
+        <input id="api-base-input" value="http://127.0.0.1:8787" placeholder="Worker API Base URL">
+        <input id="emu-auth-input" value="http://127.0.0.1:9099" placeholder="Firebase Auth Emulator URL">
+        <button id="btn-emu-admin" class="btn primary">本機模擬器：一鍵管理員登入（Emulator Admin）</button>
+        <div style="display:flex;gap:8px">
+          <input id="email-input" placeholder="Admin Email" style="flex:1" value="owner@newgod.vip">
+          <input id="pass-input" type="password" placeholder="Password" style="flex:1" value="AdminPass123!">
+        </div>
+        <button id="btn-email-login" class="btn">Email / 密碼登入</button>
+      </div>
+      <p id="auth-error" class="small" style="color:var(--red);margin-top:12px"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="kpis" id="kpi-grid"></div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="accounts">1. 帳號與分箱隔離 (Accounts &amp; Boxes)</button>
+        <button class="tab" data-tab="crates">2. 車箱掉率與保底熱調 (Box Economy)</button>
+        <button class="tab" data-tab="fleet">3. 12 台超跑與通行證 (Fleet &amp; Pass)</button>
+        <button class="tab" data-tab="audit">4. 開箱稽核與管理紀錄 (Audit Logs)</button>
+      </div>
+
+      <!-- TAB 1: ACCOUNTS & BOX ISOLATION -->
+      <div id="tab-accounts" class="card">
+        <h2>
+          <span>玩家帳號、角色權限與 Live / Sandbox 分箱控制</span>
+          <button id="btn-create-sandbox" class="btn ok">+ 一鍵建立沙盒測試號 (Sandbox Box)</button>
+        </h2>
+        <div class="toolbar">
+          <input id="user-search" placeholder="搜尋 UID / 名稱 / Email..." style="min-width:240px">
+          <select id="user-filter">
+            <option value="all">全部帳號</option>
+            <option value="live">僅 Live 正式服</option>
+            <option value="sandbox">僅 Sandbox 測試箱</option>
+            <option value="banned">已封鎖 (Banned)</option>
+            <option value="frozen">經濟凍結 (Frozen)</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>玩家 / UID</th>
+                <th>角色 (Role)</th>
+                <th>環境分箱 (EnvBox)</th>
+                <th>狀態 / 經濟鎖</th>
+                <th>錢包 (幣 / 鑽)</th>
+                <th>車庫數</th>
+                <th>即時操作</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: CRATES & DROP-RATE TUNER -->
+      <div id="tab-crates" class="card hidden">
+        <h2>
+          <span>抽車盲盒（Boxes）價格、權重與保底熱更新</span>
+          <button id="btn-save-boxes" class="btn primary">儲存並熱更新車箱設定</button>
+        </h2>
+        <div id="crates-editor" class="grid-2"></div>
+      </div>
+
+      <!-- TAB 3: SUPERCAR FLEET & PASS -->
+      <div id="tab-fleet" class="card hidden">
+        <h2>
+          <span>12 台超跑數值熱更新（即時寫入 Firestore <code>game_config/cars</code>）</span>
+          <button id="btn-save-cars" class="btn primary">儲存並熱更新超跑數值</button>
+        </h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>車款 ID / 名稱</th>
+                <th>稀有度</th>
+                <th>極速 (km/h)</th>
+                <th>速度倍率</th>
+                <th>甩尾倍率</th>
+                <th>氮氣倍率</th>
+                <th>主色 / 霓虹</th>
+              </tr>
+            </thead>
+            <tbody id="cars-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: AUDIT LOGS -->
+      <div id="tab-audit" class="grid-2 hidden">
+        <div class="card">
+          <h2>開箱不可竄改紀錄（<code>box_open_logs</code>）</h2>
+          <div style="overflow-x:auto;max-height:460px">
+            <table>
+              <thead><tr><th>時間</th><th>玩家 / 分箱</th><th>車箱</th><th>抽出車款</th><th>保底</th></tr></thead>
+              <tbody id="box-logs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>管理員操作稽核（<code>admin_audit</code>）</h2>
+          <div style="overflow-x:auto;max-height:460px">
+            <table>
+              <thead><tr><th>時間</th><th>操作</th><th>目標 UID</th><th>詳情</th></tr></thead>
+              <tbody id="audit-logs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const PROD_WEB_API_KEY = 'AIzaSyA-ylBVa8iTBz1f0Go0Jt8K2s7Swmr7uGo';
+    const isLocalHost = ['localhost', '127.0.0.1'].includes(location.hostname);
+    const state = {
+      apiBase: localStorage.getItem('neon_admin_api') || (isLocalHost ? 'http://127.0.0.1:8787' : 'https://api.newgod.vip'),
+      emuAuth: localStorage.getItem('neon_admin_emu') || 'http://127.0.0.1:9099',
+      emulatorMode: isLocalHost,
+      idToken: sessionStorage.getItem('neon_admin_token') || '',
+      adminUser: null,
+      users: [],
+      config: { cars: [], boxes: [], pass: null },
+      kpis: null,
+      boxLogs: [],
+      auditLogs: [],
+    };
+    $('api-base-input').value = state.apiBase;
+    $('emu-auth-input').value = state.emuAuth;
+    if (!isLocalHost) {
+      $('emu-auth-input').classList.add('hidden');
+      $('btn-emu-admin').classList.add('hidden');
+      $('email-input').value = '';
+      $('pass-input').value = '';
+    }
+
+    function showToast(msg, isErr = false) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.style.borderColor = isErr ? 'var(--red)' : 'var(--cyan)';
+      t.classList.remove('hidden');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    async function api(path, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (state.idToken) headers.Authorization = `Bearer ${state.idToken}`;
+      if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+      const r = await fetch(`${state.apiBase}${path}`, {
+        method: opts.method || 'GET',
+        headers,
+        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+      });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok || json.ok === false) throw new Error(json.error || `HTTP ${r.status}`);
+      return json;
+    }
+
+    async function emuAuthEmail(email, password) {
+      const useEmu = state.apiBase.includes('127.0.0.1') || state.apiBase.includes('localhost');
+      const base = useEmu
+        ? `${state.emuAuth}/identitytoolkit.googleapis.com/v1`
+        : 'https://identitytoolkit.googleapis.com/v1';
+      const apiKey = useEmu ? 'fake-api-key' : PROD_WEB_API_KEY;
+      let r = await fetch(`${base}/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, returnSecureToken: true }),
+      });
+      if (!r.ok) {
+        r = await fetch(`${base}/accounts:signUp?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, returnSecureToken: true }),
+        });
+      }
+      const data = await r.json();
+      if (!r.ok || !data.idToken) throw new Error(data.error?.message || 'Firebase Auth failed');
+      return data.idToken;
+    }
+
+    async function checkHealth() {
+      try {
+        const h = await fetch(`${state.apiBase}/api/health`).then((r) => r.json());
+        const pill = $('env-indicator');
+        pill.textContent = h.emulatorMode ? `EMULATOR · ${h.projectId}` : `LIVE · ${h.projectId}`;
+        pill.classList.toggle('sandbox', Boolean(h.emulatorMode));
+      } catch {
+        $('env-indicator').textContent = 'API OFFLINE';
+      }
+    }
+
+    async function loadDashboard() {
+      const [ov, usr, cfg, logs] = await Promise.all([
+        api('/api/admin/overview'),
+        api('/api/admin/users'),
+        api('/api/config'),
+        api('/api/admin/logs'),
+      ]);
+      state.kpis = ov.kpis;
+      state.users = usr.users;
+      state.config = { cars: cfg.cars, boxes: cfg.boxes, pass: cfg.pass };
+      state.boxLogs = logs.boxLogs;
+      state.auditLogs = logs.auditLogs;
+      renderAll();
+    }
+
+    function renderAll() {
+      const k = state.kpis;
+      const rc = k.rarityCounts || {};
+      const totalDrops = Math.max(1, (rc.street || 0) + (rc.tuner || 0) + (rc.exotic || 0) + (rc.mythic || 0));
+      $('kpi-grid').innerHTML = `
+        <div class="kpi"><div class="kpi-label">總帳號數 (Live / Sandbox)</div><div class="kpi-val">${k.totalUsers}</div><div class="kpi-sub">Live ${k.liveUsers} · Sandbox ${k.sandboxUsers}</div></div>
+        <div class="kpi"><div class="kpi-label">異常控管 (封鎖 / 凍結)</div><div class="kpi-val" style="color:${k.bannedUsers + k.frozenUsers > 0 ? 'var(--red)' : 'var(--green)'}">${k.bannedUsers} / ${k.frozenUsers}</div><div class="kpi-sub">即時權限隔離生效中</div></div>
+        <div class="kpi"><div class="kpi-label">累計開箱數 (Box)</div><div class="kpi-val">${k.totalBoxesOpened}</div><div class="kpi-sub">Live ${k.liveBoxes} · Sandbox ${k.sandboxBoxes}</div></div>
+        <div class="kpi"><div class="kpi-label">實測稀有度分佈</div><div class="kpi-val" style="font-size:15px;color:var(--gold)">神話 ${Math.round(((rc.mythic || 0) / totalDrops) * 100)}% · 史詩 ${Math.round(((rc.exotic || 0) / totalDrops) * 100)}%</div><div class="kpi-sub">街頭 ${rc.street || 0} / 暴走 ${rc.tuner || 0} / 史詩 ${rc.exotic || 0} / 神話 ${rc.mythic || 0}</div></div>
+        <div class="kpi"><div class="kpi-label">正式服總流通經濟</div><div class="kpi-val" style="font-size:18px">${k.totalCreditsLive.toLocaleString()} 幣</div><div class="kpi-sub">${k.totalGemsLive.toLocaleString()} 霓虹鑽 · ${k.carCatalogCount} 台超跑</div></div>
+      `;
+      renderUsers();
+      renderBoxes();
+      renderCars();
+      renderLogs();
+    }
+
+    function renderUsers() {
+      const q = $('user-search').value.trim().toLowerCase();
+      const f = $('user-filter').value;
+      const carOpts = state.config.cars.map((c) => `<option value="${c.id}">[${c.rarity.toUpperCase()}] ${c.name}</option>`).join('');
+      const rows = state.users
+        .filter((u) => {
+          if (f === 'live' && u.envBox === 'sandbox') return false;
+          if (f === 'sandbox' && u.envBox !== 'sandbox') return false;
+          if (f === 'banned' && u.status !== 'banned') return false;
+          if (f === 'frozen' && !u.economyFrozen) return false;
+          if (q && !`${u.uid} ${u.displayName} ${u.email}`.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .map((u) => `
+          <tr>
+            <td>
+              <b>${u.displayName || 'RACER'}</b><br>
+              <span class="small">${u.uid} ${u.email ? `· ${u.email}` : '(訪客)'}</span>
+            </td>
+            <td>
+              <select data-act="role" data-uid="${u.uid}">
+                ${['player', 'sandbox_tester', 'mod', 'admin'].map((r) => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <select data-act="envBox" data-uid="${u.uid}">
+                <option value="live" ${u.envBox !== 'sandbox' ? 'selected' : ''}>live (正式)</option>
+                <option value="sandbox" ${u.envBox === 'sandbox' ? 'selected' : ''}>sandbox (沙盒)</option>
+              </select>
+            </td>
+            <td>
+              <span class="tag ${u.status === 'banned' ? 'banned' : 'live'}">${u.status}</span>
+              ${u.economyFrozen ? '<span class="tag frozen">FROZEN</span>' : ''}
+            </td>
+            <td><b>${Number(u.wallet?.credits || 0).toLocaleString()}</b> 幣<br><span class="small">${Number(u.wallet?.neonGems || 0).toLocaleString()} 鑽 ${u.wallet?.vipPass ? '· VIP' : ''}</span></td>
+            <td><b>${u.garageCount || 0}</b> 台</td>
+            <td style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+              <button class="btn ok" data-act="grant10k" data-uid="${u.uid}">+1萬幣/500鑽</button>
+              <button class="btn ${u.economyFrozen ? 'ok' : 'danger'}" data-act="freeze" data-uid="${u.uid}" data-val="${!u.economyFrozen}">${u.economyFrozen ? '解凍經濟' : '凍結經濟'}</button>
+              <button class="btn ${u.status === 'banned' ? 'ok' : 'danger'}" data-act="ban" data-uid="${u.uid}" data-val="${u.status === 'banned' ? 'active' : 'banned'}">${u.status === 'banned' ? '解封' : '封鎖'}</button>
+              <select id="grant-car-${u.uid}" style="max-width:140px">${carOpts}</select>
+              <button class="btn gold" data-act="grantCar" data-uid="${u.uid}">發車</button>
+            </td>
+          </tr>
+        `)
+        .join('');
+      $('users-tbody').innerHTML = rows || '<tr><td colspan="7" class="small">尚無符合條件帳號</td></tr>';
+    }
+
+    function renderBoxes() {
+      $('crates-editor').innerHTML = state.config.boxes
+        .map((b, i) => `
+          <div class="card" style="margin:0;border-color:${b.accentHex || 'var(--border)'}">
+            <h2 style="margin-bottom:8px">
+              <span>${b.zh} (<code>${b.id}</code>)</span>
+              <span class="tag ${b.sandboxOnly ? 'sandbox' : 'live'}">${b.sandboxOnly ? 'SANDBOX ONLY' : 'LIVE'}</span>
+            </h2>
+            <div class="toolbar">
+              <label class="small">價格 <input type="number" data-box="${i}" data-field="price" value="${b.price}" style="width:90px"></label>
+              <label class="small">幣別
+                <select data-box="${i}" data-field="currency">
+                  <option value="credits" ${b.currency === 'credits' ? 'selected' : ''}>credits (賽車幣)</option>
+                  <option value="neonGems" ${b.currency === 'neonGems' ? 'selected' : ''}>neonGems (霓虹鑽)</option>
+                </select>
+              </label>
+              <label class="small">史詩保底 <input type="number" data-box="${i}" data-field="pityEpicAt" value="${b.pityEpicAt}" style="width:62px"></label>
+              <label class="small">神話保底 <input type="number" data-box="${i}" data-field="pityMythicAt" value="${b.pityMythicAt}" style="width:62px"></label>
+            </div>
+            <div class="toolbar">
+              ${['street', 'tuner', 'exotic', 'mythic']
+                .map((r) => `<label class="small">${r.toUpperCase()}% <input type="number" data-box="${i}" data-weight="${r}" value="${b.weights?.[r] ?? 0}" style="width:58px"></label>`)
+                .join('')}
+            </div>
+          </div>
+        `)
+        .join('');
+    }
+
+    function renderCars() {
+      $('cars-tbody').innerHTML = state.config.cars
+        .map((c, i) => `
+          <tr>
+            <td><b>${c.zh}</b><br><span class="small">${c.id} · ${c.archetype}</span></td>
+            <td><span class="tag ${c.rarity}">${c.rarity}</span></td>
+            <td><input type="number" data-car="${i}" data-stat="topSpeed" value="${c.stats.topSpeed}" style="width:74px"></td>
+            <td><input type="number" step="0.02" data-car="${i}" data-phys="speedMul" value="${c.physics.speedMul}" style="width:68px"></td>
+            <td><input type="number" step="0.02" data-car="${i}" data-phys="driftMul" value="${c.physics.driftMul}" style="width:68px"></td>
+            <td><input type="number" step="0.02" data-car="${i}" data-phys="nitroMul" value="${c.physics.nitroMul}" style="width:68px"></td>
+            <td>
+              <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:${c.secondaryHex};vertical-align:middle"></span>
+              <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:${c.accentHex};vertical-align:middle"></span>
+            </td>
+          </tr>
+        `)
+        .join('');
+    }
+
+    function renderLogs() {
+      $('box-logs-tbody').innerHTML = state.boxLogs
+        .slice(0, 60)
+        .map((l) => `
+          <tr>
+            <td class="small">${new Date(l.createdAtMs).toLocaleTimeString()}</td>
+            <td>${l.displayName} <span class="tag ${l.envBox}">${l.envBox}</span></td>
+            <td class="small">${l.boxId}</td>
+            <td><span class="tag ${l.rarity}">${l.rarity}</span> ${l.carName} ${l.isNew ? '(NEW)' : `(+${l.duplicateGems}鑽)`}</td>
+            <td class="small">${l.pityTriggered}</td>
+          </tr>
+        `)
+        .join('') || '<tr><td colspan="5" class="small">尚無開箱紀錄</td></tr>';
+
+      $('audit-logs-tbody').innerHTML = state.auditLogs
+        .slice(0, 60)
+        .map((a) => `
+          <tr>
+            <td class="small">${new Date(a.createdAtMs).toLocaleTimeString()}</td>
+            <td><b>${a.action}</b></td>
+            <td class="small">${a.targetUid || '-'}</td>
+            <td class="small">${String(a.detailsJson || '').slice(0, 90)}</td>
+          </tr>
+        `)
+        .join('') || '<tr><td colspan="4" class="small">尚無操作紀錄</td></tr>';
+    }
+
+    async function completeLogin(idToken, bootstrapRole = 'admin') {
+      state.idToken = idToken;
+      sessionStorage.setItem('neon_admin_token', idToken);
+      localStorage.setItem('neon_admin_api', state.apiBase);
+      localStorage.setItem('neon_admin_emu', state.emuAuth);
+      const boot = await api('/api/session/bootstrap', {
+        method: 'POST',
+        headers: bootstrapRole ? { 'X-Neon-Bootstrap-Role': bootstrapRole } : {},
+      });
+      if (boot.user.role !== 'admin') {
+        throw new Error(`目前帳號角色為 ${boot.user.role}，需要 admin 權限`);
+      }
+      state.adminUser = boot.user;
+      $('admin-identity').textContent = `ADMIN: ${boot.user.displayName} (${boot.user.email || boot.user.uid.slice(0, 8)})`;
+      $('auth-gate').classList.add('hidden');
+      $('dashboard').classList.remove('hidden');
+      $('btn-refresh').classList.remove('hidden');
+      $('btn-backup').classList.remove('hidden');
+      $('btn-signout').classList.remove('hidden');
+      await loadDashboard();
+      showToast('管理員資料控制面板已連線！');
+    }
+
+    $('btn-emu-admin').onclick = async () => {
+      try {
+        $('auth-error').textContent = '';
+        state.apiBase = $('api-base-input').value.trim().replace(/\/+$/, '');
+        state.emuAuth = $('emu-auth-input').value.trim().replace(/\/+$/, '');
+        const tok = await emuAuthEmail('owner.admin@newgod.vip', 'AdminPass123!');
+        await completeLogin(tok, 'admin');
+      } catch (e) {
+        $('auth-error').textContent = e.message;
+      }
+    };
+
+    $('btn-email-login').onclick = async () => {
+      try {
+        $('auth-error').textContent = '';
+        state.apiBase = $('api-base-input').value.trim().replace(/\/+$/, '');
+        state.emuAuth = $('emu-auth-input').value.trim().replace(/\/+$/, '');
+        const tok = await emuAuthEmail($('email-input').value.trim(), $('pass-input').value);
+        await completeLogin(tok, 'admin');
+      } catch (e) {
+        $('auth-error').textContent = e.message;
+      }
+    };
+
+    $('btn-refresh').onclick = () => loadDashboard().then(() => showToast('已同步最新資料')).catch((e) => showToast(e.message, true));
+    $('btn-signout').onclick = () => {
+      sessionStorage.removeItem('neon_admin_token');
+      location.reload();
+    };
+    $('btn-backup').onclick = async () => {
+      try {
+        const bak = await api('/api/admin/backup');
+        const blob = new Blob([JSON.stringify(bak, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `neon-apex-backup-${Date.now()}.json`;
+        a.click();
+        showToast('完整備份 JSON 已匯出並寫入審計紀錄！');
+      } catch (e) { showToast(e.message, true); }
+    };
+
+    $('btn-create-sandbox').onclick = async () => {
+      try {
+        await api('/api/admin/users/create-sandbox', { method: 'POST', body: {} });
+        await loadDashboard();
+        showToast('已建立隔離的 Sandbox 測試帳號！');
+      } catch (e) { showToast(e.message, true); }
+    };
+
+    $('user-search').oninput = renderUsers;
+    $('user-filter').onchange = renderUsers;
+
+    $('users-tbody').addEventListener('change', async (ev) => {
+      const el = ev.target;
+      const act = el.dataset.act;
+      const uid = el.dataset.uid;
+      if (!act || !uid) return;
+      try {
+        await api(`/api/admin/users/${uid}`, { method: 'PATCH', body: { [act]: el.value } });
+        await loadDashboard();
+        showToast(`已更新 ${uid.slice(0, 8)} 的 ${act} = ${el.value}`);
+      } catch (e) { showToast(e.message, true); }
+    });
+
+    $('users-tbody').addEventListener('click', async (ev) => {
+      const el = ev.target.closest('button[data-act]');
+      if (!el) return;
+      const { act, uid, val } = el.dataset;
+      try {
+        if (act === 'grant10k') {
+          await api(`/api/admin/users/${uid}`, { method: 'PATCH', body: { walletDelta: { credits: 10000, neonGems: 500 } } });
+          showToast('已發放 +10,000 幣 / +500 鑽');
+        } else if (act === 'freeze') {
+          await api(`/api/admin/users/${uid}`, { method: 'PATCH', body: { economyFrozen: val === 'true' } });
+          showToast(val === 'true' ? '已凍結經濟' : '已解凍經濟');
+        } else if (act === 'ban') {
+          await api(`/api/admin/users/${uid}`, { method: 'PATCH', body: { status: val } });
+          showToast(val === 'banned' ? '已封鎖帳號' : '已解除封鎖');
+        } else if (act === 'grantCar') {
+          const carId = $(`grant-car-${uid}`).value;
+          await api(`/api/admin/users/${uid}`, { method: 'PATCH', body: { grantCarId: carId } });
+          showToast(`已發放超跑：${carId}`);
+        }
+        await loadDashboard();
+      } catch (e) { showToast(e.message, true); }
+    });
+
+    $('btn-save-boxes').onclick = async () => {
+      try {
+        const boxes = structuredClone(state.config.boxes);
+        document.querySelectorAll('[data-box]').forEach((inp) => {
+          const idx = Number(inp.dataset.box);
+          if (inp.dataset.field) {
+            boxes[idx][inp.dataset.field] = inp.type === 'number' ? Number(inp.value) : inp.value;
+          } else if (inp.dataset.weight) {
+            boxes[idx].weights[inp.dataset.weight] = Number(inp.value);
+          }
+        });
+        await api('/api/admin/config/boxes', { method: 'PUT', body: { items: boxes, version: Date.now() } });
+        await loadDashboard();
+        showToast('車箱價格與掉率已熱更新生效！');
+      } catch (e) { showToast(e.message, true); }
+    };
+
+    $('btn-save-cars').onclick = async () => {
+      try {
+        const cars = structuredClone(state.config.cars);
+        document.querySelectorAll('[data-car]').forEach((inp) => {
+          const idx = Number(inp.dataset.car);
+          if (inp.dataset.stat) cars[idx].stats[inp.dataset.stat] = Number(inp.value);
+          if (inp.dataset.phys) cars[idx].physics[inp.dataset.phys] = Number(inp.value);
+        });
+        await api('/api/admin/config/cars', { method: 'PUT', body: { items: cars, version: Date.now() } });
+        await loadDashboard();
+        showToast('12 台超跑數值已熱更新生效！');
+      } catch (e) { showToast(e.message, true); }
+    };
+
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['accounts', 'crates', 'fleet', 'audit'].forEach((t) => {
+          $(`tab-${t}`).classList.toggle('hidden', t !== btn.dataset.tab);
+        });
+      };
+    });
+
+    checkHealth();
+    if (state.idToken) {
+      completeLogin(state.idToken, null).catch(() => sessionStorage.removeItem('neon_admin_token'));
+    }
+  </script>
+</body>
+</html>
